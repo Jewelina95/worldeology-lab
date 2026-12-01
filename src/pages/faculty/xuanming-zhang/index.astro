@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { researchDirections } from '../../../data/research';
 
 const site = Astro.site!;
 const metaMindUrl = '/blog/MetaMind/technical-contribution/';
@@ -36,29 +37,6 @@ const recentNews = [
     title: 'MetaMind',
     text: 'Received a NeurIPS Spotlight for modeling human social thought with metacognitive multi-agent systems.',
     href: metaMindUrl
-  }
-];
-
-const researchAreas = [
-  {
-    index: '01',
-    name: 'Latent human states',
-    text: 'Inferring beliefs, intentions, preferences, emotions, and awareness before a system acts.'
-  },
-  {
-    index: '02',
-    name: 'Reasoning boundaries',
-    text: 'Making reasoning inspectable, revisable, and able to improve its own cognitive process.'
-  },
-  {
-    index: '03',
-    name: 'Interactive worlds',
-    text: 'Evaluating how actions alter people, relationships, and long-horizon trajectories.'
-  },
-  {
-    index: '04',
-    name: 'Cognizer systems',
-    text: 'Moving AI from closed-ended response optimization toward innovation, organization, and creation.'
   }
 ];
 
@@ -137,7 +115,7 @@ const personSchema = {
     { '@type': 'CollegeOrUniversity', name: 'University of Wisconsin–Madison' },
     { '@type': 'CollegeOrUniversity', name: 'Stanford University' }
   ],
-  knowsAbout: ['Cognitive AI', 'Foundation Models', 'Metacognitive Intelligence', 'Cognitive Inference', 'Interactive World Modeling', 'Latent-State Reinforcement Learning'],
+  knowsAbout: researchDirections.map(direction => direction.name),
   sameAs: [
     'https://scholar.google.com/citations?user=zP5k9lsAAAAJ',
     'https://github.com/XMZhangAI',
@@ -149,7 +127,7 @@ const personSchema = {
 
 <SiteLayout
   title="Xuanming Zhang — Worldeology"
-  description="Xuanming Zhang is the Co-Founder and Chief Cognitive Scientist of AlpsLab, working on Cognitive AI and the next generation of foundation models."
+  description="Xuanming Zhang is the Co-Founder and Chief Cognitive Scientist of AlpsLab, working on Cognitive Architecture and Interactive Intelligence."
   active="faculty"
   headerTone="paper"
 >
@@ -174,7 +152,7 @@ const personSchema = {
         </div>
 
         <div class="profile-biography">
-          <p><strong>Xuanming Zhang is the Co-Founder and Chief Cognitive Scientist of AlpsLab</strong>, focused on <strong>Cognitive AI</strong> and <strong>the next generation of foundation models</strong>. “The measure of intelligence is the ability to change.” Inspired by Albert Einstein, he asks how AI can evolve from generating answers to understanding people, modeling the world, and acquiring intelligence through interaction. He has pioneered research in <strong>metacognitive intelligence, cognitive inference, interactive world modeling, and latent-state reinforcement learning</strong>, with representative works including <strong><a href={metaMindUrl}>MetaMind</a>, <a href={confidentDecodingUrl}>Confident Decoding</a>, <a href={interactNetUrl}>InteractNet</a>, and <a href="/blog/cognitive-harness/">Cognizer</a></strong>.</p>
+          <p><strong>Xuanming Zhang is the Co-Founder and Chief Cognitive Scientist of AlpsLab</strong>, focused on <strong>Cognitive Architecture</strong> and <strong>Interactive Intelligence</strong>. “The measure of intelligence is the ability to change.” Inspired by Albert Einstein, he asks how AI can evolve from generating answers to understanding people, modeling the world, and acquiring intelligence through interaction. He has pioneered research in <strong>metacognitive intelligence, cognitive inference, interactive world modeling, and latent-state reinforcement learning</strong>, with representative works including <strong><a href={metaMindUrl}>MetaMind</a>, <a href={confidentDecodingUrl}>Confident Decoding</a>, <a href={interactNetUrl}>InteractNet</a>, and <a href="/blog/cognitive-harness/">Cognizer</a></strong>.</p>
           <p>His work has been published in <strong>NeurIPS, EMNLP, ACL, ICLR, and PNAS</strong>, including <strong>two Oral/Spotlight selections</strong>, and an <strong>Outstanding Paper nomination</strong>. His works have integrated in frontier-model development at <strong>Qwen, DeepMind, ByteDance, Anthropic, and Nova</strong>. His prior research spans <strong>the Qwen Team (Subjectivity &amp; Interactivity Team), Stanford, Amazon (AGI Team), Anthropic (Interpretability Team), ByteDance (Coze Team), and Zhipu AI (Emohaa Team)</strong>.</p>
         </div>
 
@@ -182,11 +160,11 @@ const personSchema = {
           <figure class="profile-portrait">
             <img src="/assets/images/xuanming-zhang-color.webp" alt="Portrait of Xuanming Zhang" width="1400" height="1400" fetchpriority="high" />
           </figure>
-          <div class="field-key" aria-label="Worldeology research fields">
-            <span class="field-black">Cognitive AI</span>
-            <span class="field-blue">SI Architecture</span>
-            <span class="field-green">Causal World Modeling</span>
-          </div>
+          <nav class="field-key" aria-label="Worldeology research directions">
+            {researchDirections.map(direction => (
+              <a class={`field-${direction.tone}`} href={direction.href}>{direction.name}</a>
+            ))}
+          </nav>
         </aside>
       </div>
 
@@ -221,19 +199,14 @@ const personSchema = {
         <p>02</p>
         <h2 id="research-title">Research focus</h2>
       </header>
-      <div class="research-intro">
-        <p class="research-statement">Cognition is not a single answer. It is a trajectory that begins with another mind, passes through a revisable act of reasoning, and continues into the world that action changes.</p>
-        <p>Xuanming’s work connects model mechanisms, social cognition, and interactive world modeling. The goal is to make latent cognitive states observable, reasoning processes correctable, and downstream consequences measurable—then use those signals to train more capable and trustworthy systems.</p>
-      </div>
-      <ol class="research-list">
-        {researchAreas.map((area) => (
+      <ul class="research-list">
+        {researchDirections.map(direction => (
           <li>
-            <span>{area.index}</span>
-            <h3>{area.name}</h3>
-            <p>{area.text}</p>
+            <h3><a href={direction.href}>{direction.name}</a></h3>
+            <p>{direction.summary}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
 
     <section class="profile-section publications-section" id="publications" aria-labelledby="publications-title">
@@ -329,11 +302,10 @@ const personSchema = {
   .profile-portrait { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: #dedbd4; }
   .profile-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 22%; filter: none; }
   .field-key { margin-top: 22px; padding-top: 16px; display: grid; gap: 10px; border-top: 1px solid rgba(25, 27, 24, .22); }
-  .field-key span { --dot: #171815; display: flex; align-items: center; gap: 10px; color: #5e625b; font-size: .61rem; font-weight: 650; }
-  .field-key span::before { content: ''; width: 7px; height: 7px; flex: 0 0 7px; background: var(--dot); border-radius: 50%; }
+  .field-key a { --dot: #171815; display: flex; align-items: center; gap: 10px; color: #5e625b; font-size: .875rem; font-weight: 650; }
+  .field-key a::before { content: ''; width: 7px; height: 7px; flex: 0 0 7px; background: var(--dot); border-radius: 50%; }
+  .field-key a:hover { text-decoration: underline; text-underline-offset: .2em; }
   .field-key .field-blue { --dot: #3159bd; }
-  .field-key .field-green { --dot: #4f8b6f; }
-  .field-key .field-red { --dot: #e54b2f; }
   .section-nav { margin-top: 72px; padding: 18px 0; display: flex; flex-wrap: wrap; gap: 18px 34px; border-top: 1px solid rgba(25, 27, 24, .22); border-bottom: 1px solid rgba(25, 27, 24, .22); }
   .profile-section { padding: clamp(78px, 9vw, 120px) 0; border-bottom: 1px solid rgba(25, 27, 24, .22); }
   .section-heading { display: grid; grid-template-columns: 80px 1fr; align-items: baseline; gap: 20px; }
@@ -345,15 +317,11 @@ const personSchema = {
   .news-list h3 { margin: 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 480; line-height: 1.2; }
   .news-list h3 span { margin-left: 5px; font-family: var(--sans); font-size: .7em; }
   .news-list p { max-width: 730px; margin: 7px 0 0; color: #686c64; font-size: .78rem; line-height: 1.65; }
-  .research-intro { margin: 54px 0 66px 100px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .65fr); gap: clamp(50px, 8vw, 110px); }
-  .research-intro p { margin: 0; }
-  .research-statement { font-family: var(--serif); font-size: clamp(1.75rem, 2.7vw, 2.7rem); font-weight: 450; line-height: 1.12; letter-spacing: -.02em; }
-  .research-intro p:last-child { padding-top: 8px; color: #646860; font-size: .83rem; line-height: 1.75; }
-  .research-list { margin: 0 0 0 100px; padding: 0; list-style: none; border-top: 1px solid rgba(25, 27, 24, .22); }
-  .research-list li { padding: 27px 0; display: grid; grid-template-columns: 60px minmax(220px, .7fr) minmax(260px, 1fr); gap: 28px; align-items: baseline; border-bottom: 1px solid rgba(25, 27, 24, .16); }
-  .research-list span { color: #3159bd; font-size: .6rem; font-weight: 760; }
+  .research-list { margin: 52px 0 0 100px; padding: 0; list-style: none; border-top: 1px solid rgba(25, 27, 24, .22); }
+  .research-list li { padding: 27px 0; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 28px; align-items: baseline; border-bottom: 1px solid rgba(25, 27, 24, .16); }
   .research-list h3 { margin: 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 470; }
-  .research-list p { margin: 0; color: #686c64; font-size: .76rem; line-height: 1.6; }
+  .research-list h3 a { text-decoration: underline; text-underline-offset: .2em; }
+  .research-list p { margin: 0; color: #686c64; font-size: 1rem; line-height: 1.6; }
   .section-heading-with-link { grid-template-columns: 1fr auto; align-items: end; }
   .section-heading-with-link > div { display: grid; grid-template-columns: 80px 1fr; align-items: baseline; gap: 20px; }
   .publication-list { margin-top: 54px; border-top: 1px solid rgba(25, 27, 24, .22); }
@@ -400,9 +368,7 @@ const personSchema = {
     .profile-hero, .profile-section, .profile-footer { width: min(100% - 36px, 720px); }
     .profile-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "portrait" "bio"; }
     .profile-aside { width: min(100%, 420px); }
-    .news-list, .research-intro, .research-list, .experience-grid { margin-left: 0; }
-    .research-intro { grid-template-columns: 1fr; }
-    .research-list li { grid-template-columns: 42px minmax(180px, .7fr) 1fr; }
+    .news-list, .research-list, .experience-grid { margin-left: 0; }
     .publication-list article { grid-template-columns: 125px 1fr; }
     .publication-list nav { grid-column: 2; justify-content: flex-start; }
     .experience-grid { grid-template-columns: 1fr; }
@@ -414,8 +380,7 @@ const personSchema = {
     .section-heading, .section-heading-with-link > div { grid-template-columns: 38px 1fr; }
     .section-heading-with-link { grid-template-columns: 1fr; gap: 28px; }
     .news-list article { grid-template-columns: 52px 1fr; gap: 14px; }
-    .research-list li { grid-template-columns: 34px 1fr; gap: 10px 14px; }
-    .research-list p { grid-column: 2; }
+    .research-list li { grid-template-columns: 1fr; gap: 8px; }
     .publication-list article { grid-template-columns: 1fr; gap: 15px; }
     .publication-list nav { grid-column: 1; }
     .profile-footer { grid-template-columns: 1fr; align-items: start; }

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ResearchMenu from '../components/ResearchMenu.astro';
+import { researchDirections } from '../data/research';
 import '../styles/lab.css';
 
 const site = Astro.site!;
@@ -10,15 +11,15 @@ const organizationSchema = {
   name: 'Worldeology',
   url: new URL('/', site).href,
   founder: { '@type': 'Person', name: 'Xuanming Zhang' },
-  description: 'Worldeology studies Cognitive AI: the trajectory from understanding minds to inspecting cognition and modeling consequences.'
+  description: 'Worldeology studies Cognitive Architecture and Interactive Intelligence.'
 };
 ---
 
 <SiteLayout
-  title="Worldeology — Cognitive AI"
-  description="Worldeology studies Cognitive AI: understanding minds before action, inspecting cognition during action, and modeling consequences after action."
+  title="Worldeology — Cognitive Architecture and Interactive Intelligence"
+  description="Worldeology studies how AI systems reason, verify, and learn, and how they understand people and act across extended interactions."
   image="/og.png"
-  imageAlt="Worldeology — Cognitive AI from mind to cognition to world"
+  imageAlt="Worldeology"
   headerTone="paper"
   noHeader={true}
 >
@@ -27,38 +28,24 @@ const organizationSchema = {
   <main id="main" class="manifest-home">
     <nav class="manifest-nav" aria-label="Worldeology"><ResearchMenu context="manifest" /><a href="/#work-heading">Recent Work</a><a href="/faculty/">Faculty</a><a href="/about/">About</a><a href="#join-us">Join us</a></nav>
     <header class="manifest-wordmark">
-      <div class="worldeology-kinetic" aria-label="Worldeology research fields">
-        <div class="kinetic-orbit kinetic-orbit-one"></div>
-        <div class="kinetic-orbit kinetic-orbit-two"></div>
-        <a class="kinetic-topic kinetic-mass" href="/research/cognitive-ai/" aria-label="Cognitive AI">
-          <span class="kinetic-label">Cognitive AI</span>
-        </a>
-        <a class="kinetic-topic kinetic-state kinetic-state-one" href="/research/learning-from-cognition/" aria-label="Learning from Cognition">
-          <span class="kinetic-label">Learning from Cognition</span>
-        </a>
-        <a class="kinetic-topic kinetic-seed" href="/research/engine-of-world/" aria-label="Engine of World">
-          <span class="kinetic-label">Engine of World</span>
-        </a>
-        <a class="kinetic-topic kinetic-state kinetic-state-two" href="/research/architecture-of-intelligence/" aria-label="Architecture of Intelligence">
-          <span class="kinetic-label">Architecture of Intelligence</span>
-        </a>
-        <b class="kinetic-trace"></b>
-      </div>
+      <nav class="worldeology-kinetic" aria-label="Worldeology research directions">
+        <span class="kinetic-orbit kinetic-orbit-one" aria-hidden="true"></span>
+        <span class="kinetic-orbit kinetic-orbit-two" aria-hidden="true"></span>
+        {researchDirections.map(direction => (
+          <a class={`kinetic-topic kinetic-${direction.tone}`} href={direction.href}>
+            <span class="kinetic-shape" aria-hidden="true"></span>
+            <span class="kinetic-label">{direction.name}</span>
+          </a>
+        ))}
+      </nav>
       <h1><span>WORLDEOLOGY</span></h1>
-      <p>Cognitive AI</p>
     </header>
 
-    <article class="cognitive-manifesto" id="cognitive-ai" aria-label="Cognitive AI research statement">
-      <p class="manifest-lead">We have spent a long time teaching machines to answer questions, or to carry out tasks.</p>
-      <p>A larger question has only just surfaced: what did the machine understand when it received an instruction? As reasoning took shape, could it notice its own deviation? And once an output left the screen and entered a person’s life, where did it push the world?</p>
-      <p>Language and scenes are only the part of cognition that briefly rises above the surface. Below it lie guesses about another person’s intentions, plans that weigh competing interests, and countless reasoning paths converging under uncertainty. Beyond the surface, action participates in reality. It changes a decision, a relationship, even a future path that otherwise would never have existed.</p>
-      <p class="manifest-thesis">Cognitive AI studies this entire process.</p>
-      <p>It expands the basic unit of intelligence from a single output to a cognitive trajectory: understanding minds before action, examining cognition during action, tracing and bearing the consequences after action, and continuing to learn and generalize across events. Future AI will not remain inside a prompt box forever, passively waiting for a question and returning an answer. It will enter sustained collaboration, education, companionship, and decision-making. Then, the correctness of a single response will no longer be enough. A system must know whom it is facing, how a judgment is taking shape, and what its own action will leave behind over time.</p>
-      <p><strong>Before the answer: understand another mind.</strong> Human interaction is never transparent. People hint, withhold, and test. Their real intentions may hide behind an ordinary action. Before it speaks, Cognitive AI confronts these invisible states—inferring from context, relationships, and behavior what another person may believe, what they may need, and which boundaries must not be crossed.</p>
-      <p><strong>Inside the answer: observe and examine cognition.</strong> Cognitive AI turns generation from a line that can only move forward into a path that can be seen, inspected, and retraced. When reasoning begins to drift, the system need not wait until the error has been fully stated and then explain it. It can find where the deviation began, return, and choose again.</p>
-      <p><strong>After the answer: model how action changes the world.</strong> Once an action enters reality, it is no longer merely a physical interaction. A moment of comfort may change another person’s beliefs; one suggestion may initiate a major event. Every step can appear reasonable while the long-term outcome slowly moves in the opposite direction. Cognitive AI is concerned with the world that continues to grow after an action.</p>
-      <p>We intend to establish a new field: an AI research program that looks not only at the surface of an answer, but also at the cognitive process from which it emerged and the trajectory it leaves after passing through reality. Understanding, examination, and consequence thus become objects that can be modeled, trained, evaluated, and optimized.</p>
-      <p class="manifest-final">The answer is a point in the age of AI. Cognition begins here—and continues into the future.</p>
+    <article class="cognitive-manifesto" id="cognitive-ai" aria-label="Worldeology research statement">
+      <p class="manifest-lead">We study how AI systems think and how they interact with people and the world.</p>
+      {researchDirections.map(direction => (
+        <p><a href={direction.href}><strong>{direction.name}</strong></a>. {direction.summary}</p>
+      ))}
     </article>
 
     <section class="manifest-links" aria-labelledby="work-heading">
@@ -67,12 +54,12 @@ const organizationSchema = {
       <a href="/blog/cognitive-harness/"><span>Cognitive Harness</span><small>Evidence-grounded reasoning, recursive verification, and cognitive patterns that improve through experience</small><i>↗</i></a>
       <a href="/faculty/zhangxm/blog/MetaMind/technical-contribution/"><span>MetaMind</span><small>Inferring latent mental states through metacognitive multi-agent reasoning</small><i>↗</i></a>
       <a href="/faculty/zhangxm/blog/MetaMind/cognitive-frontier/"><span>Cognition-of-Thought</span><small>Monitoring and revising misaligned reasoning during decoding</small><i>↗</i></a>
-      <a href="/research/"><span>Research map</span><small>Research programs, projects, and publications across cognitive AI</small><i>↗</i></a>
+      <a href="/research/"><span>Research map</span><small>Projects and publications in Cognitive Architecture and Interactive Intelligence</small><i>↗</i></a>
     </section>
 
     <section class="manifest-join" id="join-us">
       <h2>Build the field with us.</h2>
-      <p>Worldeology is forming a research community around social cognition, metacognitive systems, model mechanisms, and long-horizon interactive worlds.</p>
+      <p>Worldeology welcomes collaborators working on Cognitive Architecture and Interactive Intelligence.</p>
       <a href="mailto:zhangxm@worldeology.com?subject=Worldeology">Start a conversation ↗</a>
     </section>
 

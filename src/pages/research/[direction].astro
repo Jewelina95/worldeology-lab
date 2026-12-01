@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { researchDirections } from '../../data/research';
+import '../../styles/lab.css';
+
+export function getStaticPaths() {
+  return researchDirections.map(direction => ({
+    params: { direction: direction.slug },
+    props: { direction }
+  }));
+}
+
+const { direction } = Astro.props;
+---
+
+<SiteLayout title={`${direction.name} — Worldeology`} description={direction.summary} headerTone="paper" active="research">
+  <main id="main" class="lab-site lab-page research-field-page">
+    <header class="research-field-header">
+      <p class="lab-index"><a href="/research/">Research</a></p>
+      <h1>{direction.name}</h1>
+      <p>{direction.summary}</p>
+    </header>
+    <article class="research-proposition" aria-label={`About ${direction.name}`}>
+      {direction.overview.map((paragraph, index) => <p class:list={[index === 0 && 'program-lead']}>{paragraph}</p>)}
+    </article>
+    <section class="research-work-index" aria-labelledby="work-title">
+      <h2 id="work-title" class="lab-index">Selected work</h2>
+      {direction.work.map(work => (
+        <a href={work.href}><span>{work.title}</span><small>{work.summary}</small></a>
+      ))}
+    </section>
+    <SiteFooter />
+  </main>
+</SiteLayout>

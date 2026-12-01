@@ -70,29 +70,32 @@
 .manifest-join{width:min(670px,calc(100vw - 40px));margin:0 auto;padding:80px 0 150px}.manifest-join h2{margin:0 0 28px;font-family:var(--serif);font-size:clamp(2.4rem,4vw,4rem);font-weight:480;line-height:1}.manifest-join p{font-family:var(--serif);font-size:1.2rem;line-height:1.62}.manifest-join a{display:inline-block;margin-top:20px;padding-bottom:4px;border-bottom:1px solid;font-size:.74rem;font-weight:800}
 .manifest-footer{padding:55px max(24px,calc((100vw - 1180px)/2));display:grid;grid-template-columns:1fr auto auto;gap:50px;align-items:start;border-top:1px solid #1d1d1b;font-size:.68rem}.manifest-footer-brand{font-weight:850}.manifest-footer nav{display:flex;gap:28px}.manifest-footer>span{color:#797975}
 @keyframes symbol-enter{from{opacity:0;transform:scale(.65) rotate(-25deg)}to{opacity:1;transform:none}}@keyframes line-enter{to{transform:scaleX(1)}}@keyframes wordmark-enter{from{opacity:0;transform:translateY(20px);letter-spacing:.06em}to{opacity:1;transform:none;letter-spacing:.015em}}@keyframes trajectory-travel{0%,8%{left:0}45%,55%{left:50%}92%,100%{left:100%}}
-@media(max-width:650px){.manifest-nav{padding:0 18px;justify-content:center;gap:18px}.manifest-nav a:nth-child(2),.manifest-nav a:nth-child(5){display:none}.manifest-wordmark{padding-top:20px}.manifest-wordmark h1{font-size:3.35rem}.manifest-wordmark>p{margin-top:24px}.cognitive-manifesto{padding-top:30px}.manifest-links>a{grid-template-columns:1fr 24px;gap:14px}.manifest-links small{grid-row:2;grid-column:1}.manifest-links i{grid-row:1/3;grid-column:2}.manifest-footer{grid-template-columns:1fr}.manifest-footer nav{flex-wrap:wrap;gap:15px 24px}}
+@media(max-width:650px){.manifest-nav{padding:0 18px;justify-content:center;gap:18px}.manifest-nav a:nth-child(2),.manifest-nav a:nth-child(5){display:none}.manifest-wordmark{padding-top:20px}.manifest-wordmark h1{font-size:clamp(1.6rem,8.7vw,3.35rem)}.manifest-wordmark>p{margin-top:24px}.cognitive-manifesto{padding-top:30px}.manifest-links>a{grid-template-columns:1fr 24px;gap:14px}.manifest-links small{grid-row:2;grid-column:1}.manifest-links i{grid-row:1/3;grid-column:2}.manifest-footer{grid-template-columns:1fr}.manifest-footer nav{flex-wrap:wrap;gap:15px 24px}}
 @media(prefers-reduced-motion:reduce){.worldeology-symbol,.worldeology-symbol::before,.worldeology-symbol::after,.manifest-wordmark h1,.manifest-trajectory b{animation:none}.worldeology-symbol::after{transform:scaleX(1)}}
 
 /* Kinetic Worldeology identity */
-.worldeology-kinetic{position:relative;width:min(500px,84vw);height:330px;margin:4px auto 22px;overflow:visible;animation:field-enter 1.25s cubic-bezier(.22,1,.36,1) both}
-.kinetic-orbit{position:absolute;top:50%;left:50%;border:1px solid rgba(29,29,27,.18);border-radius:50%}
-.kinetic-orbit-one{width:360px;height:180px;transform:translate(-50%,-50%) rotate(-18deg);animation:orbit-breathe 8s ease-in-out infinite}
-.kinetic-orbit-two{width:250px;height:275px;border-style:dashed;transform:translate(-50%,-50%) rotate(32deg);animation:orbit-breathe-two 11s ease-in-out infinite}
-.kinetic-topic{position:absolute;z-index:2;display:block;text-decoration:none;outline:0;cursor:pointer}
-.kinetic-mass{top:52px;left:60px;width:245px;height:225px;background:#171815;border-radius:58% 42% 46% 54% / 44% 62% 38% 56%;box-shadow:0 22px 60px rgba(23,24,21,.1);animation:mass-morph 9s ease-in-out infinite}
-.kinetic-seed{right:34%;bottom:31%;width:54px;height:54px;background:#4f8b6f;border-radius:50%;animation:seed-pulse 5s ease-in-out infinite}
-.kinetic-state{position:absolute;display:block;border-radius:50%;box-shadow:0 16px 32px rgba(23,24,21,.08)}
-.kinetic-state-one{top:65px;right:84px;width:58px;height:58px;background:#3159bd;animation:state-one 7s ease-in-out infinite}
-.kinetic-state-two{right:42px;bottom:62px;width:88px;height:74px;background:var(--lab-red);border-radius:56% 44% 51% 49% / 61% 48% 52% 39%;animation:state-two 8.5s ease-in-out infinite}
-.kinetic-trace{position:absolute;top:50%;left:50%;width:11px;height:11px;background:#fff;border:2px solid #171815;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.24);animation:trace-orbit 6.8s linear infinite}
-.kinetic-label{position:absolute;z-index:3;opacity:0;font-family:var(--sans);font-size:.72rem;font-weight:820;line-height:1.12;letter-spacing:-.02em;white-space:nowrap;transform:translateY(8px) scale(.82);transition:opacity .22s ease,transform .3s cubic-bezier(.22,1,.36,1)}
-.kinetic-mass .kinetic-label{inset:0;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.35rem);font-weight:560;letter-spacing:-.035em}
-.kinetic-state-one .kinetic-label{top:-42px;right:-18px;color:#3159bd}
-.kinetic-seed .kinetic-label{top:-42px;left:50%;padding:5px 7px;color:#3f795f;background:#fff;transform:translate(-50%,8px) scale(.82)}
-.kinetic-state-two .kinetic-label{right:-6px;bottom:-38px;color:var(--lab-red)}
-.kinetic-topic:hover .kinetic-label,.kinetic-topic:focus-visible .kinetic-label{opacity:1;transform:translateY(0) scale(1.2)}
-.kinetic-seed:hover .kinetic-label,.kinetic-seed:focus-visible .kinetic-label{transform:translate(-50%,0) scale(1.16)}
-.kinetic-topic:focus-visible{box-shadow:0 0 0 4px #fff,0 0 0 6px currentColor}
+.worldeology-kinetic {
+  --shape-row: clamp(115px, 37vw, 210px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 4vw, 32px);
+  width: min(100%, 470px);
+  margin: 4px auto 32px;
+  padding-block: 12px 8px;
+  animation: field-enter 1.25s cubic-bezier(.22,1,.36,1) both;
+}
+.kinetic-orbit{position:absolute;top:calc(var(--shape-row) / 2 + 12px);left:50%;border:1px solid rgba(29,29,27,.18);border-radius:50%;pointer-events:none}
+.kinetic-orbit-one{width:86%;height:calc(var(--shape-row) * .64);transform:translate(-50%,-50%) rotate(-18deg);animation:orbit-breathe 8s ease-in-out infinite}
+.kinetic-orbit-two{width:64%;height:calc(var(--shape-row) * .74);border-style:dashed;transform:translate(-50%,-50%) rotate(32deg);animation:orbit-breathe-two 11s ease-in-out infinite}
+.kinetic-topic{position:relative;display:grid;grid-template-rows:var(--shape-row) auto;justify-items:center;align-items:center;gap:12px;color:var(--kinetic-color);border-radius:12px}
+.kinetic-black{--kinetic-color:#171815}
+.kinetic-blue{--kinetic-color:#3159bd}
+.kinetic-shape{width:min(82%, 176px);aspect-ratio:1.08;background:var(--kinetic-color);border-radius:58% 42% 46% 54% / 44% 62% 38% 56%;box-shadow:0 16px 35px rgba(23,24,21,.12);animation:mass-morph 9s ease-in-out infinite}
+.kinetic-blue .kinetic-shape{width:min(70%, 145px);animation-delay:-4s}
+.kinetic-label{font-size:clamp(.875rem, 2.5vw, 1rem);font-weight:760;line-height:1.25}
+.kinetic-topic:hover .kinetic-label,.kinetic-topic:focus-visible .kinetic-label{text-decoration:underline;text-underline-offset:.25em}
+.kinetic-topic:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
 /* Compact two-person row */
 .people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -107,16 +110,12 @@
 
 @keyframes field-enter{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes mass-morph{0%,100%{border-radius:58% 42% 46% 54% / 44% 62% 38% 56%;transform:rotate(-3deg)}50%{border-radius:42% 58% 61% 39% / 55% 39% 61% 45%;transform:translate(12px,-7px) rotate(5deg)}}
-@keyframes seed-pulse{0%,100%{transform:scale(.92)}50%{transform:scale(1.12)}}
-@keyframes state-one{0%,100%{transform:translate(0,0)}50%{transform:translate(-16px,18px) rotate(18deg)}}
-@keyframes state-two{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,-10px) rotate(-12deg)}}
 @keyframes orbit-breathe{0%,100%{transform:translate(-50%,-50%) rotate(-18deg)}50%{transform:translate(-50%,-50%) rotate(-10deg) scale(1.05)}}
 @keyframes orbit-breathe-two{0%,100%{transform:translate(-50%,-50%) rotate(32deg)}50%{transform:translate(-50%,-50%) rotate(20deg) scale(.95)}}
-@keyframes trace-orbit{0%{transform:translate(-174px,-18px)}25%{transform:translate(-18px,-112px)}50%{transform:translate(162px,5px)}75%{transform:translate(8px,108px)}100%{transform:translate(-174px,-18px)}}
 
 @media(max-width:900px){.people-grid{grid-template-columns:1fr}.person-card.member{max-width:720px}}
 @media(max-width:650px){.worldeology-kinetic{height:270px}.kinetic-mass{top:43px;left:22px;transform:scale(.82)}.kinetic-state-one{top:48px;right:44px}.kinetic-state-two{right:18px;bottom:48px}.kinetic-seed{right:34%;bottom:29%;width:48px;height:48px}.kinetic-orbit-one{width:300px}.kinetic-orbit-two{width:210px;height:235px}.kinetic-label{font-size:.62rem}.kinetic-mass .kinetic-label{font-size:1.75rem}.kinetic-state-one .kinetic-label{top:-34px;right:-16px}.kinetic-state-two .kinetic-label{right:-10px;bottom:-31px}.person-card.member{grid-template-columns:1fr}.person-card.member img{height:260px;max-height:260px}.person-card.member h3{margin-top:26px}}
-@media(prefers-reduced-motion:reduce){.worldeology-kinetic,.kinetic-orbit,.kinetic-mass,.kinetic-mass span,.kinetic-state,.kinetic-trace{animation:none}}
+@media(prefers-reduced-motion:reduce){.worldeology-kinetic,.kinetic-orbit,.kinetic-shape{animation:none}}
 
 /* Smaller, full-colour member cards */
 .people-grid{width:min(940px,100%);margin:56px auto 0;gap:18px}
@@ -153,6 +152,7 @@
 .cognitive-manifesto>p.manifest-lead{font-weight:650}
 .cognitive-manifesto>p.manifest-thesis{margin:50px 0;font-size:clamp(1.5rem,2.2vw,1.95rem);font-weight:680;line-height:1.3;letter-spacing:-.025em}
 .cognitive-manifesto>p strong{font-weight:720}
+.cognitive-manifesto a{text-decoration:underline;text-underline-offset:.18em}
 .cognitive-manifesto>p.manifest-final{margin:58px 0 0;font-size:clamp(1.3rem,1.85vw,1.6rem);font-weight:680;line-height:1.4;letter-spacing:-.015em}
 @media(max-width:650px){.cognitive-manifesto{padding:46px 0 96px}.cognitive-manifesto>p,.cognitive-manifesto>p:first-child,.cognitive-manifesto>p:nth-child(2){font-size:1.08rem;line-height:1.58}.cognitive-manifesto>p.manifest-thesis{margin:42px 0;font-size:1.55rem}.cognitive-manifesto>p.manifest-final{margin-top:48px;font-size:1.38rem}}
 
@@ -170,9 +170,8 @@
 .manifest-join>*{max-width:680px}
 @media(max-width:650px){.cognitive-manifesto>p,.cognitive-manifesto>p:first-child,.cognitive-manifesto>p:nth-child(2),.cognitive-manifesto>p.manifest-thesis,.cognitive-manifesto>p.manifest-final{font-size:1.06rem}.manifest-links small{font-size:.92rem}}
 
-/* Four-field research index */
+/* Research index */
 .research-page-hero{min-height:360px;padding:38px 0 58px;align-items:end}.research-page-hero h1{font-size:clamp(3.6rem,6.5vw,7rem);line-height:.88}.research-page-hero>p:last-child{margin-top:12px;font-size:1.18rem}
-.program-cognitive{--program-color:#171815}.program-learning{--program-color:#3159bd}.program-world{--program-color:#4f8b6f}.program-architecture{--program-color:var(--lab-red)}
 
 /* About */
 .about-page-hero{min-height:350px;padding:42px 0 60px;align-items:end}.about-page-hero h1{font-size:clamp(3.8rem,7vw,7.5rem)}.about-page-hero>p:last-child{margin-top:10px;font-size:1.2rem}
@@ -213,6 +212,15 @@
 @media(max-width:780px){.research-directory-note{margin-left:0}.research-field-header{min-height:360px;grid-template-columns:1fr}.research-field-header>p:last-child{grid-column:auto}.research-proposition{padding:76px 0}.research-work-index{padding-bottom:85px}}
 @media(max-width:520px){.research-field-header h1{font-size:3.8rem}.research-proposition p{font-size:1.05rem}.research-work-index a{min-height:92px}.research-work-index span{font-size:1.55rem}}
 @media(max-width:650px){.about-page-hero{min-height:280px}.about-page-hero h1{font-size:3.5rem}.about-part{padding:72px 0}.about-focus-list{margin-top:50px}.about-focus-list a{grid-template-columns:1fr 24px;gap:8px 16px}.about-focus-list span{grid-column:1}.about-focus-list small{grid-row:2;grid-column:1;padding-left:20px}.about-focus-list i{grid-row:1/3;grid-column:2}}
+
+.about-focus-list a{grid-template-columns:minmax(210px,.8fr) minmax(0,1.2fr)}
+.about-focus-list small,.research-work-index small{font-size:1rem}
+.about-focus-list a:hover span,.research-work-index a:hover span{text-decoration:underline;text-underline-offset:.2em}
+.research-directory-body > h2,.research-work-index > h2{font-size:.875rem}
+.research-directory-body .about-focus-list{max-width:none;margin:0}
+.research-field-header h1{font-size:clamp(2.65rem,8.2vw,7.5rem);line-height:.95;overflow-wrap:normal;text-wrap:balance}
+.research-work-index a{grid-template-columns:1fr}
+@media(max-width:650px){.about-focus-list a{grid-template-columns:1fr}.about-focus-list a::before{top:26px}}
 
 /* Faculty directory and individual profile */
 .faculty-directory-hero{min-height:430px;align-items:end}.faculty-directory-hero h1{font-size:clamp(4.8rem,9vw,9.5rem)}

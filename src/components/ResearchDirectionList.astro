@@ -1,0 +1,12 @@
+---
+import { researchDirections } from '../data/research';
+---
+
+<div class="about-focus-list">
+  {researchDirections.map(direction => (
+    <a class={`focus-${direction.tone}`} href={direction.href}>
+      <span>{direction.name}</span>
+      <small>{direction.summary}</small>
+    </a>
+  ))}
+</div>

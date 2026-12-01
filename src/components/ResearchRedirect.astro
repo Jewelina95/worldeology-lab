@@ -1,0 +1,17 @@
+---
+const { href } = Astro.props;
+const destination = `..${href.slice('/research'.length)}`;
+const canonical = new URL(href, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <title>Research — Worldeology</title>
+  </head>
+  <body><a href={destination}>Continue to Worldeology Research</a></body>
+</html>

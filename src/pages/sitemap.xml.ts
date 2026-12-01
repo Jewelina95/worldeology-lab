@@ -1,8 +1,11 @@
+import { researchDirections } from '../data/research';
+
 const routes = [
   ['/', '1.0'],
   ['/faculty/', '0.8'],
   ['/faculty/zhangxm/', '0.9'],
   ['/research/', '0.9'],
+  ...researchDirections.map(direction => [direction.href, '0.9']),
   ['/InteractNet/', '0.9'],
   ['/blog/cognitive-harness/', '0.8'],
   ['/faculty/zhangxm/projects/mariolm/', '0.8'],

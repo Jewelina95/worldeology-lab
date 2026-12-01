@@ -1,4 +1,6 @@
 ---
+import { researchDirections } from '../data/research';
+
 interface Props {
   context?: 'site' | 'manifest';
   active?: boolean;
@@ -6,19 +8,14 @@ interface Props {
 
 const { context = 'site', active = false } = Astro.props;
 const currentPath = Astro.url.pathname;
-const fields = [
-  { href: '/research/cognitive-ai/', name: 'Cognitive AI', tone: 'black' },
-  { href: '/research/architecture-of-intelligence/', name: 'SI Architecture', tone: 'blue' },
-  { href: '/research/engine-of-world/', name: 'Causal World Modeling', tone: 'green' }
-];
 ---
 <div class:list={['research-nav-menu', `research-nav-menu-${context}`, active && 'is-active']} data-research-menu>
   <button class="research-nav-trigger" type="button" aria-expanded="false" data-research-toggle>
     Research<span class="research-nav-chevron" aria-hidden="true">⌄</span>
   </button>
   <div class="research-nav-submenu" data-research-submenu>
-    {fields.map((field) => (
-      <a class:list={[`field-${field.tone}`, currentPath.includes(field.href) && 'is-active']} href={field.href}>
+    {researchDirections.map((field) => (
+      <a class:list={[`field-${field.tone}`, currentPath === field.href && 'is-active']} href={field.href} aria-current={currentPath === field.href ? 'page' : undefined}>
         <i aria-hidden="true"></i><span>{field.name}</span>
       </a>
     ))}
