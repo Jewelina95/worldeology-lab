@@ -32,11 +32,13 @@ const organizationSchema = {
         <span class="kinetic-orbit kinetic-orbit-one" aria-hidden="true"></span>
         <span class="kinetic-orbit kinetic-orbit-two" aria-hidden="true"></span>
         {researchDirections.map(direction => (
-          <a class={`kinetic-topic kinetic-${direction.tone}`} href={direction.href}>
-            <span class="kinetic-shape" aria-hidden="true"></span>
+          <a class={`kinetic-topic ${direction.tone === 'black' ? 'kinetic-mass' : 'kinetic-state kinetic-state-one'}`} href={direction.href}>
             <span class="kinetic-label">{direction.name}</span>
           </a>
         ))}
+        <span class="kinetic-seed" aria-hidden="true"></span>
+        <span class="kinetic-state kinetic-state-two" aria-hidden="true"></span>
+        <b class="kinetic-trace" aria-hidden="true"></b>
       </nav>
       <h1><span>WORLDEOLOGY</span></h1>
     </header>
