@@ -46,29 +46,6 @@ const chart=(id,html,description)=>{
   target.innerHTML=html;
   target.setAttribute('aria-label',description);
 };
-const minutes=v=>v+' minute'+(v===1?'':'s');
-const upload=byId('upload');
-function experiments(){
-  const u=Number(upload.value);
-  byId('upload-time').textContent=u+' min';
-  const normal=[5,10,15], changed=[10+u,15+u,5+u];
-  const description=[];
-  function panel(values,heading){
-    let s='<div class="lab-panel"><h4>'+heading+'</h4>';
-    description.push(heading);
-    values.forEach((v,i)=>{
-      const who=['Maya','Leo','Me'][i];
-      s+='<div class="lab-line"><span>'+who+'</span><span class="lab-track">'+mark(0,v,20,i===2?'hot':'ink')+'</span><b>'+v+' min</b></div>';
-      description.push(who+' '+v+' min');
-    });
-    return s+'<div class="lab-scale">'+ticks([0,5,10,15,20],20)+'</div></div>';
-  }
-  chart('lab-chart',panel(normal,'We take our turns')+panel(changed,'I go first'),description.join('. '));
-  byId('lab-answer').innerHTML='I get my result <strong>'+minutes(10-u)+' earlier</strong>. Maya and Leo each get theirs <strong>'+minutes(5+u)+' later</strong>. '+(u?'The three of us spend <strong>'+minutes(3*u)+' more</strong> waiting for results in total.':'The three of us spend the same total time waiting for results.');
-}
-upload.addEventListener('input',experiments);
-experiments();
-
 function replay(key){
   buttons('scenarios','scene',key);
   const [left,straight]=events[key],max=68;
@@ -137,3 +114,190 @@ function duration(seconds) {
   const whole = Math.round(seconds);
   return [whole>=60 && Math.floor(whole/60)+' min',whole%60 && (whole%60)+' s'].filter(Boolean).join(' ') || '0 s';
 }
+
+window.civility={
+  "cases": {
+    "traffic": [
+      425.65291637226005,
+      414.4189509938333,
+      402.4013746309148,
+      389.66823499073524,
+      376.2135289413071,
+      362.14233944734633,
+      347.49800011970734
+    ],
+    "labs": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "seminar": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "secondsByMask": [
+    425.65291637226005,
+    421.16348797727755,
+    414.4405854601477,
+    409.3538491826043,
+    412.2276394703328,
+    407.6891262797211,
+    400.38834133714624,
+    395.2461343526156,
+    416.9938570838375,
+    412.0272694541251,
+    405.4790401501476,
+    400.0508104063114,
+    402.98253555491584,
+    397.9566002375836,
+    390.24605342579105,
+    385.01200197811966,
+    410.3445589371766,
+    405.1865137514628,
+    398.1080531974209,
+    392.3835210817294,
+    395.9587295993483,
+    390.96804703692044,
+    383.38312566828967,
+    377.713560554762,
+    400.21593442051426,
+    394.98537486371885,
+    387.8189918199612,
+    382.0029166541156,
+    385.16123616534935,
+    379.76906459783385,
+    371.8730388318898,
+    366.26942549946534,
+    411.34357703422717,
+    406.51077494697324,
+    399.5239592981387,
+    394.1978113925317,
+    397.05105596854037,
+    392.2567960184275,
+    384.3760157280656,
+    379.17325293214975,
+    401.8784026638812,
+    396.8473504202767,
+    389.73708215261394,
+    384.0313801306449,
+    386.720841078226,
+    381.70784939963147,
+    373.8132447089822,
+    368.4719157245336,
+    393.66703365878163,
+    388.66502800389543,
+    380.97349735701647,
+    375.27665951895847,
+    378.4561332698932,
+    373.2913751825374,
+    365.1805793084337,
+    359.5657019084137,
+    382.93424933548715,
+    377.62039505093816,
+    369.900484287393,
+    364.01168137824163,
+    366.83713098321743,
+    361.26450584678713,
+    353.2708063266366,
+    347.49800011970734
+  ]
+};
+/* All summary figures use the same conditional response row. */
+(() => {
+const el=id=>document.getElementById(id);
+const label=x=>Number((100*x).toFixed(2))+'%';
+const profile=window.civility;
+const layers=profile.cases;
+const setText=(key,txt)=>el(key).textContent=txt;
+const matrix=(title,rows)=>'<div class="pattern"><h4>'+title+'</h4><div class="rounds"><span>Round</span>'+[1,2,3,4,5,6].map(n=>'<small>'+n+'</small>').join('')+
+  [0,1,2,3].map((j)=>'<b>'+('ABCD'[j])+'</b>'+rows.map(v=>'<span aria-label="'+(v>>j&1?'helps':'does not help')+'"><i class="'+(v>>j&1?'act':'rest')+'"></i></span>').join('')).join('')+
+  '<b>Count</b>'+rows.map(v=>'<b>'+bits(v)+'</b>').join('')+'</div></div>';
+function bits(n){let count=0;for(;n;n&=n-1)count++;return count}
+el('matrix').innerHTML=matrix('A different pair each round',[3,5,9,6,10,12])+matrix('Three full rounds, three empty',[15,15,15,0,0,0]);
+function chain(row,sign){
+  const s=[];
+  row.forEach((v,k)=>{
+    while(s.length>1){
+      const [i,j]=s.slice(-2);
+      if(sign*((j-i)*(v-row[j])-(k-j)*(row[j]-row[i]))>0)break;
+      s.pop();
+    }
+    s.push(k);
+  });
+  return s;
+}
+function point(h,s,x){
+  const at=s.findIndex(v=>v>=x),j=s[at];
+  if(j===x)return {value:h[j],text:'Always '+j+' participant'+(j===1?'':'s')+'.'};
+  const i=s[at-1],t=(x-i)/(j-i);
+  return {value:h[i]*(1-t)+h[j]*t,text:i+' participant'+(i===1?'':'s')+' in '+label(1-t)+' of rounds, '+j+' in the rest.'};
+}
+function independent(h,p){
+  const a=h.slice();
+  for(let j=h.length-1;j>0;j--)for(let i=0;i<j;i++)a[i]=(1-p)*a[i]+p*a[i+1];
+  return a[0];
+}
+const press=(id,attr,value)=>el(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===String(value)?'true':'false'));
+let minimum=4;
+function frontier(){
+  const p=Number(el('rate').value)/100, h=[0,1,2,3,4].map(i=>+(i>=minimum));
+  const x=4*p,low=chain(h,1),high=chain(h,-1),lo=point(h,low,x),hi=point(h,high,x),ind=independent(h,p);
+  setText('rate-out',label(p));setText('frontier-title','What can we predict at '+label(p)+' participation?');
+  const X=t=>66+t*96,Y=t=>235-197*t;
+  const points=[...low,...high.slice().reverse()].map(i=>X(i)+','+Y(h[i])).join(' ');
+  let a='<svg viewBox="0 0 476 286" class="chart-svg" aria-hidden="true">';
+  for(const j of [0,.25,.5,.75,1])a+='<path stroke="#d6dcdd" fill="none" d="M64 '+Y(j)+' H451"/><text x="55" y="'+(Y(j)+6)+'" text-anchor="end">'+label(j)+'</text>';
+  a+='<polygon points="'+points+'" fill="#a9c9df" fill-opacity=".55" stroke="#44617d" stroke-width="2.3"/>';
+  for(let i=0;i<=4;i++)a+='<circle cx="'+X(i)+'" cy="'+Y(h[i])+'" r="6.5" fill="#183b5a"/><text x="'+X(i)+'" text-anchor="middle" y="268">'+i+'</text>';
+  a+='<path d="M'+X(x)+' 26V243" stroke="#ad411d" stroke-dasharray="3 4"/><path d="M'+X(x)+' '+Y(lo.value)+'V'+Y(hi.value)+'" stroke-width="7" stroke="#cd4118" stroke-linecap="round"/>';
+  a+='<circle cx="'+X(x)+'" cy="'+Y(ind)+'" r="7" fill="#fcfbf7" stroke-width="3.2" stroke="#ad3914"/></svg>';
+  el('hull-plot').innerHTML=a;
+  el('hull-plot').setAttribute('aria-label', 'With '+minimum+' needed and participation of '+label(p)+', the probability ranges from '+label(lo.value)+' to '+label(hi.value)+'.');
+  const item=(key,y,txt)=>'<div><div><b>'+key+'</b><strong>'+label(y)+'</strong></div><p>'+txt+'</p></div>';
+  el('hull-note').innerHTML=item('Lowest possible',lo.value,lo.text)+item('Independent',ind,'Everyone decides separately.')+item('Highest possible',hi.value,hi.text);
+}
+el('rate').addEventListener('input',frontier);
+el('rule-tabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{minimum=+b.dataset.rule;press('rule-tabs','rule',minimum);frontier()}));
+frontier();
+let mask=11;
+const streetBtns=el('street-select');
+streetBtns.innerHTML=Array.from({length:6},(_,i)=>'<button type="button" aria-label="Use the 5 percent rule at light '+(i+1)+'">'+(i+1)+'</button>').join('');
+const fmt=x=>Math.floor(x/60)+'m '+(x%60).toFixed(1)+'s';
+function street(){
+  const results=profile.secondsByMask, h=layers.traffic,k=bits(mask),actual=results[mask],delta=actual-h[k];
+  streetBtns.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',mask>>i&1?'true':'false'));
+  document.querySelectorAll('#street-map [data-mask]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mask===mask?'true':'false'));
+  const count=(k===1?'1 light':k+' lights');
+  const row=(a,b)=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>';
+  el('street-output').innerHTML=row('Your choice · '+count,fmt(actual))+row('Mean of all choices · '+count,fmt(h[k]))+row('Your choice vs. random',Math.abs(delta)<.05?'Same time':Math.abs(delta).toFixed(1)+'s '+(delta<0?'faster':'slower'));
+  const ht=v=>(v-330)+'%';
+  el('profile-bars').innerHTML='<div class="bar-title">Average trip in seconds</div><div class="traffic-bars">'+h.map((v,i)=>'<div class="track-k"><div class="bar-k '+(k===i?'picked':'')+'" style="height:'+ht(v)+'"><b>'+v.toFixed(0)+'</b></div>'+(k===i?'<i style="bottom:'+ht(actual)+'"></i>':'')+'<span>'+i+'</span></div>').join('')+'</div><div class="plot-x">Lights where only 5% of opportunities are taken</div>';
+  el('profile-bars').setAttribute('aria-label','Mean trip seconds with zero to six more orderly groups, respectively '+h.map(t=>t.toFixed(1)).join(', ')+'. Vertical scale starts at 330 seconds.');
+}
+streetBtns.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{mask^=1<<i;street()}));
+document.querySelectorAll('#street-map [data-mask]').forEach(b=>b.addEventListener('click',()=>{mask=+b.dataset.mask;street()}));
+street();
+const modeProb=(h,p)=>{
+ const k=(h.length-1)*p;
+ return [point(h,h.map((_,i)=>i),k).value,independent(h,p),(1-p)*h[0]+p*h[h.length-1]];
+};
+const policies=['Spread evenly','Independent','Together'];
+function race(mode){
+ const i=['split','ind','joint'].indexOf(mode),prob=modeProb(layers.labs,.5)[i],n=prob*16;
+ el('pace-view').innerHTML='<div class="squares" aria-hidden="true">'+Array.from({length:16},(_,j)=>'<i class="'+(j<n?'full':'empty')+'"></i>').join('')+'</div><div><strong>'+n+' in 16</strong><span>rounds with a full window</span></div><div><strong>'+(14*prob)+' days</strong><span>of shared time per round, on average</span></div>';
+}
+el('pacing-tabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{press('pacing-tabs','mode',b.dataset.mode);race(b.dataset.mode)}));
+race('split');
+function compare(){
+ const p=Number(el('joint-rate').value)/100;setText('joint-out',label(p));
+ function group(title,h){return '<div class="mirror-col"><h4>'+title+'</h4>'+modeProb(h,p).map((v,i)=>'<div class="pair-lab"><div>'+policies[i]+'<b>'+label(v)+'</b></div><div class="coupler"><i style="width:'+(v*100)+'%"></i></div></div>').join('')+'</div>'}
+ el('mirror').innerHTML=group('All four labs wait',layers.labs)+group('At least one person asks',layers.seminar);
+}
+el('joint-rate').addEventListener('input',compare);compare();
+})();
