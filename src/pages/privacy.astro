@@ -7,13 +7,15 @@ import SiteFooter from '../components/SiteFooter.astro';
   <main id="main">
     <section class="page-hero"><p class="index-label">Trust / Privacy</p><h1>A small data footprint<br />by design.</h1><p>The site is designed to learn which research is useful without constructing a profile of the person reading it.</p></section>
     <article class="privacy-body">
-      <p><strong>Last updated:</strong> July 16, 2026.</p>
+      <p><strong>Last updated:</strong> December 29, 2026.</p>
       <h2>Current configuration</h2>
       <p>The production site uses an owner-operated, first-party analytics backend when its collector endpoint is present in the published build. The site sets no advertising cookies, sells no data, and loads no advertising trackers. Infrastructure providers may process standard request metadata to deliver and secure the site.</p>
-      <h2>First-party research analytics</h2>
+      <h2>The Civility Algorithm</h2>
+      <p><a href="/blog/civility-algorithm/">This interactive essay</a> uses a separate anonymous counter hosted on ChatGPT Sites. It adds up page views, views from X, visits that reach the commute chart or the closing paragraph, chart interactions and download clicks. Each category counts once at most per page load. The browser sends only an event label to the counter. The counter stores daily totals without visitor identifiers, IP addresses, cookies, referrer strings or full URLs. Only the author can read the report. Do Not Track and Global Privacy Control disable counting.</p>
+      <h2>First-party research analytics on other pages</h2>
       <p>When enabled, the site can record page paths, referrer domains, campaign parameters, viewport and language, reading depth, engaged time, and deliberate interactions such as opening a paper or requesting a CV. The current analytics configuration can also retain the requesting IP address, a coarse network prefix, and salted visitor identifiers for traffic analysis and abuse prevention. Tracking is disabled when the browser sends Do Not Track or Global Privacy Control.</p>
       <h2>Retention and control</h2>
-      <p>Event-level data is scheduled for deletion after 90 days and is exposed only through an authenticated owner dashboard. Visitors may request deletion of data reasonably associated with them by contacting the address below.</p>
+      <p>When event-level analytics are enabled on other pages, event-level data is scheduled for deletion after 90 days and is exposed only through an authenticated owner dashboard. Visitors may request deletion of data reasonably associated with them by contacting the address below.</p>
       <h2>Contact</h2>
       <p>Questions can be sent to <a href="mailto:zhangxm@worldeology.com">zhangxm@worldeology.com</a>.</p>
     </article>

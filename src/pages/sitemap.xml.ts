@@ -7,6 +7,8 @@ const routes = [
   ['/research/', '0.9'],
   ...researchDirections.map(direction => [direction.href, '0.9']),
   ['/InteractNet/', '0.9'],
+  ['/blog/', '0.8'],
+  ['/blog/civility-algorithm/', '0.9'],
   ['/blog/cognitive-harness/', '0.8'],
   ['/faculty/zhangxm/projects/mariolm/', '0.8'],
   ['/faculty/zhangxm/notes/', '0.8'],
