@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Civility Algorithm — Worldeology</title>
+<meta name="description" content="Can a driver cutting into the turn lane cost you a green light? I replayed 140,767 trips to see how much later people got home.">
+<meta name="author" content="Xuanming Zhang">
+<link rel="canonical" href="https://worldeology.com/blog/civility-algorithm/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Civility Algorithm">
+<meta property="og:site_name" content="Worldeology">
+<meta property="og:description" content="One driver saved 8 seconds. Another missed the green and lost 48. Follow the same drivers twice to see what happens over a full commute.">
+<meta property="og:url" content="https://worldeology.com/blog/civility-algorithm/">
+<meta property="og:image" content="https://worldeology.com/blog/civility-algorithm/images/civility.jpg">
+<meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="In one simulated rush hour, a driver cut in and saved 8 seconds. One driver missed the green and lost 48 seconds. Nineteen more drivers each lost 2 seconds.">
+<meta name="twitter:creator" content="@XMZhangAI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Civility Algorithm">
+<meta name="twitter:description" content="One driver saved 8 seconds by cutting into the turn lane. A driver going straight missed the light and lost 48 seconds. Replay the simulation.">
+<meta name="twitter:image" content="https://worldeology.com/blog/civility-algorithm/images/civility.jpg">
+<meta name="twitter:image:alt" content="In one simulated rush hour, a driver cut in and saved 8 seconds. One driver missed the green and lost 48 seconds. Nineteen more drivers each lost 2 seconds.">
+<meta name="theme-color" content="#fcfbf7">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Fraunces_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="images/hour.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Civility Algorithm","url":"https://worldeology.com/blog/civility-algorithm/","author":{"@type":"Person","name":"Xuanming Zhang","url":"https://worldeology.com/faculty/zhangxm/"},"datePublished":"2026-12-29","image":"https://worldeology.com/blog/civility-algorithm/images/civility.jpg","publisher":{"@type":"Organization","name":"Worldeology","url":"https://worldeology.com/"}}</script>
+<script is:inline defer src="assets/results.js"></script>
+<script is:inline defer src="app.js"></script>
+</head>
+<body>
+<Fragment is:raw>
+<a href="#essay" class="skip">Skip to essay</a>
+<header id="bar"><div class="nav row">
+<a class="identity" href="https://worldeology.com/"><img src="assets/mark.svg" width="36" height="36" alt="">Worldeology</a>
+<nav aria-label="Article sections" id="links">
+<a href="/blog/">Blog</a><a href="#traffic">One light</a><a href="#drive">Six lights</a><a href="#hour">An hour?</a><a href="#methods">Methods</a><a href="#citation">Citation</a>
+</nav>
+<a class="code-link" href="research/civility-research.zip" download><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Code &amp; data</a>
+<button class="hamburger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open article navigation"><span></span><span></span></button>
+</div><div id="progress"></div></header>
+<main id="top">
+<article>
+<header class="mast row">
+<div class="kicker"><a href="/blog/">Research essays</a> <i></i> Algorithms &amp; society</div>
+<h1>The <em>Civility</em> Algorithm</h1>
+<p class="dek">How much longer does my commute take when other drivers cut in line?</p>
+<div class="by"><a href="https://worldeology.com/faculty/zhangxm/" rel="author">Xuanming Zhang</a><span></span><time datetime="2026-12-29">December 29, 2026</time><span></span><span id="reading">7 min read</span></div>
+</header>
+<figure class="cover row"><img width="2022" height="778" fetchpriority="high" src="images/hour.webp" alt="Two ways to spend an hour. On the left, I’m working out an idea at my desk. On the right, I’m behind the wheel in traffic."></figure>
+<div id="essay" class="story">
+<section id="commute">
+<p class="lede">On a good day, an hour of research can get me past a problem I’ve been stuck on all week. Some days I spend that same hour sitting in traffic.</p>
+<p>The part that really gets to me is that I’ve made the same drive in under twenty minutes. On the bad days, where do the other forty go?</p>
+<p>Usually I blame the number of cars on the road or the timing of the lights. But there’s one particular way I keep losing time that I wanted to put a number on.</p>
+<p>I’m going straight. My light is green. To my left there’s a long line of cars waiting to turn. The driver ahead of me cruises past that entire line, puts on a blinker near the front and stops.</p>
+<figure class="wide street"><img width="2023" height="777" loading="lazy" src="images/turn.webp" alt="The orange car tries to get between the first and second of five cars in the turn lane, leaving its rear end in a lane for straight traffic."><figcaption>The orange car wants to turn. The white car wants to go straight. They’re waiting for two different lights in the same lane.</figcaption></figure>
+<p>There’s no room to squeeze in. I can see a stretch of empty road right in front of the car, and I can’t get to it. By the time somebody lets the driver in, my light has turned red.</p>
+<p>I understand why people in the turn lane are annoyed. They’ve just lost a place in line. But I’m the one sitting through another red light, and <em>I wasn’t even trying to turn</em>.</p>
+<p>I wanted to answer two questions. How much earlier would I have made it through that light if the driver ahead had waited their turn? And how much earlier would I have gotten home if more people had waited their turn along the whole route?</p>
+</section>
+<section id="algorithm">
+<h2>How to measure a shortcut</h2>
+<p>I could time the drive home again tomorrow. But the cars around me would be different, and I might catch a green where I hit a red today. I need to drive home again <em>today</em>, behind the same driver, and have them make a different choice.</p>
+<p>That’s what I do in a simulation. I call the method <strong>the Civility Algorithm</strong>. I give everyone an ID, replay the same day with one decision changed, and compare each person’s finish time with their own finish time in the first run. For each person, I subtract the first time from the second. That gives me a list of individual gains and losses. I can look up my own trip, count how many people lost a minute or more, or add up the effects on everyone.</p>
+<p>You can do this wherever people share something they have to wait for. Write down when each person arrives, whose turn it is and how many people can get through. Give one person an earlier turn. Does that simply change who goes first, or does it also leave everyone else unable to move for a while?</p>
+<p>That distinction matters on my drive. A driver who finds a gap right away can take somebody else’s place in the turn lane. A driver who stops to wait for a gap can also use up the last few seconds of <em>my</em> green.</p>
+<p>For a whole community, the choice I can measure is how often people take a shortcut <em>when they have the opportunity</em>. If the lane going straight is gridlocked too, there’s no line to skip. Counting attempts alone would make a street where nobody can get ahead look exceptionally polite.</p>
+</section>
+<section id="traffic">
+<h2>Eight seconds in the wrong lane</h2>
+<p>I modeled a three-kilometer stretch of road with six traffic lights. At each light, cars can continue in two lanes or leave by a separate turn lane. Other cars join from side streets along the way. Let’s start at the last light, where I can follow the orange car from the drawing and one driver who wants to go straight.</p>
+<p>Five cars are waiting to turn. Once the arrow turns green, they go through two seconds apart. The orange car can be sixth, or it can squeeze in behind the first car and be second. Moving up four places saves eight seconds.</p>
+<p>In this run, it takes the driver eight seconds to get in. I thought that would wipe out the saving. Then I looked at the two lights.</p>
+<p>The turn arrow stays red for another fourteen seconds. Even after those eight seconds, the orange car is comfortably in second place when the arrow turns green. It turns 16 seconds into the replay instead of 24.</p>
+<p>The light for people going straight is already green. One driver would have crossed at second 10. The light turns red at second 12. With the lane blocked, that driver misses it and has to wait for the next green, at second 58.</p>
+<figure class="wide experiment" id="replay" aria-labelledby="replay-title">
+ <div class="eyebrow">One simulated rush hour · The last intersection</div>
+ <h3 id="replay-title">When do the two drivers get through?</h3>
+ <div role="group" class="seg" id="scenarios" aria-label="What the driver of the orange car does">
+ <button data-scene="queue" aria-pressed="false">Wait in line</button><button data-scene="gap" aria-pressed="false">Cut in immediately</button><button data-scene="blocked" aria-pressed="true">Block the lane for 8 s</button>
+ </div>
+ <div class="diagram" id="signal" aria-label="Times when two cars pass the light" role="img"></div>
+ <div id="replay-answer" class="explain" aria-live="polite"></div>
+ <figcaption>The clock starts when the orange car reaches the queue. Each green stretch shows when that lane can move. Choose a different action to see the same two drivers in the same traffic.</figcaption>
+</figure>
+
+<p>For the driver who missed the light, those <strong>48 seconds</strong> are the whole cost. The other drivers had different experiences. Of the 4,792 drivers in this simulation, including those who traveled just before and after the rush hour, 4,771 finished at exactly the same time in both runs. Nineteen lost two seconds each, one lost 48, and the driver of the orange car saved eight.</p>
+<p>To see what made the difference, try “Cut in immediately” above. The orange car turns just as early. This time every driver going straight makes it through on schedule.</p>
+<details id="compare"><summary>Who lost time, and how do I check the total?</summary>
+<div class="detailbody">
+<p>Of the twenty drivers who lost time, four were turning, fifteen went straight and lost two seconds apiece, and one went straight and lost 48. That makes 86 seconds lost by twenty people. Subtract the eight seconds the turning driver saved and the total rises by 78 seconds across all 4,792 trips.</p>
+<p>The four drivers in the turn lane lost eight seconds between them. That cancels out the eight seconds saved by the driver who cut in. All the extra waiting came from the straight lanes. I compared the number of cars still waiting to go straight every two seconds. For 76 seconds the blocked version had one extra car waiting. For two of those seconds it had a second extra car as well.</p>
+<div id="queue-history" role="img" aria-label="The queue had one extra car for 76 seconds, and a second extra car from second 6 to second 8."></div>
+<p>Counting the extra cars gives 76 + 2 = 78 seconds. Different drivers take turns being the extra car. The queues finally match 68 seconds after the orange car gets out of the way.</p>
+<p>We can also use the one-pass algorithm on this line. A blocked lane loses one potential crossing every two seconds. Restoring just the first one would save 76 seconds. Taking the other three in isolation gives 74, 72 and 70 seconds. The effects overlap. Restoring all four together saves 78 seconds, as the individual records confirm.</p>
+<p><a href="research/results/turn_drivers.csv" download>Check the 21 drivers’ times</a> or <a href="research/results/turn_queues.csv" download>inspect both queues</a>.</p>
+</div></details>
+</section>
+<section id="drive">
+<h2>What does that mean for my commute?</h2>
+<p>I was tempted to multiply those 48 seconds by six lights. Then I realized what I’d been assuming. I’d have to be the unlucky driver at every light, and I’d never get a second back.</p>
+<p>Think about the next intersection. If I get there a little late and we’re all waiting for the same red light, I can catch up. If I arrive just as the green ends, a few seconds can turn into a minute. To find out which happened, I followed the same cars all the way down the road.</p>
+<p>I simulated 200 rush hours, each in two versions. In both versions, the same people left at the same times, took the same routes and faced the same signal schedule. I changed how often a turning driver tried to pass the queue when the straight lane was moving fast enough to do it.</p>
+<p>In the first version, drivers tried once in twenty opportunities. In the second, they tried twice in five. Many drivers never got the chance. On this busy road, that worked out to <strong>2.6% and 16.4% of all turning drivers</strong> trying to cut in.</p>
+<p>I picked a driver whose change in travel time was right in the middle of the results for people who went straight through all six lights. Look at what happens between the third and fourth.</p>
+<figure class="wide experiment" id="journey" aria-labelledby="journey-title">
+ <div class="eyebrow">One driver · Two trips · Six lights</div>
+ <h3 id="journey-title">How far behind am I at each light?</h3>
+ <div class="keys"><span><i class="ink"></i>Fewer drivers cut in</span><span><i class="hot"></i>More drivers cut in</span></div>
+ <div id="route-chart" class="route"></div>
+ <div id="route-note" class="explain" aria-live="polite"></div>
+ <figcaption>Choose a light to compare the two crossing times, measured from departure. The bar at each light shows how much later this driver crossed in the second trip. Each time already includes everything that happened upstream.</figcaption>
+</figure>
+<p>At light three, the driver was 64 seconds behind. At light four, only 24. Where did the other 40 seconds go?</p>
+<p>In the first trip, the driver reached light four with 40 seconds of red left. In the second, the driver got there on green. Both times it took 40 seconds to drive the block and six more seconds in the queue while the light was green. The only difference was the wait for red to end. Being late had saved the driver that entire wait.</p>
+<p>By the end of the road the two trips had taken <strong>5 minutes 40 seconds and 7 minutes 4 seconds</strong>. The driver arrived 84 seconds later. That’s also the median difference across all the complete trips I followed on this busy road.</p>
+<h3 class="subhead">How often would I lose a minute and a half?</h3>
+<p>The simulation included 956,019 vehicles across the 200 rush hours, counting each vehicle once. Most turned off, joined partway along or traveled outside the peak. I kept the <strong>140,767 trips</strong> that started at the first block during the peak and went straight through all six lights. Each of those drivers has two finish times.</p>
+<p>For 56,552 of them, the second trip took at least 90 seconds longer. That’s about <strong>four drivers in ten</strong>. At the other end, 1,275 arrived at precisely the same time and 16 actually got there sooner.</p>
+<figure class="wide experiment" id="trip" aria-labelledby="trip-title">
+ <div class="eyebrow">Three kilometers · Six traffic lights</div>
+ <h3 id="trip-title">How much difference does traffic make?</h3>
+ <div class="road-control"><label for="volume">Straight traffic per hour</label><select id="volume"><option value="1100">1,100 cars · Quiet</option><option value="1450">1,450 cars</option><option value="1600">1,600 cars</option><option value="1680" selected>1,680 cars · Busy</option><option value="1740">1,740 cars · Near capacity</option></select></div>
+ <div class="keys"><span><i class="ink"></i>Driving time with no delays</span><span><i class="hot"></i>Time lost to delays</span></div>
+ <div id="travel" aria-live="polite"></div>
+ <div id="outcomes" aria-live="polite"></div>
+ <figcaption>The two trip times give each of 200 rush hours equal weight. The distribution below the bars counts each complete trip once. Change the traffic volume to see what happens at a different load.</figcaption>
+</figure>
+<p>On the busy road, the average trip took <strong>1 minute 18 seconds longer</strong>, a 22.5% increase. On the quieter road the difference was only seven seconds, even though more turning drivers managed to try the shortcut.</p>
+<p>The reason becomes clearer if you count the spaces left on a green. At 1,680 cars an hour, an average of 42 cars want to go straight in each 90-second cycle. The two lanes can pass 44. Stop in one lane for eight seconds during a busy green and you can lose four of those places. There were only two to spare.</p>
+<p>With lighter traffic, the line can clear before the green ends. With heavier traffic, the cars left over get first claim on the next green. That’s how I can lose time to a driver who was gone before I even got there.</p>
+<h2 id="hour">Could that turn twenty minutes into an hour?</h2>
+<p>My simulation covers three kilometers of road, a stretch that normally takes about six minutes. The most anyone lost on that stretch was <strong>4 minutes 4 seconds</strong>. That falls almost 36 minutes short of the delay I was trying to explain. So I turned the question around. How long a line would I have to get stuck behind to lose forty minutes?</p>
+<p>Imagine I leave home an hour into the morning rush. At the busiest intersection, 42 cars have been arriving every cycle. If only 25 get through, every cycle leaves 17 more cars in line. After 40 cycles, there are 680 ahead of me. At 25 cars per cycle, waiting for them to get through would take about 41 minutes.</p>
+<figure class="wide experiment" id="backlog" aria-labelledby="backlog-title">
+ <div class="eyebrow">A check on the scale of the delay</div>
+ <h3 id="backlog-title">What would a forty-minute queue take?</h3>
+ <div class="lab-control"><label for="passed">Cars that get through each cycle</label><input id="passed" type="range" min="20" max="44" step="1" value="25"><output id="passed-count" for="passed">25</output></div>
+ <div id="backlog-bars"></div>
+ <div id="backlog-answer" class="explain" aria-live="polite"></div>
+ <figcaption>Start with an empty queue. Each cycle lasts 90 seconds and brings 42 cars. Move the slider to 40 to see what happens if one lane loses four spaces on every green. This estimate assumes a steady rate, room for the queue to grow and no one leaving the line.</figcaption>
+</figure>
+<p>Even if one lane lost four places <em>every cycle for an hour</em>, 40 cars could still get through per cycle. That would leave 80 cars ahead of me, or about three minutes of extra waiting. To lose forty minutes at this one intersection, I’d need to explain why roughly nineteen places out of 44 kept disappearing. On a whole route, shorter waits at several bottlenecks could also add up.</p>
+<p>That changes what I’d watch on my next bad commute. When the light turns green, how many cars actually get through? Is the road on the far side already full? And when the light turns red, is the line longer than it was a cycle ago?</p>
+<p id="closing">I started out watching the car that cut in front of me. I still find it maddening. But if I want to know where the rest of my hour went, the most useful thing to watch is the back of the line.</p>
+</section>
+</div>
+<div class="story backmatter">
+<section id="methods">
+<h2>Methods and data</h2>
+<p>The results come from a traffic simulation. The download includes the model, its inputs, paired results and tests. You can follow one car by looking up its vehicle number within a given run.</p>
+<details><summary>Check the 140,767 commutes and the six crossing times</summary><div class="detailbody">
+<p>Each pair uses one demand level, one random seed and two rules for the fraction of eligible opportunities taken. Vehicle numbers match within the pair. The 200 seeds run from 10001 to 10200. The full-route sample starts in the peak hour at block one and goes straight past light six.</p>
+<p>With demand of 1,680 cars an hour the two rules produce 9,889 attempts among 377,823 peak turning decisions and 61,388 among 374,893. Eligibility and the time at which a car reaches a turn can change along with traffic.</p>
+<p>For each full trip, subtract the time under the 5% rule from the time under the 40% rule. Sort those differences to find the median. At each demand level the example trip has that median change. Among ties, choose the pair closest to the two median trip lengths in total absolute distance, then the earliest seed and lowest vehicle number. The featured trip is vehicle 752 in run 10002.</p>
+<p>The mean of the 200 rush-hour differences is 78.15 seconds on the busy road. Weighting each trip equally gives 78.44 seconds. The median of the 140,767 individual differences is 84 seconds. The largest difference is 244 seconds, an observation for this sample.</p>
+<p><a href="research/results/matched_examples.csv" download>Six crossing times per example</a> · <a href="research/results/matched_trips.csv" download>Sample sizes and outcomes</a> · <a href="research/results/matched_histogram.csv" download>Counts for each delay</a></p>
+</div></details>
+<details><summary>Check the estimate for a forty-minute queue</summary><div class="detailbody">
+<p>This is a separate calculation at one bottleneck. Starting empty, 40 cycles of 42 arrivals and a constant capacity of <var>c</var> vehicles per cycle leave <var>B</var> = 40 × max(0, 42 − <var>c</var>) vehicles waiting. At the end of the hour, the time to serve those vehicles at the same average rate is approximately 90 × <var>B</var> / <var>c</var> seconds. Solving for 2,400 seconds gives a capacity of 25.2 vehicles per cycle.</p>
+<p>It estimates the time to clear the people ahead of a new arrival. Real service comes in bursts, and if the line spreads into neighboring intersections, the arrival rate can change. A count of 25 cars per green would still leave the cause open. Check whether anyone was waiting to go, whether there was room beyond the light and whether a turning car actually blocked the lane.</p>
+</div></details>
+<details><summary>Reproduce the orange car’s turn</summary><div class="detailbody">
+<p>Open the <a href="research/results/turn_drivers.csv" download>driver records</a>. Vehicle 1233 is the orange car. Vehicle 3286 is the driver who missed the green. The three time columns give the seconds after the orange car reached the last queue. The two change columns subtract the normal trip from the two alternatives. Negative values mean earlier arrivals.</p>
+<p>In the archived data, look for demand 1,680 and random seed 11303. For the additional replay with an immediate gap I held the arrival history fixed and changed only the gap available to the orange car. The six-light simulator uses the same two-second steps for all three versions. The queue calculation checks directly that arrivals to the final straight lanes agree.</p>
+<p>In 50 of the 2,000 busy-road tests the chosen driver cut in at the last light and saved exactly eight seconds. In 22 of those 50, total waiting stayed the same. In eight it rose by more than half an hour when summed over all drivers. A driver’s own saving alone tells us very little about what happened behind them.</p>
+</div></details>
+<details class="proof" id="proof"><summary>The general algorithm, its proof and a Python implementation</summary>
+<div class="detailbody">
+<h3>From a personal delay to a shared cost</h3>
+<p>For a person, subtract the two finish times. For a group, add those differences. If all that matters is the total, we can skip tracking names and count the people still waiting at each instant.</p>
+<p>Let <var>F<sub>u</sub></var> and <var>F′<sub>u</sub></var> be person <var>u</var>’s completion times before and after a change. Keep each arrival time fixed. Let <var>N(t)</var> and <var>N′(t)</var> count everyone who has arrived but has yet to finish in the two histories. Through final completion,</p>
+<div class="math">∑<sub>u</sub> (<var>F′<sub>u</sub> − F<sub>u</sub></var>) = ∫ (<var>N′(t) − N(t)</var>) d<var>t</var>.</div>
+<p>Each person contributes one to the count throughout their time in the system. Integrating that contribution gives their time from arrival to completion. Subtracting cancels the common arrival time. If the amount of work each person needs is unchanged, the difference is entirely waiting time. The counts recover the total. To see who gained, keep the individual records.</p>
+<h3>One more place at one instant</h3>
+<p>Suppose a line could have let through one extra car. From then on, the line would be one car shorter until it cleared. To find the value of that place, we only need the time until the original queue next empties. Read the observations backward. Add the interval length whenever the queue is positive and reset the running sum to zero whenever it is empty. Write down each sum. One pass answers the question at every instant.</p>
+<p>For more than one extra place, some of the benefit can disappear before the queue clears. Here is the general calculation.</p>
+<p>Divide a fixed history into <var>n</var> intervals of lengths <var>w<sub>t</sub> &gt; 0</var>. At the start of interval <var>t</var>, <var>a<sub>t</sub></var> units arrive, then up to <var>c<sub>t</sub></var> can leave. The rest wait for the interval. Allow an unlimited queue with fixed starting backlog, no lost work and no response in future arrivals or service. The queue after service follows Lindley’s recursion. <a href="#ref1">[1]</a></p>
+<div class="math"><var>Q<sub>t</sub></var> = max(0, <var>Q<sub>t−1</sub> + a<sub>t</sub> − c<sub>t</sub></var>)</div>
+<p>For each possible time <var>i</var>, restore <var>b &gt; 0</var> units of service at that time alone. Return <var>D<sub>i</sub></var>, the total waiting this would save through the end of the record. For a full accounting, continue until the queue clears. Units can be individual cars or equal jobs. For divisible work, the answer measures the reduction in accumulated workload over time.</p>
+<h3>What survives from one interval to the next</h3>
+<p>The first reduction in the queue is <var>z<sub>i</sub></var> = min(<var>b</var>, <var>Q<sub>i</sub></var>). If the reduction was <var>d</var> just before time <var>t</var>, the new queue is max(0, <var>Q<sub>t</sub> − d</var>). The reduction therefore becomes min(<var>d</var>, <var>Q<sub>t</sub></var>). It can shrink, but it can never grow back. Write <var>z<sub>t</sub></var> = min(<var>b</var>, <var>Q<sub>t</sub></var>). Induction gives</p>
+<div class="math"><var>D<sub>i</sub></var> = ∑<sub>t=i</sub><sup>n</sup> <var>w<sub>t</sub></var> min(<var>z<sub>i</sub>, …, z<sub>t</sub></var>).</div>
+<p>Find the first later index <var>j</var> with a strictly smaller <var>z</var>. Up to that point the reduction stays at <var>z<sub>i</sub></var>. Starting at the drop, the remaining answer is exactly <var>D<sub>j</sub></var>. Let <var>P<sub>i</sub></var> sum the durations before <var>i</var>. If there’s no drop, use <var>j = n + 1</var> and <var>D<sub>n+1</sub> = 0</var>.</p>
+<div class="math"><var>D<sub>i</sub> = z<sub>i</sub></var> (<var>P<sub>j</sub> − P<sub>i</sub></var>) + <var>D<sub>j</sub></var></div>
+<div class="codehead"><span>Python · zero-based indices</span><a href="research/civility_scan.py" download>Download .py</a></div>
+<pre class="code"><code>from itertools import accumulate
+
+def scan(q, b, w):
+    n = len(q)
+    z = [min(b, x) for x in q]
+    p = list(accumulate(w, initial=0))
+    d = [0] * (n + 1)
+    stack = []
+    for i in reversed(range(n)):
+        while stack and z[stack[-1]] &gt;= z[i]:
+            stack.pop()
+        j = stack[-1] if stack else n
+        d[i] = z[i] * (p[j] - p[i]) + d[j]
+        stack.append(i)
+    return d[:-1]</code></pre>
+<h3>Why this is optimal for the stated problem</h3>
+<p>A monotone stack holds candidates for the next drop. Each index enters once and leaves at most once. This uses O(<var>n</var>) memory and Θ(<var>n</var>) time under unit-cost arithmetic. Writing down all <var>n</var> answers already requires Θ(<var>n</var>) time. To choose one intervention, take the largest answer among the eligible times. On a road network, passing one light changes arrivals at the next, so I use the full paired replay for trip times.</p>
+<p>Fix the durations and <var>b</var>. Two queue histories give identical answers at every time exactly when their capped histories <var>z</var> agree. The formula proves one direction. For the other, take the last index where two capped histories differ. Starting there, the larger value contributes a strictly larger first term, since the duration is positive. None of the later terms can be smaller because the suffixes agree.</p>
+<p>For positive integer <var>b</var> and integer queues, all (<var>b</var> + 1)<sup><var>n</var></sup> capped histories are possible with unrestricted arrivals and capacities. An exact fixed-length encoding therefore needs at least ⌈<var>n</var> log<sub>2</sub>(<var>b</var> + 1)⌉ bits. Packing the digits in base <var>b</var> + 1 attains that bound. For one extra crossing that is one bit per observation. The implementation uses ordinary arrays.</p>
+<h3>Several missed crossings</h3>
+<p>When a lane is blocked, several cars may lose a chance to pass. Let <var>r<sub>t</sub></var> count the opportunities restored at each time and let <var>h<sub>t</sub></var> be the resulting reduction in the queue, starting at <var>h<sub>0</sub> = 0</var>. The same argument gives</p>
+<div class="math"><var>h<sub>t</sub></var> = min(<var>Q<sub>t</sub>, h<sub>t−1</sub> + r<sub>t</sub></var>).</div>
+<p>The joint saving is ∑<sub>t</sub> <var>w<sub>t</sub> h<sub>t</sub></var>. Restoring more opportunities leaves a queue no larger at any time. The running minimum for an additional intervention can then only stay the same or decrease. This proves diminishing returns, also called submodularity. Adding the values of separate interventions can count the same waiting time more than once.</p>
+<p>The calculation draws on work on queueing externalities, nearest smaller values and subarray minima. <a href="#ref2">[2]</a> <a href="#ref3">[3]</a> <a href="#ref4">[4]</a> The result here connects those ideas to the smallest record needed to value every single restoration on a fixed history.</p>
+</div></details>
+<details><summary>Try the same calculation on a shared computer</summary><div class="detailbody">
+<p>Suppose I share one computer with Maya and Leo. We all have five-minute experiments. Maya goes first, then Leo, then me. I need my result for a meeting and ask to go first.</p>
+<p>If my data is ready, I save ten minutes. Maya and Leo lose five each. Now suppose my upload needs two minutes and we keep the machine idle while we wait for it. All three results come two minutes later than if I had been ready.</p>
+<figure class="experiment lab-example" aria-labelledby="lab-title" id="lab">
+  <div class="eyebrow">One computer · Three experiments</div>
+  <h3 id="lab-title">What happens if I go first?</h3>
+  <div class="lab-control"><label for="upload">Time the computer sits idle</label><input id="upload" type="range" min="0" max="5" step="1" value="2"><output id="upload-time" for="upload">2 min</output></div>
+  <div class="labTimeline" id="lab-chart" role="img"></div>
+  <div class="clock-label">Minutes since we asked to run our experiments</div>
+  <div id="lab-answer" class="explain" aria-live="polite"></div>
+  <figcaption>Each bar ends when that person gets their result. Move the slider to zero to see what happens when my data is ready.</figcaption>
+</figure>
+<p>Going first shifts time between people. Keeping the computer idle adds waiting, just as blocking a lane uses up time when cars could have crossed.</p>
+</div></details>
+<details><summary>How the street, drivers and traffic lights work</summary><div class="detailbody">
+<p>Each of the six 500 m blocks has two lanes going straight and a separate line of cars waiting to turn at its end. At 45 km/h, each block takes 40 seconds with no delay. A block holds 140 vehicles, including moving cars. When it fills, incoming traffic waits upstream. The model groups vehicles into queues with fixed routes. It does not resolve individual following distances or a short turn lane overflowing into the next lane.</p>
+<p>In each 90-second cycle, traffic going straight gets 44 seconds of effective green. A lane can pass one car every two seconds. Turning cars get 22 seconds starting at second 46. The lights start their cycles at offsets of 0, 34, 72, 14, 58 and 4 seconds. The two straight lanes together can pass up to 1,760 cars per hour. The signal design and lane choices draw on traffic engineering and lane-choice studies. <a href="#ref5">[5]</a> <a href="#ref6">[6]</a> <a href="#ref7">[7]</a></p>
+<p>For target straight demand <var>q</var> cars per hour, independent Poisson arrivals have rates <var>q</var> + 320 at the main entrance and 320 at each later entrance. At each junction a car turns off with probability 320 / (<var>q</var> + 320). The hour of peak demand has 15 minutes of lighter traffic on either side at 65% of that rate. The simulation continues until everyone leaves.</p>
+<p>A driver can try to cut in when the straight light is green, at least two cars are waiting to turn, and there is enough green left to reach the front at the normal discharge rate. The driver first joins the straight queue. When they reach the front, if a turn queue remains and its light is red, the model gives them a 50% chance of finding no gap. They can then occupy one straight lane for up to eight seconds or until the turn phase begins. Once they merge behind the first car they still have to wait for their turn light.</p>
+</div></details>
+<details><summary>How I calculated the averages and checked the assumptions</summary><div class="detailbody">
+<p>Each of the 2,000 single-driver comparisons at each demand level starts with an orderly run. I choose one eligible driver uniformly from the peak hour and change only their decision. Total time includes every driver through final exit. In the 2,000 busy-road trials a median of six people finished later per attempt. In 1,216 trials total waiting stayed the same. The 200 largest increases accounted for 79% of the net increase in waiting. These trials change just one decision, unlike the full-commute comparison.</p>
+<p>The commute experiment pairs 200 runs per demand level. I keep the same arrival times, routes, signals and random draws, and change the chance of trying when an opportunity arises from 5% to 40%. Opportunities can change as the queues change. I divide peak attempts by all peak turning decisions. For trip times, I average over drivers who start at the first block during the peak and continue through all six lights, then average those means across runs. In a separate check I matched everyone who tried under the 40% rule, including outside the peak, to their own trip with no attempts anywhere. On the busy road these drivers arrived 15.5 seconds later on average when cutting in was common.</p>
+<p>At 1,680 cars per hour the estimated trip difference is 78.2 seconds. The approximate 95% Monte Carlo margin is 2.3 seconds. How long a driver can block a lane matters much more. With a four-second limit the difference falls to 37.6 seconds. With a sixteen-second limit it rises to 114.3 seconds.</p>
+<p>The archive also contains a controlled test of a single light. Holding the number of cars and the total time blocked fixed, ten interruptions on alternating greens add 32 minutes of waiting across 840 cars. Put those interruptions on consecutive greens and the same 840 cars lose 302 minutes in total. That’s 9.44 times the <em>added</em> waiting. Average waiting per driver rises from 46.3 to 65.6 seconds.</p>
+</div></details>
+<details><summary>What would it take to compare two cities?</summary><div class="detailbody">
+<p>I’d start by counting how often drivers have a real chance to cut in. In one test I kept their probability of trying at 40% whenever they had the chance. With all six lights changing together, 4.6% of turning drivers tried. When I staggered the lights by one block’s travel time, 17.6% tried. The trip actually got shorter, from 8.52 to 7.06 minutes. The lights had changed the opportunities.</p>
+<p>For a comparison, record the conditions <var>H</var> just before the decision, including queue lengths, lane speeds, space to merge, remaining green and access to the turn lane earlier. Exclude mandatory merges, lane closures and ordinary zipper merging. Estimate each population’s probability <var>π(H)</var> of trying given an eligible opportunity. Average over a common distribution <var>μ</var> of conditions that both populations encounter.</p>
+<div class="math"><var>S<sub>μ</sub></var> = 1 − ∫ <var>π(H)</var> d<var>μ(H)</var></div>
+<p>This is the probability of taking one’s turn under comparable conditions. To estimate the time cost separately, measure how much usable green is lost when vehicles are waiting and there is space downstream. Compare similar unblocked periods and check the predictions on other days.</p>
+</div></details>
+<details><summary>Run the code or inspect the data</summary><div class="detailbody">
+<p>Unzip the package and use Python 3.10 or later. All scripts use the standard library. The first command checks the full-route samples, the second replays the turn and the others check the calculations. Run <code>python3 matched_trips.py 4</code> to rebuild all five trip samples using four processes.</p>
+<pre class="code"><code>python3 verify_trips.py
+python3 replay_turn.py
+python3 test_scan.py
+python3 check_results.py
+python3 article_numbers.py</code></pre>
+<div class="downloads"><a href="research/civility_scan.py" download>Queue algorithm</a><a href="research/test_scan.py" download>Tests</a><a href="research/individual.csv" download>Single-driver trials</a><a href="research/corridor.csv" download>Six-light averages</a></div>
+</div></details>
+<details><summary>What does this page count?</summary><div class="detailbody"><p>The article records daily counts of views, visits from X, visits reaching the commute and conclusion, interactions with diagrams and downloads. Each event counts at most once per page load. The counter stores no visitor IDs, IP addresses, cookies or full URLs. It respects Do Not Track and Global Privacy Control. Service providers may process network requests to deliver the site.</p></div></details>
+<a href="research/civility-research.zip" download class="action"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Download code &amp; data <span>ZIP</span></a>
+</section>
+<section id="references">
+<h2>References</h2>
+<ol class="refs">
+<li id="ref1">D. V. Lindley (1952). <a href="https://doi.org/10.1017/S0305004100027638">The theory of queues with a single server.</a> Mathematical Proceedings of the Cambridge Philosophical Society 48, 277–289.</li>
+<li id="ref2">R. Jacobovic, N. Levering &amp; O. Boxma (2023). <a href="https://doi.org/10.1007/s11134-023-09878-8">Externalities in the M/G/1 queue</a> (LCFS-PR versus FCFS). Queueing Systems 104, 239–267.</li>
+<li id="ref3">N. Sitchinava &amp; R. Svenning (2024). <a href="https://doi.org/10.1145/3626183.3659979">The All Nearest Smaller Values Problem Revisited in Practice, Parallel and External Memory.</a> SPAA ’24.</li>
+<li id="ref4">NeetCode. <a href="https://neetcode.io/solutions/sum-of-subarray-minimums">Sum of Subarray Minimums.</a> See the dynamic programming and stack solution for the unweighted recurrence.</li>
+<li id="ref5">Federal Highway Administration (2008). <a href="https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter3.htm">Traffic Signal Timing Manual</a>, chapter 3, FHWA-HOP-08-024.</li>
+<li id="ref6">J. Zhao, J. Yao, S. He &amp; Y. Han (2017). <a href="https://doi.org/10.1155/2017/2130385">Operational Efficiency Evaluation of Intersections with Dynamic Lane Assignment Using Field Data.</a> Journal of Advanced Transportation.</li>
+<li id="ref7">N. Mehr, R. Li &amp; R. Horowitz (2021). <a href="https://doi.org/10.1016/j.trb.2020.11.004">A game theoretic macroscopic model of lane choices at traffic diverges with applications to mixed-autonomy networks.</a> Transportation Research Part B 144, 45–59.</li>
+</ol>
+</section>
+<section id="citation">
+<h2>Citation</h2>
+<p class="cite-text">Zhang, Xuanming. “The Civility Algorithm.” <em>Worldeology</em>, December 29, 2026.</p>
+<div class="bib"><div class="codehead"><span>BibTeX</span><button class="copy" data-copy="bibtex">Copy BibTeX</button></div>
+<pre id="bibtex">@misc{zhang2026civility,
+  author = {Zhang, Xuanming},
+  title = {The Civility Algorithm},
+  year = {2026},
+  month = dec,
+  howpublished = {Worldeology},
+  url = {https://worldeology.com/blog/civility-algorithm/}
+}</pre></div>
+<div class="endtools"><a href="research/citation.bib" download>Download .bib</a><button class="copy" data-copy="link">Copy article link</button></div>
+</section>
+</div>
+</article>
+</main>
+<footer class="row"><a class="identity" href="https://worldeology.com/"><img width="31" height="31" src="assets/mark.svg" alt="">Worldeology</a><span>© 2026 Xuanming Zhang</span><a href="/blog/">All essays</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></footer>
+</Fragment>
+<script is:inline defer src="readership.js"></script>
+</body>
+</html>
