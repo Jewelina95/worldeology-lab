@@ -1,0 +1,55 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+const reading = [
+  { title: 'Cognitive Harness', href: '/blog/cognitive-harness/', topic: 'Reasoning',
+    description: 'How can an AI system catch a mistake and carry what it learns into its next attempt?' },
+  { title: 'MetaMind', href: '/faculty/zhangxm/blog/MetaMind/', topic: 'Social cognition',
+    description: 'What does a model need to know about someone else’s beliefs before it can predict what they’ll do?' },
+];
+---
+<SiteLayout title="Blog — Worldeology" description="Research essays from Worldeology on cognition, decisions and interaction." headerTone="paper">
+  <main id="main" class="essays">
+    <h1>Blog</h1>
+    <a class="lead-story" href="/blog/civility-algorithm/">
+      <img alt="An orange car blocks a lane as it tries to squeeze into a line of cars waiting to turn." src="/blog/civility-algorithm/images/turn.webp" width="2023" height="777"/>
+      <div>
+        <p class="index-label">Interactive essay · December 29, 2026</p>
+        <h2>The Civility Algorithm</h2>
+        <p>How much time can you lose to the left-turn lane if you never turn left? I simulated 140,767 trips twice to find out.</p>
+        <span>Read the essay <i aria-hidden="true">↗</i></span>
+      </div>
+    </a>
+    <div class="other">
+      {reading.map(item=><a href={item.href}><small>{item.topic}</small><h2>{item.title}</h2><p>{item.description}</p><i aria-hidden="true">↗</i></a>)}
+    </div>
+  </main>
+  <SiteFooter />
+</SiteLayout>
+<style>
+  :global(.header-paper .site-header){color:var(--ink);background:rgba(241,238,229,.96);border-color:var(--line)}
+  .essays{width:var(--page);max-width:1260px;margin:auto;padding:clamp(8rem,11vw,12rem) 0 7rem}
+  h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:405;letter-spacing:-.047em}
+  h1{font-size:clamp(5.6rem,11vw,10.5rem);line-height:.95}
+  a{display:grid;align-items:center;gap:2.5vw;border-top:1px solid var(--line);padding:2rem 0}
+  a:hover h2,a:hover span{color:#ac3915}
+  .lead-story{grid-template-columns:1.3fr 1fr;gap:4vw;margin-top:1.25rem;padding:2.6rem 0}
+  .lead-story img{width:100%;height:auto}
+  .lead-story h2{margin:.35em 0 .22em;font-size:clamp(2.6rem,4.4vw,4.75rem);line-height:.99;text-wrap:balance}
+  .lead-story span{display:block;font-weight:720;margin-top:1em}
+  .index-label,small{font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#953710}
+  .other a{grid-template-columns:1fr 1.8fr 2.2fr 2rem}
+  .other h2{font-size:clamp(1.7rem,2.8vw,2.65rem);line-height:1.1}
+  .other a:last-child{border-bottom:1px solid var(--line)}
+  i{font-style:normal;font-size:1.3rem}
+  p{font-size:1.12rem;line-height:1.55}
+  @media(max-width:810px){
+    .essays{width:calc(100% - 42px);padding:7.3rem 0 4rem}
+    .lead-story,.other a{grid-template-columns:1fr;padding:1.65rem 0}
+    .other a{position:relative;gap:.55rem}.other i{position:absolute;top:1rem;right:.2rem}
+    .lead-story{gap:1.45rem}.index-label,small{font-size:.7rem}
+    .other h2{font-size:2rem}.lead-story h2{font-size:clamp(2.4rem,8.3vw,3.9rem)}
+    p{font-size:1.02rem}
+  }
+</style>
