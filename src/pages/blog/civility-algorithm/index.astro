@@ -26,10 +26,10 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Fraunces_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="images/hour.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=68cbdf4bbd99">
 <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Civility Algorithm","url":"https://worldeology.com/blog/civility-algorithm/","author":{"@type":"Person","name":"Xuanming Zhang","url":"https://worldeology.com/faculty/zhangxm/"},"datePublished":"2026-12-29","dateModified":"2026-12-30","image":"https://worldeology.com/blog/civility-algorithm/images/civility.jpg","publisher":{"@type":"Organization","name":"Worldeology","url":"https://worldeology.com/"}}</script>
 <script is:inline defer src="assets/results.js"></script>
-<script is:inline defer src="app.js"></script>
+<script is:inline defer src="app.js?v=8d9d67f1ee66"></script>
 </head>
 <body>
 <Fragment is:raw>
@@ -39,7 +39,7 @@
 <nav aria-label="Article sections" id="links">
 <a href="/blog/">Blog</a><a href="#algorithm">Algorithm</a><a href="#traffic">Traffic</a><a href="#pace">AI safety</a><a href="#seminar">Psychology</a><a href="#methods">Methods</a><a href="#citation">Citation</a>
 </nav>
-<a class="code-link" href="research/civility-research.zip" download><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Code &amp; data</a>
+<a class="code-link" href="research/civility-research.zip?v=a3d2ff471ce4" download><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Code &amp; data</a>
 <button class="hamburger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open article navigation"><span></span><span></span></button>
 </div><div id="progress"></div></header>
 <main id="top">
@@ -88,7 +88,7 @@
 <div><dt>target</dt><dd><strong>What average would you like to reach?</strong> Give it in the same units as <i>h</i>. For a time that falls as participation rises, set a ceiling. For a success rate that rises, set a floor.</dd></div>
 </dl>
 <div class="returns"><span>Returns</span><div>The prediction under independent choices, the full range at the same <i>p</i>, and the minimum participation rate needed to reach the target under each assumption.</div></div>
-<figcaption><a href="#calculator">Try your own inputs</a> &nbsp; · &nbsp; <a href="research/civility_profile.py" download>Python implementation</a> &nbsp; · &nbsp; <a href="research/cases.json" download>All three inputs</a></figcaption>
+<figcaption><a href="#calculator">Try your own inputs</a> &nbsp; · &nbsp; <a href="research/civility_profile.py?v=eb1aa1960fa4" download>Python implementation</a> &nbsp; · &nbsp; <a href="research/cases.json?v=56ef780af165" download>All three inputs</a></figcaption>
 </figure>
 <p>Here’s how I do the calculation. Let <var>K</var> count how many participate in a round. For each possible count <var>k</var>, put the chance of seeing it, <var>q[k]</var>, directly under its outcome, <var>h[k]</var>. Multiply down each column and add across.</p>
 <div class="formula main-sum"><div>Expected outcome = <span class="summ">∑<small>k = 0 … n</small></span> q[k] h[k]</div><p>The probabilities add to 1. Their average count, ∑ k q[k], is np.</p></div>
@@ -116,7 +116,7 @@
  <div id="answer" aria-live="polite"></div></div>
  <details class="equations"><summary>See the two arrangements that reach the limits</summary><div class="detailbody" id="witness"></div></details>
  </div>
- <div class="edit-actions"><button type="button" id="copycalc">Copy Python call</button><button type="button" id="exportcalc">Save inputs as JSON</button><a href="research/civility-research.zip" download>Python &amp; data</a></div>
+ <div class="edit-actions"><button type="button" id="copycalc">Copy Python call</button><button type="button" id="exportcalc">Save inputs as JSON</button><a href="research/civility-research.zip?v=a3d2ff471ce4" download>Python &amp; data</a></div>
  <div id="copy-result" role="status"></div>
 </div>
 <figcaption>The shaded area contains every attainable average. The blue curve follows independent choices. The vertical orange segment shows the range at <i>p</i>. The dashed horizontal line marks the target. Values reflect the displayed model and are rounded for reading.</figcaption>
@@ -315,7 +315,7 @@
 </figure>
 <p>On the road, every group makes some difference. The first switch saves an average of 11.2 seconds. The sixth saves 14.6. I’d get far more of my evening back by making the considerate choice easier at every junction than by trying to synchronize the drivers.</p>
 <p id="closing">I started out wondering whether the people in one city were more considerate than the people in another. Now I’d like to try an experiment. Keep the people. Keep every choice they’re willing to make for someone else. Change the rules of the place. How much of the difference between the two cities would still be there?</p>
-<div class="endlinks"><a href="#calculator">Run your own example ↑</a><a href="research/civility-research.zip" download>Download code &amp; data ↓</a></div>
+<div class="endlinks"><a href="#calculator">Run your own example ↑</a><a href="research/civility-research.zip?v=a3d2ff471ce4" download>Download code &amp; data ↓</a></div>
 </section>
 </div>
 <div class="story backmatter">
@@ -323,7 +323,7 @@
 <h2>Methods and data</h2>
 <p>The same function generates all three tables. The complete inputs and the Python implementation are available separately or together with the simulation and its checks.</p>
 <details><summary>Run all three cases or supply your own</summary><div class="detailbody">
-<p>Use Python 3.10 or newer. Download <a href="research/civility_profile.py" download>civility_profile.py</a> and <a href="research/cases.json" download>cases.json</a> into the same directory. The first command prints the answers and the mixtures that reach both limits. The second uses a file saved by the <a href="#calculator">interactive calculator</a>.</p>
+<p>Use Python 3.10 or newer. Download <a href="research/civility_profile.py?v=eb1aa1960fa4" download>civility_profile.py</a> and <a href="research/cases.json?v=56ef780af165" download>cases.json</a> into the same directory. The first command prints the answers and the mixtures that reach both limits. The second uses a file saved by the <a href="#calculator">interactive calculator</a>.</p>
 <pre><code>python3 civility_profile.py cases.json
 python3 civility_profile.py my_case.json</code></pre>
 <p>Or call the function directly. The rows in the tables are rounded for display. The file preserves the full precision of the simulation.</p>
@@ -340,7 +340,7 @@ n, required = 4, 2
 h = [int(k &gt;= required) for k in range(n + 1)]
 print(civility(h, 0.5, 0.9))</code></pre>
 <p>Pass just <code>civility(h, p)</code> for the forward problem, including a constant or nonmonotone row. Probabilities in the input file are fractions. If the target is unattainable, the corresponding rate is <code>None</code>. The labels favorable and robust mean that some admissible arrangement reaches the target or that every admissible arrangement does, respectively. Those are statements about the mean over rounds.</p>
-<p>The <a href="research/test_profile.py" download>test suite</a> checks both chains against exhaustive enumeration, compares the inverse with analytic threshold rules, and tests decreasing rows, invalid inputs and extreme rates.</p>
+<p>The <a href="research/test_profile.py?v=36c1b4890a49" download>test suite</a> checks both chains against exhaustive enumeration, compares the inverse with analytic threshold rules, and tests decreasing rows, invalid inputs and extreme rates.</p>
 </div></details>
 <details class="formal"><summary>Defining willingness when the stakes change</summary><div class="detailbody">
 <p>Call the privately attractive policy 0 and the policy that takes on a cost for others 1. In a situation <var>x</var>, let <var>cᵢ(x)</var> be the private advantage of option 0 over 1 for person <var>i</var>. Let <var>bᵢ(x)</var> be the benefit they expect option 1 to confer on others, measured in specified units. Both are positive on the tradeoffs of interest. Include sanctions and reputation in private payoffs. Fix whose welfare counts and how it is measured before fitting the rule.</p>
@@ -420,10 +420,10 @@ python3 profile_results.py
 python3 verify_trips.py
 python3 replay_turn.py
 python3 street_profiles.py 4</code></pre>
-<p>To inspect the implementation directly, download <a href="research/civility_profile.py" download>civility_profile.py</a>. The separate queue routines in the archive offer another way to check total waiting in the single-light experiment. <a href="#ref1">[6]</a> <a href="#ref2">[7]</a> <a href="#ref3">[8]</a></p>
+<p>To inspect the implementation directly, download <a href="research/civility_profile.py?v=eb1aa1960fa4" download>civility_profile.py</a>. The separate queue routines in the archive offer another way to check total waiting in the single-light experiment. <a href="#ref1">[6]</a> <a href="#ref2">[7]</a> <a href="#ref3">[8]</a></p>
 </div></details>
 <details><summary>What does this page count?</summary><div class="detailbody"><p>The article records daily counts of views, visits from X, visits reaching the commute and conclusion, interactions with diagrams and downloads. Each event counts at most once per page load. The counter stores no visitor IDs, IP addresses, cookies or full URLs. It respects Do Not Track and Global Privacy Control. Service providers may process network requests to deliver the site.</p></div></details>
-<a href="research/civility-research.zip" download class="action"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Download code &amp; data <span>ZIP</span></a>
+<a href="research/civility-research.zip?v=a3d2ff471ce4" download class="action"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Download code &amp; data <span>ZIP</span></a>
 
 </section>
 <section id="references">
@@ -465,6 +465,6 @@ python3 street_profiles.py 4</code></pre>
 </main>
 <footer class="row"><a class="identity" href="https://worldeology.com/"><img width="31" height="31" src="assets/mark.svg" alt="">Worldeology</a><span>© 2026 Xuanming Zhang</span><a href="/blog/">All essays</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></footer>
 </Fragment>
-<script is:inline defer src="readership.js"></script>
+<script is:inline defer src="readership.js?v=19c6d3926e62"></script>
 </body>
 </html>
