@@ -387,3 +387,139 @@ footer.row{flex-wrap:wrap}
 }
 
 @media(min-width:941px) and (max-width:1140px){.nav nav{gap:1rem}.nav a{font-size:.84rem}.nav a.identity{font-size:1.42rem}.nav{gap:1.1rem}.code-link{padding-left:1rem}}
+
+/* The algorithm, the notebook and each application share one typographic grid. */
+.contract,.method-map,.case-card{margin:2.5rem 0 2.8rem;border-top:1.6px solid var(--ink);border-bottom:1px solid var(--rule);padding:1.65rem 0 1.3rem;line-height:1.45;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.contract h3,.case-card h3{margin:.55rem 0 .25rem;line-height:1.25;font-size:clamp(1.25rem,2.45vw,1.9rem)}
+.contract code,.case-card code,.solver code{font:inherit;font-family:var(--mono);letter-spacing:-.05em;color:var(--ink)}
+.contract h3 i{font:inherit;color:var(--red)}
+.contract dl{margin:1rem 0 0}
+.contract dl>div,.returns{display:grid;grid-template-columns:7.3rem 1fr;gap:.8rem;align-items:baseline;border-top:1px solid var(--rule);padding:1rem .2rem}
+.contract dt,.returns>span{font:1.04rem var(--mono);color:var(--red);letter-spacing:-.01em}
+.contract dd,.returns>div{margin:0;line-height:1.58;font-size:1.03rem;max-width:46rem}
+.contract .returns{background:var(--wash);padding-inline:.9rem;grid-template-columns:6.6rem 1fr}
+.contract figcaption a,.case-card .card-head>a,.endlinks a,.edit-actions a{color:var(--blue);text-underline-offset:.22em}
+.story .to-cases{margin-top:2rem}
+.story .main-sum{margin:1.25em 0}
+.story .method-map>p{font:1.06rem/1.6 var(--body);max-width:47rem;margin:.6rem 0 1.4rem}
+.method-map h3{margin-bottom:.6rem}
+.solver{scroll-margin-top:108px}
+.chooser{display:flex;gap:.45rem .65rem;flex-wrap:wrap;margin:1.05rem 0}
+.chooser button,.edit-actions button,.edit-actions a{border:1px solid var(--rule);border-radius:2rem;padding:.57rem 1rem;line-height:1.4;font-size:.9rem;font-family:var(--sans)}
+.chooser [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chooser button:hover,.edit-actions button:hover,.edit-actions a:hover{border-color:var(--ink);color:var(--heat)}
+.editor{background:#f2f2ec;padding:1.15rem 1.35rem;color:var(--ink);font:.95rem/1.5 var(--sans)}
+.row-label,.tune>div>div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.row-label b,.tune i{font:1.06em var(--mono);color:var(--red)}.row-label button{color:var(--red);text-decoration:underline;text-underline-offset:.22em;font-size:.86rem}
+.editor textarea,.editor input[type=number]{appearance:auto;box-sizing:border-box;min-width:0;background:#fffefb;color:var(--ink);border:1px solid #c9cfce;border-radius:4px;font:1rem/1.38 var(--mono);padding:.58rem .7rem}
+.editor textarea{width:100%;display:block;resize:vertical;margin:.48rem 0 .4rem;min-height:44px;overflow-wrap:anywhere}
+.editor textarea:focus-visible,.editor input:focus-visible{outline:2px solid var(--heat);outline-offset:2px}
+.editor #hhelp,.story #answer p{font:400 .87rem/1.56 var(--sans);color:var(--dim);margin:0;letter-spacing:0}
+.editor input[type=number]{max-width:9rem;width:56%;padding:.26rem .35rem;line-height:1.25;text-align:right;color:var(--red)}
+.tune{margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:2.8rem}
+.tune>div{min-width:0}
+.tune>div>div{min-height:2.1rem;align-items:center;gap:.4rem}
+.tune output{font:1.08rem var(--mono);color:var(--red)}
+.tune input[type=range]{display:block;width:100%;height:1.6rem;margin:4px 0}
+#invalid{margin-top:1rem;color:#932e11;font:.98rem/1.56 var(--sans)}
+.read-grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(340px,1fr);gap:2rem;align-items:center;margin:1.8rem 0 1.1rem}
+.read-grid>div{min-width:0}
+.envelope{display:block;width:100%;overflow:visible;font:12px var(--sans);fill:#526173;letter-spacing:-.025em}
+.grid-line{stroke:#dee2df;stroke-width:1}
+.axis-tag,.x-title{font:.84rem/1.4 var(--sans);color:var(--dim);text-align:center;margin:.3rem 0}
+.answer-row,.compare-case>div,.compare-case button{display:grid;grid-template-columns:1.05fr 1fr 1fr;align-items:center;gap:.24em;text-align:right;color:var(--ink);border-bottom:1px solid var(--rule);padding:.83em .35em;width:100%;min-width:0}
+.answer-row>:first-child,.compare-case>*>:first-child{text-align:left}
+.answer-row{font:.92rem/1.4 var(--sans);grid-template-columns:1.18fr 1fr .88fr}
+.answer-row span{min-width:0}
+.answer-row b{font-weight:600;word-break:normal;overflow-wrap:anywhere}
+.answer-row.head{margin-top:.6em;font-size:.8rem;color:var(--dim);line-height:1.25}
+.answer-row.sel{color:var(--red);background:#f9eee5}
+.story #answer p{margin:.82rem 0 0}
+.edit-actions,.endlinks{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 .4rem}
+.edit-actions a{color:var(--ink);text-decoration:none}
+#copy-result{font:.88rem/1.45 var(--mono);color:var(--blue);white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.equations summary,.show-sum summary{font-size:.92rem;padding:.8rem .12rem}
+.equations .detailbody,.show-sum .detailbody{font:.94rem/1.55 var(--sans)}
+.equations .detailbody p{margin-bottom:.8em}
+.card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem}
+.card-head>a{font:400 .91rem/1.3 var(--sans)}
+.case-card h3 code{font-size:.89em}
+.h-key{font:.92rem/1.55 var(--sans);color:var(--dim);margin:1rem 0 .75rem}
+.h-key b,.hkeys b{font:1em var(--mono);color:var(--red);letter-spacing:0}
+.count-table{display:grid;grid-template-columns:2.1rem repeat(var(--n),minmax(0,1fr));gap:.38rem;margin:.85rem 0 1.1rem}
+.count-block,.hkeys{display:grid;grid-template-rows:1.6rem 2.55rem 4.6rem 1.55rem;align-items:center;text-align:center;min-width:0;line-height:1;font-size:.96rem}
+.count-block b{font-family:var(--mono);font-weight:400;color:var(--dim)}
+.hkeys b:nth-child(3){grid-row:3/5}
+.count-block strong{font:400 1.22em var(--mono);letter-spacing:-.055em;background:#e9edea;padding:.56em .15em}
+.stem{height:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #bac4c6;background:repeating-linear-gradient(to top,transparent 0,transparent calc(50% - 1px),#edece7 calc(50% - 1px),#edece7 50%)}
+.stem i{display:block;width:45%;border-radius:3px 3px 0 0;background:var(--blue);transition:height .22s ease}
+.count-block.zero .mass{color:#67777e}
+.mass{font:600 .9em var(--sans);color:var(--blue)}
+.calc-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--ink);padding:.95rem 1.12rem;background:var(--wash)}
+.active-rule{display:block;font:500 1.04rem/1.4 var(--sans)}
+.q-detail{display:block;font:.91rem/1.5 var(--sans);color:var(--dim);margin-top:.15rem}
+.sum-out{font:400 clamp(1.45rem,2.45vw,2.05rem) var(--serif);white-space:nowrap;color:var(--red);letter-spacing:-.04em}
+.arithmetic{color:var(--blue);font-family:var(--mono)!important;overflow-wrap:anywhere}
+.compare-case{margin:.8rem 0 .1rem}
+.compare-case button,.compare-case>div{padding:.83rem .94rem;min-height:44px;font:400 1rem/1.24 var(--sans);grid-template-columns:1.24fr 1fr 1fr;letter-spacing:-.015em}
+.compare-case>div{font-size:.87rem;line-height:1.35;color:var(--dim)}
+.compare-case button strong{font-size:1.08em;font-weight:500;letter-spacing:-.02em}
+.compare-case button span{display:flex;align-items:center;gap:.65em}
+.compare-case button span:before{content:'';display:block;border:1px solid #71828e;width:.71em;height:.71em;border-radius:50%;flex:0 0 auto}
+.compare-case button[aria-pressed=true]{background:#e7eff3;color:#153e5e}
+.compare-case button[aria-pressed=true] span:before{background:var(--blue);box-shadow:inset 0 0 0 .13em #f5f9fa;border-color:var(--blue)}
+.compare-case button:hover{color:var(--red)}
+.endlinks{margin-top:2rem;font:1rem/1.4 var(--sans);gap:.8rem 1.8rem}
+.detailbody .experiment{font:400 .975rem/1.45 var(--sans);margin:1.15rem auto 1.55rem}
+.detailbody .experiment h3{font-size:1.5rem}
+.detailbody .experiment .seg{display:flex;max-width:100%;flex-wrap:wrap}
+.detailbody .experiment .seg button{white-space:normal;flex:1 1 25%}
+.detailbody .experiment .keys{font-size:.9rem}
+#calculator .tune input[type=range]{max-width:100%}
+@media(max-width:830px){
+ .read-grid{grid-template-columns:1fr;max-width:550px;margin:1.4rem auto;gap:1.35rem}
+ .tune{gap:1.5rem}.card-head>a{font-size:.88rem}
+ .count-table{grid-template-columns:1.1rem repeat(var(--n),minmax(0,1fr));gap:.2rem}
+ .count-block{font-size:.89rem}
+ .answer-row{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media(max-width:640px){
+ .contract,.method-map,.case-card{margin:2.1rem 0;padding:1.28rem 0 1.05rem}
+ .contract dl>div,.returns,.contract .returns{grid-template-columns:1fr;gap:.4rem}
+ .contract .returns{padding:.8rem}
+ .contract dd,.returns>div{font-size:.96rem}
+ .contract h3{font-size:1.25rem}
+ .tune{grid-template-columns:1fr;gap:.58rem}
+ .editor{padding:.86rem}.editor textarea{padding:.44rem .52rem}
+ .chooser,.edit-actions{gap:.45rem}
+ .chooser button,.edit-actions button,.edit-actions a{font-size:.82rem;padding:.61em .88em}
+ .chooser button{flex:1 1 auto}
+ .answer-row{font-size:.86rem;grid-template-columns:1.18fr 1fr .9fr}
+ .h-key{font-size:.85rem}
+ .count-table{gap:3px;grid-template-columns:.86rem repeat(var(--n),minmax(0,1fr))}
+ .count-block,.hkeys{font-size:clamp(.7rem,3vw,.88rem);grid-template-rows:1.42rem 2rem 3.75rem 1.5rem}
+ .count-block strong{font-size:1.14em}
+ [data-unit=seconds] .count-table{gap:2px}
+ [data-unit=seconds] .count-block strong{font-size:clamp(.61rem,2.94vw,.9rem);letter-spacing:-.07em}
+ [data-unit=seconds] .mass{font-size:clamp(.59rem,2.74vw,.82rem);letter-spacing:-.05em}
+ .calc-footer{padding:.78rem;flex-wrap:wrap;gap:.48rem}
+ .active-rule{font-size:.96rem}
+ .q-detail,.show-sum summary,.equations summary{font-size:.85rem}
+ .compare-case button,.compare-case>div{padding:.8rem .32rem;font-size:.87rem;grid-template-columns:1.16fr .95fr .92fr}
+ .compare-case button strong{font-size:1em}
+ .compare-case>div{font-size:.77rem}
+ .compare-case button span{gap:.36em}
+ .detailbody .experiment{font-size:.88rem}
+ .detailbody .experiment .seg button{font-size:.78rem;flex-basis:29%}
+ .case-card figcaption,.method-map figcaption,.contract figcaption{max-width:100%;font-size:.86rem}
+ .case-card h3{font-size:clamp(1.12rem,5.2vw,1.46rem)}
+ .card-head{align-items:baseline}
+}
+@media(max-width:360px){
+ .compare-case button,.compare-case>div{font-size:.765rem}
+ .compare-case>div{font-size:.73rem}
+ .answer-row,.answer-row.head{font-size:.77rem}
+ .mass{letter-spacing:-.055em}
+}
+@media(prefers-reduced-motion:reduce){.stem i{transition:none}}
+@media print{.chooser,.edit-actions,.card-head>a,.endlinks{display:none!important}.case-card,.contract,.method-map{break-inside:avoid}}

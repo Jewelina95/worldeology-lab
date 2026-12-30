@@ -88,7 +88,7 @@ pickLight(3);
 const volume=byId('volume');
 function commute(){
   const pair=corridor[volume.value], low=pair['0.05'],high=pair['0.4'];
-  const row=({attempt,time})=>'<div class="trip-label"><span>'+attempt.toFixed(1)+'% of turning drivers tried to cut in</span><strong>'+clock(time)+'</strong></div><div class="trip-track">'+mark(0,240,510,'ink')+mark(240,time,510,'hot')+'</div>';
+  const row=({attempt,time})=>'<div class="trip-label"><span>'+attempt.toFixed(1)+'% of peak turn decisions led to an attempt</span><strong>'+clock(time)+'</strong></div><div class="trip-track">'+mark(0,240,510,'ink')+mark(240,time,510,'hot')+'</div>';
   const diff=high.time-low.time;
   byId('travel').innerHTML=row(low)+row(high)+'<div class="explain">With more drivers cutting in, the average trip took <strong>'+duration(diff)+' longer</strong>, an increase of <strong>'+(100*diff/low.time).toFixed(1)+'%</strong>.</div>';
   const bins=[['Earlier or unchanged',pair.n_faster+pair.n_same],['Under 90 s later',pair.n_under90],['At least 90 s later',pair.n_90]];
@@ -115,7 +115,8 @@ function duration(seconds) {
   return [whole>=60 && Math.floor(whole/60)+' min',whole%60 && (whole%60)+' s'].filter(Boolean).join(' ') || '0 s';
 }
 
-window.civility={
+
+window.trafficProfile={
   "cases": {
     "traffic": [
       425.65291637226005,
@@ -208,11 +209,12 @@ window.civility={
     347.49800011970734
   ]
 };
+window.civilityInputs=[{"name": "Traffic", "h": [425.65291637226005, 414.4189509938333, 402.4013746309148, 389.66823499073524, 376.2135289413071, 362.14233944734633, 347.49800011970734], "p": 0.5, "target": 360}, {"name": "AI labs", "h": [0, 0, 0, 0, 1], "p": 0.5, "target": 0.9}, {"name": "Seminar", "h": [0, 1, 1, 1, 1], "p": 0.5, "target": 0.9}];
 /* All summary figures use the same conditional response row. */
 (() => {
 const el=id=>document.getElementById(id);
 const label=x=>Number((100*x).toFixed(2))+'%';
-const profile=window.civility;
+const profile=window.trafficProfile;
 const layers=profile.cases;
 const setText=(key,txt)=>el(key).textContent=txt;
 const matrix=(title,rows)=>'<div class="pattern"><h4>'+title+'</h4><div class="rounds"><span>Round</span>'+[1,2,3,4,5,6].map(n=>'<small>'+n+'</small>').join('')+
@@ -220,51 +222,6 @@ const matrix=(title,rows)=>'<div class="pattern"><h4>'+title+'</h4><div class="r
   '<b>Count</b>'+rows.map(v=>'<b>'+bits(v)+'</b>').join('')+'</div></div>';
 function bits(n){let count=0;for(;n;n&=n-1)count++;return count}
 el('matrix').innerHTML=matrix('A different pair each round',[3,5,9,6,10,12])+matrix('Three full rounds, three empty',[15,15,15,0,0,0]);
-function chain(row,sign){
-  const s=[];
-  row.forEach((v,k)=>{
-    while(s.length>1){
-      const [i,j]=s.slice(-2);
-      if(sign*((j-i)*(v-row[j])-(k-j)*(row[j]-row[i]))>0)break;
-      s.pop();
-    }
-    s.push(k);
-  });
-  return s;
-}
-function point(h,s,x){
-  const at=s.findIndex(v=>v>=x),j=s[at];
-  if(j===x)return {value:h[j],text:'Always '+j+' participant'+(j===1?'':'s')+'.'};
-  const i=s[at-1],t=(x-i)/(j-i);
-  return {value:h[i]*(1-t)+h[j]*t,text:i+' participant'+(i===1?'':'s')+' in '+label(1-t)+' of rounds, '+j+' in the rest.'};
-}
-function independent(h,p){
-  const a=h.slice();
-  for(let j=h.length-1;j>0;j--)for(let i=0;i<j;i++)a[i]=(1-p)*a[i]+p*a[i+1];
-  return a[0];
-}
-const press=(id,attr,value)=>el(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===String(value)?'true':'false'));
-let minimum=4;
-function frontier(){
-  const p=Number(el('rate').value)/100, h=[0,1,2,3,4].map(i=>+(i>=minimum));
-  const x=4*p,low=chain(h,1),high=chain(h,-1),lo=point(h,low,x),hi=point(h,high,x),ind=independent(h,p);
-  setText('rate-out',label(p));setText('frontier-title','What can we predict at '+label(p)+' participation?');
-  const X=t=>66+t*96,Y=t=>235-197*t;
-  const points=[...low,...high.slice().reverse()].map(i=>X(i)+','+Y(h[i])).join(' ');
-  let a='<svg viewBox="0 0 476 286" class="chart-svg" aria-hidden="true">';
-  for(const j of [0,.25,.5,.75,1])a+='<path stroke="#d6dcdd" fill="none" d="M64 '+Y(j)+' H451"/><text x="55" y="'+(Y(j)+6)+'" text-anchor="end">'+label(j)+'</text>';
-  a+='<polygon points="'+points+'" fill="#a9c9df" fill-opacity=".55" stroke="#44617d" stroke-width="2.3"/>';
-  for(let i=0;i<=4;i++)a+='<circle cx="'+X(i)+'" cy="'+Y(h[i])+'" r="6.5" fill="#183b5a"/><text x="'+X(i)+'" text-anchor="middle" y="268">'+i+'</text>';
-  a+='<path d="M'+X(x)+' 26V243" stroke="#ad411d" stroke-dasharray="3 4"/><path d="M'+X(x)+' '+Y(lo.value)+'V'+Y(hi.value)+'" stroke-width="7" stroke="#cd4118" stroke-linecap="round"/>';
-  a+='<circle cx="'+X(x)+'" cy="'+Y(ind)+'" r="7" fill="#fcfbf7" stroke-width="3.2" stroke="#ad3914"/></svg>';
-  el('hull-plot').innerHTML=a;
-  el('hull-plot').setAttribute('aria-label', 'With '+minimum+' needed and participation of '+label(p)+', the probability ranges from '+label(lo.value)+' to '+label(hi.value)+'.');
-  const item=(key,y,txt)=>'<div><div><b>'+key+'</b><strong>'+label(y)+'</strong></div><p>'+txt+'</p></div>';
-  el('hull-note').innerHTML=item('Lowest possible',lo.value,lo.text)+item('Independent',ind,'Everyone decides separately.')+item('Highest possible',hi.value,hi.text);
-}
-el('rate').addEventListener('input',frontier);
-el('rule-tabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{minimum=+b.dataset.rule;press('rule-tabs','rule',minimum);frontier()}));
-frontier();
 let mask=11;
 const streetBtns=el('street-select');
 streetBtns.innerHTML=Array.from({length:6},(_,i)=>'<button type="button" aria-label="Use the 5 percent rule at light '+(i+1)+'">'+(i+1)+'</button>').join('');
@@ -283,21 +240,246 @@ function street(){
 streetBtns.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{mask^=1<<i;street()}));
 document.querySelectorAll('#street-map [data-mask]').forEach(b=>b.addEventListener('click',()=>{mask=+b.dataset.mask;street()}));
 street();
-const modeProb=(h,p)=>{
- const k=(h.length-1)*p;
- return [point(h,h.map((_,i)=>i),k).value,independent(h,p),(1-p)*h[0]+p*h[h.length-1]];
-};
-const policies=['Spread evenly','Independent','Together'];
-function race(mode){
- const i=['split','ind','joint'].indexOf(mode),prob=modeProb(layers.labs,.5)[i],n=prob*16;
- el('pace-view').innerHTML='<div class="squares" aria-hidden="true">'+Array.from({length:16},(_,j)=>'<i class="'+(j<n?'full':'empty')+'"></i>').join('')+'</div><div><strong>'+n+' in 16</strong><span>rounds with a full window</span></div><div><strong>'+(14*prob)+' days</strong><span>of shared time per round, on average</span></div>';
+})();
+/* civility(h, p, target). The numeric kernel knows nothing about the examples. */
+function civility(h,p,target=null){
+  const n=h.length-1;
+  if(n<1 || !h.every(Number.isFinite) || !Number.isFinite(p) || p<0 || p>1)
+    throw Error('Enter at least two finite outcomes and a probability between zero and one.');
+  function chain(side){
+    const s=[];
+    for(let k=0;k<=n;k++){
+      while(s.length>1){
+        const i=s[s.length-2],j=s[s.length-1];
+        if(side*((j-i)*(h[k]-h[j])-(k-j)*(h[j]-h[i]))>0)break;
+        s.pop();
+      }
+      s.push(k);
+    }
+    return s;
+  }
+  function mix(path,x){
+    let a=0,b=path.length-1;
+    while(a<b){let m=(a+b)>>1;if(path[m]<x)a=m+1;else b=m}
+    const j=path[b];if(j===x)return {value:h[j],q:{[j]:1}};
+    const i=path[b-1],w=(x-i)/(j-i);
+    return {value:(1-w)*h[i]+w*h[j],q:{[i]:1-w,[j]:w}};
+  }
+  function weights(prob){
+    const a=Array(n+1).fill(0);
+    if(prob===0||prob===1){a[n*prob]=1;return a}
+    const mode=Math.min(n,Math.floor((n+1)*prob));a[mode]=1;
+    for(let i=mode;i>0;i--)a[i-1]=a[i]*i*(1-prob)/((n-i+1)*prob);
+    for(let i=mode;i<n;i++)a[i+1]=a[i]*(n-i)*prob/((i+1)*(1-prob));
+    const norm=a.reduce((x,y)=>x+y,0);
+    return a.map(v=>v/norm);
+  }
+  const dot=(row,q)=>row.reduce((s,v,i)=>s+v*q[i],0);
+  const L=chain(1),U=chain(-1),low=mix(L,n*p),high=mix(U,n*p),q=weights(p);
+  const out={n,p,independent:dot(h,q),lower:low.value,upper:high.value,lower_counts:low.q,upper_counts:high.q,q,L,U,curve:v=>dot(h,weights(v))};
+  if(target===null)return out;
+  const dir=h[n]>h[0]?1:-1, g=h.map(v=>dir*v),t=dir*target;
+  if(!Number.isFinite(target)||g[n]===g[0]||g.some((v,i)=>i&&v<g[i-1]))throw Error('To solve for a target, the row must rise or fall without reversing, and change at least once.');
+  function crossing(path){
+    if(t<=g[0])return 0;
+    for(let a=1;a<path.length;a++){
+      const i=path[a-1],j=path[a];
+      if(g[j]>=t)return (i+(j-i)*(t-g[i])/(g[j]-g[i]))/n;
+    }
+    return null;
+  }
+  function bisect(){
+    if(t<=g[0])return 0;if(t>g[n])return null;if(t===g[n])return 1;
+    const d=g.map(v=>v-t);
+    let a=0,b=1;
+    while(b-a>1e-12){
+      const m=(a+b)/2;
+      if(dot(d,weights(m))>=0)b=m;else a=m;
+    }
+    return b;
+  }
+  out.dir=dir;out.goal=dir>0?'at least':'at most';out.target=target;
+  out.required={favorable:crossing(dir>0?U:L),independent:bisect(),robust:crossing(dir>0?L:U)};
+  return out;
 }
-el('pacing-tabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{press('pacing-tabs','mode',b.dataset.mode);race(b.dataset.mode)}));
-race('split');
-function compare(){
- const p=Number(el('joint-rate').value)/100;setText('joint-out',label(p));
- function group(title,h){return '<div class="mirror-col"><h4>'+title+'</h4>'+modeProb(h,p).map((v,i)=>'<div class="pair-lab"><div>'+policies[i]+'<b>'+label(v)+'</b></div><div class="coupler"><i style="width:'+(v*100)+'%"></i></div></div>').join('')+'</div>'}
- el('mirror').innerHTML=group('All four labs wait',layers.labs)+group('At least one person asks',layers.seminar);
-}
-el('joint-rate').addEventListener('input',compare);compare();
+
+(() => {
+  const el=id=>document.getElementById(id);
+  const nfmt=(v,d=2)=>String(Number(v.toFixed(d)));
+  const pc=v=>v===null?'Unreachable':v>0&&v<.00005?'&lt;0.005%':v<1&&v>.99995?'&gt;99.995%':nfmt(100*v)+'%';
+  const simplepc=v=>nfmt(v*100,2)+'%';
+  const clockval=s=>{const ds=Math.round(s*10);return Math.floor(ds/600)+'m '+(ds%600/10).toFixed(1)+'s'};
+  const fmt=(v,unit)=>unit==='prob'?pc(v):unit==='seconds'?clockval(v):Number(v.toPrecision(7)).toString();
+  const inputs=window.civilityInputs;
+  const appData=[{name:'Two of four',h:[0,0,1,1,1],p:.5,target:.9},...inputs];
+  const inp=el('hinput'),rate=el('rate'),target=el('target'),range=el('tune-target'),err=el('invalid');
+  let active=0, valid=null,unit='prob';
+  function say(n){return n===0?'no one':n===1?'1 participant':n+' participants'}
+  function describe(q){
+    const entries=Object.entries(q);
+    const words=n=>unit==='seconds'?+n+' light'+(+n===1?'':'s'):say(+n);
+    if(entries.length===1)return words(entries[0][0])+' in every round';
+    const [[a,u],[b]]=entries;
+    return words(a)+' in '+pc(u)+' of rounds and '+words(b)+' in the rest';
+  }
+  function readout(s){
+    const val=x=>fmt(x,unit),good=s.dir>0?s.upper:s.lower,bad=s.dir>0?s.lower:s.upper;
+    const cell=(label,v,r,mod='')=>'<div class="answer-row '+mod+'"><span>'+label+'</span><b>'+v+'</b><b>'+pc(r)+'</b></div>';
+    const box=el('answer');
+    box.innerHTML='<div class="eyebrow">Results for '+s.n+' participants</div>'+
+      '<div class="answer-row head"><span>Timing</span><span>Mean at '+simplepc(s.p)+'</span><span>Rate needed</span></div>'+
+      cell('Favorable',val(good),s.required.favorable)+cell('Independent',val(s.independent),s.required.independent,'sel')+
+      cell('Least favorable',val(bad),s.required.robust)+
+      '<p>The last column gives the minimum participation rate for a mean of '+s.goal+' <strong>'+val(s.target)+'</strong>.</p>';
+    el('witness').innerHTML='<p><strong>Lowest mean ('+val(s.lower)+')</strong> &nbsp; '+describe(s.lower_counts)+'.</p><p><strong>Highest mean ('+val(s.upper)+')</strong> &nbsp; '+describe(s.upper_counts)+'.</p><p>For each count, pick a group of that size uniformly at random. Other arrangements can tie these limits.</p>';
+  }
+  function plane(h,s){
+    const n=s.n,lo=Math.min(h[0],h[n]),hi=Math.max(h[0],h[n]);
+    const label=y=>unit==='prob'?simplepc(y):Number(y.toPrecision(4)).toString();
+    const m=el('plane').getBoundingClientRect().width;
+    const w=Math.min(660,Math.max(285,Math.round(m||450))),H=w<400?205:244;
+    const ticks=[0,.25,.5,.75,1];
+    const left=8+7*Math.max(...ticks.map(v=>label(lo+v*(hi-lo)).length));
+    const X=r=>left+(w-21-left)*r,Y=v=>H-28-(v-lo)/(hi-lo)*(H-43);
+    const path=pts=>pts.map(([x,y])=>X(x).toFixed(3)+','+Y(y).toFixed(3)).join(' ');
+    let code='<svg class="envelope" aria-hidden="true" viewBox="0 0 '+w+' '+H+'">';
+    for(const t of ticks){
+      const y=lo+(hi-lo)*t;
+      code+='<path class="grid-line" d="M'+left+' '+Y(y)+'H'+(w-21)+'"/><text text-anchor="end" x="'+(left-6)+'" y="'+(Y(y)+4)+'">'+label(y)+'</text><text text-anchor="middle" x="'+X(t)+'" y="'+(H-6)+'">'+simplepc(t)+'</text>';
+    }
+    const hull=[...s.L,...s.U.slice().reverse()].map(k=>[k/n,h[k]]);
+    const steps=Math.min(360,Math.max(120,n*2));
+    code+='<polygon points="'+path(hull)+'" fill="#c9dfeb" stroke="#6689a3" fill-opacity=".68"/>';
+    if(s.target>=lo&&s.target<=hi)code+='<path stroke="#872d10" stroke-dasharray="5 4" stroke-width="1.5" d="M'+left+' '+Y(s.target)+'H'+(w-21)+'"/>';
+    code+='<polyline fill="none" stroke-width="2.6" stroke="#184972" points="'+path(Array.from({length:steps+1},(_,i)=>[i/steps,s.curve(i/steps)]))+'"/>';
+    if(n<=24)h.forEach((v,i)=>{code+='<circle cx="'+X(i/n)+'" cy="'+Y(v)+'" r="3.7" fill="#1b405e"/>'});
+    code+='<path stroke="#c34215" opacity=".48" stroke-dasharray="2 3" d="M'+X(s.p)+' 14V'+(H-27)+'"/><path stroke="#c34215" stroke-width="5.5" stroke-linecap="round" d="M'+X(s.p)+' '+Y(s.lower)+'V'+Y(s.upper)+'"/><circle cx="'+X(s.p)+'" cy="'+Y(s.independent)+'" r="5.5" fill="#fffaf0" stroke="#b9360d" stroke-width="2.6"/></svg>';
+    el('plane').innerHTML=code;
+    el('plane').setAttribute('aria-label','At '+simplepc(s.p)+' participation the minimum mean is '+label(s.lower)+', the independent mean is '+label(s.independent)+' and the maximum is '+label(s.upper)+'.');
+  }
+  function refresh(via){
+    valid=null;
+    el('copy-result').textContent='';
+    const p=+rate.value/100;
+    el('rate-out').textContent=simplepc(p);
+    try{
+      let data=inp.value.trim();
+      if(data.startsWith('[')&&data.endsWith(']'))data=data.slice(1,-1);
+      const tokens=data.replaceAll('，',',').split(',');
+      if(tokens.length<2||tokens.length>201||tokens.some(w=>!w.trim()||!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(w.trim())))throw Error('Enter at least two numbers separated by commas, starting with the outcome for zero participants. The chart accepts up to 201 numbers.');
+      const h=tokens.map(Number),lo=Math.min(...h),hi=Math.max(...h);
+      if(!h.every(Number.isFinite)||Math.max(Math.abs(lo),Math.abs(hi))>1e12)throw Error('Enter finite outcomes up to 10¹² in absolute value. Rescale larger units.');
+      if(hi===lo)throw Error('This outcome is constant. Every arrangement gives '+lo+'. Change an entry to compute a participation threshold.');
+      if(via==='targetSlider')target.value=Number((lo+(hi-lo)*Number(range.value)/1000).toPrecision(10));
+      if(via==='h'&&target.value===''&&active===4)target.value=Number(((hi+lo)/2).toPrecision(10));
+      if(!target.value.trim()||!Number.isFinite(target.valueAsNumber)||Math.abs(target.valueAsNumber)>1e12)throw Error('Enter a target in the same units as the row.');
+      const t=target.valueAsNumber;
+      if(via!=='targetSlider')range.value=String(Math.round(1000*(t-lo)/(hi-lo)));
+      const s=civility(h,p,t);
+      valid={h,p,target:t};el('calculated').hidden=false;err.hidden=true;
+      range.setAttribute('aria-valuetext',String(t));el('ylabel').textContent=unit==='seconds'?'Mean trip time (seconds)':unit==='prob'?'Chance of success':'Mean outcome';
+      readout(s);plane(h,s);
+    }catch(e){err.textContent=e.message;err.hidden=false;el('calculated').hidden=true}
+    el('copycalc').disabled=el('exportcalc').disabled=!valid;
+  }
+  function select(i){
+    active=i;
+    el('calculator').querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pick)===i)));
+    const c=appData[i];
+    unit=i===1?'seconds':i===4?'number':'prob';
+    inp.value=c?c.h.join(', '):'';rate.value=c?c.p*100:50;target.value=c?c.target:'';
+    el('hhelp').textContent=[
+      'Each count from 0 to 4 scores 1 if at least two act, and 0 otherwise. A target of 0.9 means 90% success.',
+      'For each number of lights using the 5% rule, enter the mean trip time in seconds. A target of 360 means six minutes.',
+      'All four labs must wait. A target of 0.9 means a full evaluation window in 90% of rounds.',
+      'One willing student suffices. A target of 0.9 means someone asks in 90% of rounds.',
+      'Enter one number per count from zero to everyone, separated by commas. Use a rising or falling row. Enter the target in the same units.'][i];
+    inp.style.height='auto';inp.style.height=Math.min(158,Math.max(44,inp.scrollHeight+2))+'px';
+    if(i===4){inp.focus();target.placeholder='Choose a goal'}
+    refresh('load');
+    if(i===4)err.hidden=true;
+  }
+  el('calculator').querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.pick)));
+  el('revert').addEventListener('click',()=>select(active));
+  document.querySelectorAll('[data-try]').forEach(a=>a.addEventListener('click',()=>select(+a.dataset.try)));
+  inp.addEventListener('input',()=>{
+    if(active!==4){active=4;unit='number';el('calculator').querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pick===4)));el('hhelp').textContent='Enter your own outcomes and target in matching units. Use 0 to 1 for probabilities.'}
+    inp.style.height='auto';inp.style.height=Math.min(158,Math.max(44,inp.scrollHeight+2))+'px';refresh('h');
+  });
+  rate.addEventListener('input',()=>refresh('p'));target.addEventListener('input',()=>refresh('target'));range.addEventListener('input',()=>refresh('targetSlider'));
+  el('copycalc').addEventListener('click',async()=>{
+    if(!valid)return;
+    const code='from civility_profile import civility\nprint(civility(['+valid.h.join(', ')+'], '+valid.p+', '+valid.target+'))';
+    try{await navigator.clipboard.writeText(code);el('copy-result').textContent='Copied. Run alongside civility_profile.py.'}catch{el('copy-result').textContent=code}
+  });
+  el('exportcalc').addEventListener('click',()=>{
+    if(!valid)return;
+    const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(valid,null,2)],{type:'application/json'}));
+    a.href=url;a.download='my_case.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  });
+  let width=innerWidth;
+  window.addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;if(valid)refresh('resize')}});
+  select(0);
+})();
+
+/* Each case presents the same query at the same starting rate. */
+(() => {
+ const inputs=window.civilityInputs;
+ const pc=v=>Number((v*100).toFixed(2))+'%';
+ function weights(n,p){
+   const m=n*p,a=Math.floor(m),b=Math.min(n,a+1);
+   const q=Array(n+1).fill(0);q[a]=1-(m-a);q[b]+=m-a;
+   return q;
+ }
+ function schedule(s,key){
+    if(key===0)return s.q;
+    if(key===1)return weights(s.n,s.p);
+    const a=Array(s.n+1).fill(0);a[0]=1-s.p;a[s.n]=s.p;return a;
+ }
+ function mean(h,q){return h.reduce((x,y,i)=>x+y*q[i],0)}
+ const label=(x,t)=>t==='seconds'?Math.floor(Math.round(10*x)/600)+'m '+((Math.round(x*10)%600)/10).toFixed(1)+'s':pc(x);
+ document.querySelectorAll('[data-case]').forEach(node=>{
+   const i=+node.dataset.case,{h,p,target}=inputs[i],s=civility(h,p,target),u=node.dataset.unit;
+   const buttons=[...node.querySelectorAll('[data-method]')];
+   const roles=[...node.querySelectorAll('.count-block')];
+   const slots=buttons.map((b,j)=>schedule(s,j));
+   function pick(j){
+     buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
+     const q=slots[j],m=mean(h,q);
+     roles.forEach((g,k)=>{
+       g.querySelector('i').style.height=(100*q[k])+'%';
+       g.querySelector('.mass').textContent=pc(q[k]);
+       g.classList.toggle('zero',q[k]===0);
+       g.setAttribute('aria-label',k+' participants, outcome '+h[k].toFixed(u==='seconds'?2:0)+', probability '+pc(q[k]));
+     });
+     const den=[2**s.n,1,2][j];
+     const terms=h.map((v,k)=>(u==='seconds'?v.toFixed(2):v)+' × '+Math.round(den*q[k]));
+     const expr=den===1?terms.join(' + '):'('+terms.join(' + ')+') / '+den;
+     const equation=expr+(u==='seconds'?' ≈ '+m.toFixed(1)+' seconds':' = '+pc(m));
+     node.querySelector('.arithmetic').textContent=equation;
+     node.querySelector('.sum-out').textContent=label(m,u);
+     node.querySelector('.active-rule').textContent=['Independent choices','Spread evenly','All together'][j];
+     node.querySelector('.q-detail').textContent=[
+       'Each participant decides independently. The columns show the probability of each count.',
+       'Exactly '+(s.n/2)+' of the '+s.n+' participate in each round. Every group of that size is equally likely.',
+       'Everyone participates in half the rounds and no one participates in the other half.'
+     ][j];
+   }
+   buttons.forEach((b,j)=>b.addEventListener('click',()=>pick(j)));
+   pick(0);
+ });
+ const slider=document.getElementById('joint-rate');
+ function update(){
+   const p=Number(slider.value)/100;
+   document.getElementById('joint-out').textContent=pc(p);
+   const panel=(h,title)=>{
+     const s=civility(h,p);
+     return '<div class="mirror-col"><h4>'+title+'</h4>'+['Independent','Spread evenly','All together'].map((name,key)=>{
+       const value=mean(h,schedule(s,key));
+       return '<div class="pair-lab"><div>'+name+'<b>'+pc(value)+'</b></div><div class="coupler"><i style="width:'+value*100+'%"></i></div></div>';
+     }).join('')+'</div>';
+   };
+   document.getElementById('mirror').innerHTML=panel(inputs[1].h,'All four labs wait')+panel(inputs[2].h,'At least one student asks');
+ }
+ slider.addEventListener('input',update);update();
 })();

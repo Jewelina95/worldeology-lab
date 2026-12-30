@@ -27,9 +27,9 @@
   document.addEventListener('click',ev=>{
     if(!(ev.target instanceof Element))return;
     if(ev.target.closest('a[download]'))count('download');
-    if(ev.target.closest('#scenarios button,#route-chart button,#rule-tabs button,#street-map button,#pacing-tabs button'))count('interact');
+    if(ev.target.closest('#scenarios button,#route-chart button,#street-map button,#street-select button,.case-card button,.solver button,#comparison button'))count('interact');
   });
   document.addEventListener('input',ev=>{
-    if(ev.target instanceof Element && ev.target.matches('#volume,#passed,#rate,#joint-rate')) count('interact');
+    if(ev.target instanceof Element && ev.target.matches('#volume,#passed,.solver input,.solver select,.solver textarea,#joint-rate')) count('interact');
   });
 })();
