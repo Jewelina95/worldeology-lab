@@ -87,4 +87,49 @@ class Test(unittest.TestCase):
                     self.assertAlmostEqual(y,target)
                     self.assertAlmostEqual(y,predict(f,q))
                     self.assertAlmostEqual(m,sum(k.bit_count()*v for k,v in q.items()))
+    def test_threshold_family(self):
+        # Exact solutions for "at least r out of n".
+        for n in range(1,17):
+            for r in range(1,n+1):
+                h=[0]*r+[1]*(n-r+1)
+                for t in [.02,.5,.9,1]:
+                    for p in [0,.17,.5,.93,1]:
+                        s=civility(h,p,t)
+                        self.assertAlmostEqual(s['lower'],max(0,(n*p-r+1)/(n-r+1)))
+                        self.assertAlmostEqual(s['upper'],min(1,n*p/r))
+                        self.assertAlmostEqual(s['required']['favorable'],r*t/n)
+                        self.assertAlmostEqual(s['required']['robust'],(r-1+t*(n-r+1))/n)
+                        if r==1:
+                            self.assertAlmostEqual(s['required']['independent'],1-(1-t)**(1/n))
+                        if r==n:
+                            self.assertAlmostEqual(s['required']['independent'],t**(1/n))
+
+    def test_crossings(self):
+        rng=random.Random(2729)
+        for n in range(1,16):
+            for _ in range(10):
+                row=sorted([rng.randrange(15) for i in range(n+1)])
+                if row[0]==row[-1]:continue
+                for sign in [-1,1]:
+                    h=[sign*v for v in row]
+                    for target in [h[-1],(h[0]+h[-1])*.5,rng.uniform(h[0],h[-1])]:
+                        rates=civility(h,.47,target)['required']
+                        a,b,c=rates.values()
+                        self.assertTrue(a<=b+2e-12 and b<=c+2e-12)
+                        self.assertAlmostEqual(brute(row,a*n)[1],sign*target,places=7)
+                        self.assertAlmostEqual(brute(row,c*n)[0],sign*target,places=7)
+                        check=sum(math.comb(n,i)*v*b**i*(1-b)**(n-i) for i,v in enumerate(h))
+                        self.assertAlmostEqual(check,target,places=7)
+
+    def test_falling_plateaus(self):
+        self.assertEqual(civility([7,7,1,1],0,1)['required']['independent'],1)
+        self.assertAlmostEqual(civility([7,7,1,1],0,1)['required']['favorable'],2/3)
+        self.assertEqual(civility([7,7,1],.5,9)['required']['robust'],0)
+        self.assertEqual(civility([7,7,1],.5,0)['required']['favorable'],None)
+        self.assertAlmostEqual(civility([3,3],.1)['upper'],3)
+        for h,p,t in (([0,2,1],.5,1),([1,1],.2,1),([0],.5,0),([0,1],-1,0),([0,1],1.1,1),([0,float('nan')],.1,None),([1,2],.1,float('inf'))):
+            with self.assertRaises(ValueError):civility(h,p,t)
+        self.assertAlmostEqual(civility([0,2,1],.5)['independent'],1.25)
+    def test_large(self):
+        self.assertAlmostEqual(civility(list(range(1001)),.8,700)['required']['independent'],.7)
 if __name__=='__main__':unittest.main()
