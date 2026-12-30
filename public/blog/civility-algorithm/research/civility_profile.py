@@ -81,15 +81,6 @@ def predict(h,q):
     if any(k<0 or k>=len(h) or w<0 for k,w in q.items()) or not isclose(fsum(q.values()),1):raise ValueError
     return fsum(h[k]*w for k,w in q.items())
 
-def independent(h,p):
-    """Stable binomial weights, normalized starting at the mode."""
-    if not 0<=p<=1:raise ValueError
-    if p in (0,1):return h[int(p)*(len(h)-1)]
-    n=len(h)-1;m=floor((n+1)*p);w=[0.]*(n+1);w[m]=1.
-    for i in range(m,0,-1):w[i-1]=w[i]*i*(1-p)/((n-i+1)*p)
-    for i in range(m,n):w[i+1]=w[i]*(n-i)*p/((i+1)*(1-p))
-    return fsum(x*v for x,v in zip(w,h))/fsum(w)
-
 def effects(h):
     slopes=[b-a for a,b in zip(h,h[1:])]
     return slopes,[b-a for a,b in zip(slopes,slopes[1:])]
@@ -115,3 +106,110 @@ def unrestricted(values,p):
         y,w=at(h,chain(h,lower),n*p)
         return y,{arg[k]:prob for k,prob in w.items()}
     return extreme(True),extreme(False)
+
+# Public API. The rows in the essay all use this function.
+def binomial(n, p):
+    """All Binomial(n,p) probabilities in linear time, scaled at a mode."""
+    if not isinstance(n, int) or n < 0 or not 0 <= p <= 1:
+        raise ValueError("expected an integer n >= 0 and 0 <= p <= 1")
+    if p == 0 or p == 1:
+        return [float(i == int(n*p)) for i in range(n+1)]
+    m = min(n, floor((n+1)*p))
+    w = [0.] * (n+1)
+    w[m] = 1.
+    for i in range(m, 0, -1):
+        w[i-1] = w[i] * i * (1-p) / ((n-i+1)*p)
+    for i in range(m, n):
+        w[i+1] = w[i] * (n-i) * p / ((i+1)*(1-p))
+    total = fsum(w)
+    return [v/total for v in w]
+
+def independent(h, p):
+    return fsum(v*w for v,w in zip(h, binomial(len(h)-1,p)))
+
+def _first_crossing(h, path, target):
+    # h has been oriented toward larger values. Interpolate the first crossing.
+    if target <= h[0]:
+        return 0.
+    for i, j in zip(path, path[1:]):
+        if h[j] >= target:
+            return (i+(j-i)*(target-h[i])/(h[j]-h[i]))/(len(h)-1)
+    return None
+
+def _independent_rate(h, target, tol):
+    if target <= h[0]:
+        return 0.
+    if target > h[-1]:
+        return None
+    if target == h[-1]:
+        return 1.
+    # Center first so small tails can still be distinguished near a plateau.
+    d = [y-target for y in h]
+    a, b = 0., 1.
+    while b-a > tol:
+        mid = (a+b)/2
+        if mid == a or mid == b:
+            break
+        if independent(d,mid) >= 0:
+            b = mid
+        else:
+            a = mid
+    return b
+
+def civility(h, p, target=None, *, tol=1e-12):
+    """Solve one participation problem. No case or unit names are required.
+
+    h[k] is the outcome averaged over uniformly chosen k-person sets.
+    p is each participant's marginal probability. Conditional on their
+    count, participants are exchangeable and external draws are independent.
+    The independent result uses a binomial count. The endpoints are sharp
+    over all admissible count distributions. Each witness maps counts to
+    probabilities. Select a uniform subset after drawing the count.
+
+    With target, h must be nonconstant monotone. On rising rows aim >=target,
+    on falling rows aim <=target. Return the first p under favorable timing,
+    independence and any timing. None means unattainable. Only the independent
+    rate uses bisection (absolute p tolerance, subject to floating point).
+    Nonmonotone and constant rows still support the complete forward query.
+    """
+    h = list(map(float,h))
+    p = float(p)
+    if len(h)<2 or not all(map(isfinite,h)):
+        raise ValueError("enter n+1 finite values, n >= 1")
+    if not 0<=p<=1 or not 0<tol<1:
+        raise ValueError("p must be in [0,1] and tol in (0,1)")
+    n = len(h)-1
+    low, high = chain(h), chain(h,False)
+    l, qa = at(h,low,n*p)
+    u, qb = at(h,high,n*p)
+    out = dict(n=n, p=p, independent=independent(h,p), lower=l, upper=u,
+               lower_counts=qa, upper_counts=qb)
+    if target is None:
+        return out
+    target = float(target)
+    sign = 1 if h[-1]>h[0] else -1
+    g = [sign*y for y in h]
+    if not isfinite(target) or g[-1]==g[0] or any(a>b for a,b in zip(g,g[1:])):
+        raise ValueError("a finite target requires a nonconstant monotone row")
+    if sign < 0:
+        low,high = high,low
+    t = sign*target
+    out.update(target=target, goal="at least" if sign>0 else "at most",
+               required=dict(favorable=_first_crossing(g,high,t),
+                             independent=_independent_rate(g,t,tol),
+                             robust=_first_crossing(g,low,t)))
+    return out
+
+if __name__ == '__main__':
+    from argparse import ArgumentParser
+    import json
+    from pathlib import Path
+    parser = ArgumentParser(description='Calculate the cases in a JSON file.')
+    parser.add_argument('file', help='JSON object with h, p, optional target, or a list of such objects')
+    args = parser.parse_args()
+    cases = json.loads(Path(args.file).read_text(encoding='utf-8'))
+    if isinstance(cases,dict):
+        cases=[cases]
+    def solve_case(c):
+        return {'name':c.get('name',''), **civility(c["h"], c["p"], c.get("target"))}
+    print(json.dumps([solve_case(c) for c in cases],indent=2,allow_nan=False))
