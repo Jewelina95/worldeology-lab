@@ -4,32 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Civility Algorithm — Worldeology</title>
-<meta name="description" content="How do private decisions become public outcomes? An algorithm for traffic, AI safety and the question everyone was afraid to ask.">
+<meta name="description" content="What do we need to know about individuals to predict a group? Test the same decision algorithm on a commute, an AI race and a meeting.">
 <meta name="author" content="Xuanming Zhang">
 <link rel="canonical" href="https://worldeology.com/blog/civility-algorithm/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Civility Algorithm">
 <meta property="og:site_name" content="Worldeology">
-<meta property="og:description" content="A missed green light, an AI race and a quiet classroom. What changes when the same people act together?">
+<meta property="og:description" content="What do we need to know about individuals to predict a group? Test the same decision algorithm on a commute, an AI race and a meeting.">
 <meta property="og:url" content="https://worldeology.com/blog/civility-algorithm/">
-<meta property="og:image" content="https://worldeology.com/blog/civility-algorithm/images/civility.jpg">
+<meta property="og:image" content="https://worldeology.com/blog/civility-algorithm/civility-lights.jpg?v=6dffc3b2b3f8">
 <meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="In one simulated rush hour, a driver cut in and saved 8 seconds. One driver missed the green and lost 48 seconds. Nineteen more drivers each lost 2 seconds.">
+<meta property="og:image:alt" content="Each light is blocked on half of all mornings. Switching which mornings they coincide doubles mean delay from 26 to 52 seconds.">
 <meta name="twitter:creator" content="@XMZhangAI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Civility Algorithm">
-<meta name="twitter:description" content="One driver saved 8 seconds by cutting into the turn lane. A driver going straight missed the light and lost 48 seconds. Replay the simulation.">
-<meta name="twitter:image" content="https://worldeology.com/blog/civility-algorithm/images/civility.jpg">
-<meta name="twitter:image:alt" content="In one simulated rush hour, a driver cut in and saved 8 seconds. One driver missed the green and lost 48 seconds. Nineteen more drivers each lost 2 seconds.">
+<meta name="twitter:description" content="What do we need to know about individuals to predict a group? Test the same decision algorithm on a commute, an AI race and a meeting.">
+<meta name="twitter:image" content="https://worldeology.com/blog/civility-algorithm/civility-lights.jpg?v=6dffc3b2b3f8">
+<meta name="twitter:image:alt" content="Each light is blocked on half of all mornings. Switching which mornings they coincide doubles mean delay from 26 to 52 seconds.">
 <meta name="theme-color" content="#fcfbf7">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Fraunces_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="images/hour.webp" as="image">
-<link rel="stylesheet" href="style.css?v=68cbdf4bbd99">
-<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Civility Algorithm","url":"https://worldeology.com/blog/civility-algorithm/","author":{"@type":"Person","name":"Xuanming Zhang","url":"https://worldeology.com/faculty/zhangxm/"},"datePublished":"2026-12-29","dateModified":"2026-12-30","image":"https://worldeology.com/blog/civility-algorithm/images/civility.jpg","publisher":{"@type":"Organization","name":"Worldeology","url":"https://worldeology.com/"}}</script>
-<script is:inline defer src="assets/results.js"></script>
-<script is:inline defer src="app.js?v=8d9d67f1ee66"></script>
+<link rel="stylesheet" href="civility-essay.css?v=f7972d21c6d3">
+<script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Civility Algorithm","url":"https://worldeology.com/blog/civility-algorithm/","author":{"@type":"Person","name":"Xuanming Zhang","url":"https://worldeology.com/faculty/zhangxm/"},"datePublished":"2026-12-29","dateModified":"2026-12-31","image":"https://worldeology.com/blog/civility-algorithm/civility-lights.jpg?v=6dffc3b2b3f8","publisher":{"@type":"Organization","name":"Worldeology","url":"https://worldeology.com/"}}</script>
+<script is:inline defer src="civility-data.js?v=9b59dc209d88"></script>
+<script is:inline defer src="civility-essay.js?v=ec1787d9a045"></script>
 </head>
 <body>
 <Fragment is:raw>
@@ -37,9 +37,9 @@
 <header id="bar"><div class="nav row">
 <a class="identity" href="https://worldeology.com/"><img src="assets/mark.svg" width="36" height="36" alt="">Worldeology</a>
 <nav aria-label="Article sections" id="links">
-<a href="/blog/">Blog</a><a href="#algorithm">Algorithm</a><a href="#traffic">Traffic</a><a href="#pace">AI safety</a><a href="#seminar">Psychology</a><a href="#methods">Methods</a><a href="#citation">Citation</a>
+<a href="/blog/">Blog</a><a href="#algorithm">Algorithm</a><a href="#traffic">Traffic</a><a href="#pace">AI safety</a><a href="#everyday">Teamwork</a><a href="#methods">Methods</a><a href="#citation">Citation</a>
 </nav>
-<a class="code-link" href="research/civility-research.zip?v=a3d2ff471ce4" download><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Code &amp; data</a>
+<a class="code-link" href="civility-research-2026.zip?v=89d82a30d65a" download><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Code &amp; data</a>
 <button class="hamburger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open article navigation"><span></span><span></span></button>
 </div><div id="progress"></div></header>
 <main id="top">
@@ -48,7 +48,7 @@
 <div class="kicker"><a href="/blog/">Research essays</a> <i></i> Algorithms &amp; society</div>
 <h1>The <em>Civility</em> Algorithm</h1>
 <p class="dek">How much longer does my commute take when other drivers cut in line?</p>
-<div class="by"><a href="https://worldeology.com/faculty/zhangxm/" rel="author">Xuanming Zhang</a><span></span><time datetime="2026-12-29">December 29, 2026</time><span></span><span id="reading">10 min read</span></div>
+<div class="by"><a href="https://worldeology.com/faculty/zhangxm/" rel="author">Xuanming Zhang</a><span></span><time datetime="2026-12-29">December 29, 2026</time><span></span><span id="reading">14 min read</span></div>
 </header>
 <figure class="cover row"><img width="2022" height="778" fetchpriority="high" src="images/hour.webp" alt="Two ways to spend an hour. On the left, I’m working out an idea at my desk. On the right, I’m behind the wheel in traffic."></figure>
 <div id="essay" class="story">
@@ -64,405 +64,183 @@
 </section>
 <section id="algorithm">
 <h2>What I mean by civility</h2>
-<p>Suppose the driver ahead could see a little clock on my dashboard. It tells them how much later I’ll get home if they stop here. Would they still do it?</p>
-<p>Now put me in their car. I’m late for dinner. I can save eight seconds. How much time am I willing to cost a stranger?</p>
-<p>In Chinese I’d use the word <i lang="zh">素质</i> (<i>sùzhì</i>) to talk about what goes into that decision. The part I want to study is <strong>what I’m willing to give up so someone else is better off</strong>. I’ll call it civility.</p>
-<p>I can’t tell how considerate a driver is from one trip. They might have seen a police car. But if I watch enough comparable decisions, I can ask how often people pass up the same tempting shortcut. That gives me a rate I can measure. <a href="#ref8">[1]</a></p>
-<p>Suppose I know that rate for everyone. Can I tell how well we’ll do together?</p>
-<figure class="wide experiment" id="schedule" aria-labelledby="schedule-title">
-<div class="eyebrow">Four people over six rounds</div>
-<h3 id="schedule-title">Everyone helps three times. How often does the group get help?</h3>
-<div class="matrix-grid" id="matrix"></div>
-<figcaption>Each row follows one person. A filled circle means they take on the cost that round. Read down a column to see who acts together. Each of the two schedules contains exactly twelve contributions.</figcaption>
+<p>I’ve seen plenty of drivers cut in line. How often have I seen someone decide <em>against</em> it?</p>
+<p>That’s a problem if I want to understand the people on this road. A driver who stays in line might be thinking about me. Or they might have spotted a police car. From where I’m sitting, the two look exactly alike.</p>
+<p>So put me in the driver’s seat and let me see what both options would cost. Suppose I can save you a minute by giving up ten seconds of my own. Would I do it? What about twenty seconds? Forty?</p>
+<p>In Chinese, one word I might use to talk about how someone handles a choice like this is <i lang="zh">素质</i> (<i>sùzhì</i>). I’m going to study one part of it. <strong>How much of a cost will I take on to spare other people a cost I could leave them with?</strong> I’ll call that civility.</p>
+<figure class="wide experiment solver" id="offer">
+<div class="eyebrow">A choice you can try</div>
+<h3>How long would you wait to save someone a minute?</h3>
+<div class="inputline"><label for="yourCost">The most I’d give up</label><output id="secOut" for="yourCost">15 seconds</output></div>
+<input id="yourCost" type="range" min="0" max="60" value="15" step="1">
+<div class="ends"><span>0 seconds</span><span>60 seconds</span></div>
+<div class="tokens" aria-hidden="true"></div>
+<div class="explain" id="offerText" aria-live="polite"></div>
+<figcaption>Each mark is one second. The colored marks show your limit for this particular offer. To check whether the same ratio describes you in other situations, we’d have to vary both sides of the offer.</figcaption>
 </figure>
-<p>Read across and the two groups look identical. Read down and you see why I can’t answer the question yet. If one volunteer is enough, the first group succeeds every time. If everyone has to agree, it never succeeds. The second group succeeds half the time either way.</p>
-<p>Once I know <em>what happens when a given number of people step up</em>, I can use exactly the same calculation for both problems.</p>
-<h2>The Civility Algorithm</h2>
-<p>Start by naming one choice and one outcome you care about. Count someone as participating if they take the cost on themselves when the choice arises. A whole team can count as one participant when it makes a single decision.</p>
-<figure class="wide contract" id="contract" aria-labelledby="contract-name">
-<div class="eyebrow">Algorithm 1 &nbsp; / &nbsp; From individual choices to a group outcome</div>
-<h3 id="contract-name"><code>civility(<i>h</i>, <i>p</i>, <i>target</i>)</code></h3>
-<dl>
-<div><dt>h</dt><dd><strong>What happens if exactly <i>k</i> participate?</strong> Write the average outcome for zero participants, then one, and so on up to all <i>n</i>. If it matters who acts, average over all groups of that size.</dd></div>
-<div><dt>p</dt><dd><strong>How often does each participate?</strong> Use a common probability between 0 and 1. A rate of 0.5 means each participates in half the rounds on average.</dd></div>
-<div><dt>target</dt><dd><strong>What average would you like to reach?</strong> Give it in the same units as <i>h</i>. For a time that falls as participation rises, set a ceiling. For a success rate that rises, set a floor.</dd></div>
-</dl>
-<div class="returns"><span>Returns</span><div>The prediction under independent choices, the full range at the same <i>p</i>, and the minimum participation rate needed to reach the target under each assumption.</div></div>
-<figcaption><a href="#calculator">Try your own inputs</a> &nbsp; · &nbsp; <a href="research/civility_profile.py?v=eb1aa1960fa4" download>Python implementation</a> &nbsp; · &nbsp; <a href="research/cases.json?v=56ef780af165" download>All three inputs</a></figcaption>
+<p>Now imagine I knew the answer for everyone I was going to meet today. Could I predict what would happen when we all went about our day?</p>
+<p>There’s a catch. <em>You help decide which choices I face.</em> If I know you’ll fix a problem tomorrow, I might skip the work that would have prevented it today. Then the choice lands on your desk. If I’d done the work, you’d never have had to decide.</p>
+<h2>What do we need to know about a group?</h2>
+<p>Here’s the general problem I want the Civility Algorithm to solve. Give it the rules of an interaction, how people weigh a cost to themselves against a cost to others, and a result we care about. <strong>How often will that result occur, and how much do we need to know about who interacts with whom to work it out?</strong></p>
+<p>Take the simplest test. Half the people in each of two roles would take a particular offer. Pair the people who would say yes with each other. Then swap partners so that each pair has one person who would say yes. You can interview everyone in either role separately and get the very same answers.</p>
+<figure class="wide experiment solver" id="pairing">
+<div class="fig-top"><div><div class="eyebrow">One population, two assignments</div><h3>Keep the people. Switch partners.</h3></div>
+<div class="seg" id="match"><button aria-pressed="true" data-i="0">Like with like</button><button aria-pressed="false" data-i="1">Mixed pairs</button></div></div>
+<div id="pairplot"></div>
+<figcaption id="pairText" aria-live="polite"></figcaption>
 </figure>
-<p>Here’s how I do the calculation. Let <var>K</var> count how many participate in a round. For each possible count <var>k</var>, put the chance of seeing it, <var>q[k]</var>, directly under its outcome, <var>h[k]</var>. Multiply down each column and add across.</p>
-<div class="formula main-sum"><div>Expected outcome = <span class="summ">∑<small>k = 0 … n</small></span> q[k] h[k]</div><p>The probabilities add to 1. Their average count, ∑ k q[k], is np.</p></div>
-<p>With four independent people and even odds, the sixteen equally likely combinations give counts of zero through four in the proportions <strong>1, 4, 6, 4, 1</strong>. If exactly two act each time, all the weight goes on the middle column. If everyone acts together, half goes on each end. Every person still participates half the time.</p>
-<p>I’ll assume that once the count is known, every group of that size is equally likely. At fixed <var>p</var>, these patterns can give very different answers. To find either extreme at a fixed rate, <strong>we only ever need to mix two counts</strong>. Plot the points <var>(k, h[k])</var>. At the average count <var>np</var>, the lowest and highest lines joining pairs of points give the two limits.</p>
-<p>Now run the question backwards. Draw a horizontal line at the target. The first place each boundary reaches it tells us how much participation is needed if the timing works in our favor, or if we want to meet the target however people coordinate. Between those two lies the rate we need if everyone acts independently.</p>
-<figure class="wide method-map" id="frontier" aria-labelledby="frontier-heading">
-<div class="eyebrow">Reading the calculation both ways</div>
-<h3 id="frontier-heading">How much participation will it take?</h3>
-<p>In the first tab we need at least two of four people, so <var>h = [0, 0, 1, 1, 1]</var>. At even odds, the last three columns give us <strong>(6 + 4 + 1) / 16 = 68.75%</strong> under independence. How often would each person have to act to bring that up to 90%? Move the two sliders to see how the lines meet. You can also load any case or enter your own numbers.</p>
-<div id="calculator" class="solver">
- <div class="chooser" role="group" aria-label="Load inputs"><button type="button" data-pick="0" aria-pressed="true">Two of four</button><button type="button" data-pick="1" aria-pressed="false">Traffic</button><button type="button" data-pick="2" aria-pressed="false">AI labs</button><button type="button" data-pick="3" aria-pressed="false">Seminar</button><button type="button" data-pick="4" aria-pressed="false">Your own</button></div>
- <div class="editor">
- <div class="row-label"><label for="hinput"><b>h</b> &nbsp; Outcomes from zero to all participants</label><button type="button" id="revert">Reset</button></div>
- <textarea rows="1" spellcheck="false" id="hinput" aria-describedby="hhelp">0, 0, 1, 1, 1</textarea>
- <p id="hhelp">Use 1 for success and 0 for failure. A row of five numbers describes four people.</p>
- <div class="tune">
- <div><div><label for="rate">Participation <i>p</i></label><output id="rate-out" for="rate">50%</output></div><input type="range" min="0" max="100" step="0.1" id="rate" value="50" aria-label="Participation in percent"></div>
- <div><div><label for="target">Target</label><input type="number" step="any" id="target" value="0.9" inputmode="decimal" aria-label="Target in outcome units"></div><input type="range" id="tune-target" min="0" max="1000" step="1" value="900" aria-label="Move the target between the lowest and highest outcomes"></div>
- </div>
- </div>
- <div id="invalid" role="status" hidden></div>
- <div id="calculated">
- <div class="read-grid"><div><div class="axis-tag" id="ylabel">Chance of success</div><div id="plane" role="img"></div><div class="x-title">Participation rate per person</div></div>
- <div id="answer" aria-live="polite"></div></div>
- <details class="equations"><summary>See the two arrangements that reach the limits</summary><div class="detailbody" id="witness"></div></details>
- </div>
- <div class="edit-actions"><button type="button" id="copycalc">Copy Python call</button><button type="button" id="exportcalc">Save inputs as JSON</button><a href="research/civility-research.zip?v=a3d2ff471ce4" download>Python &amp; data</a></div>
- <div id="copy-result" role="status"></div>
-</div>
-<figcaption>The shaded area contains every attainable average. The blue curve follows independent choices. The vertical orange segment shows the range at <i>p</i>. The dashed horizontal line marks the target. Values reflect the displayed model and are rounded for reading.</figcaption>
-
-</figure>
-<details class="formal" id="algorithm-steps"><summary>Algorithm, assumptions and running time</summary><div class="detailbody">
-<h3>Input and output</h3>
-<p>Take <var>n ≥ 1</var> and a finite real row <var>h[0…n]</var>. In every round, draw a count <var>K</var> with law <var>q</var> and a uniformly random set of that size. The common marginal probability is <var>p = E[K]/n</var>. For a given assignment law use <var>q · h</var> directly. The default prediction assumes independent choices. The limits allow every such <var>q</var> with that mean.</p>
-<p>Prediction and bounds work for any row. The optional target query requires a nonconstant monotone row, so that more participation always moves the mean in the desired direction or leaves it unchanged. Turn a decreasing row into an increasing one by negating its entries and the target. Work in that orientation for the inverse step.</p>
-<pre class="code"><code>Civility(h, p, target)
-    n ← length(h) − 1
-    L, U ← lower and upper chains of (k, h[k])
-    B(p) ← Σₖ h[k] C(n,k) pᵏ (1−p)ⁿ⁻ᵏ
-    prediction ← B(p)
-    limits ← L(np), U(np) and the mixing weights
-    if target is absent: return prediction, limits
-    orient L, B, U and target so larger is better
-    favorable ← first_crossing(U, target) / n
-    independent ← bisect B(p) at target
-    robust ← first_crossing(L, target) / n
-    return prediction, limits, (favorable, independent, robust)</code></pre>
-<p>C(n,k) counts the ways to choose k of n people. A chain crossing is an <em>x</em> coordinate in people. Divide it by <var>n</var> to obtain a rate. For decreasing rows the oriented chains are <var>−U</var> and <var>−L</var>. A target already met at zero needs no participation. A target beyond the last entry is unreachable.</p>
-<h3>Why the inverse works</h3>
-<p>For an increasing row, write <var>d[k] = h[k+1] − h[k]</var>. Differentiating the binomial sum and pairing adjacent terms gives <var>B′(p) = n E[d[J]]</var>, where <var>J</var> has a binomial distribution with <var>n−1</var> trials and probability <var>p</var>. This is positive for <var>0 &lt; p &lt; 1</var> if at least one step rises. Both chains are nondecreasing because each segment joins two ordered values. Linear interpolation on the first segment to reach the target handles ties.</p>
-<p>The two chains and their crossings take <strong>Θ(n)</strong> time once the row is available. Binomial weights are computed in linear time by adjacent ratios starting at a mode. Bisection to absolute rate tolerance <var>ε</var> takes at most <var>⌈log₂(1/ε)⌉</var> steps. Total cost with that query is <var>O(n log(1/ε))</var> time for <var>ε ≤ ½</var> and <var>O(n)</var> space in the unit-cost arithmetic model. Floating point precision and uncertainty in the inputs limit practical accuracy.</p>
+<p>Whether the swap matters depends on what we’re measuring. If we count how many people would say yes, the answer is always two out of four. If a project needs <em>both</em> partners to say yes, we can go from one successful team to none. The first question takes individual statistics. The second takes information about pairs.</p>
+<p>In a longer interaction, even perfect data on every pair can fall short. I wanted a way to work out how many people we have to study together before collecting the data.</p>
+<h2>How the algorithm works</h2>
+<p>Start with what happens in a single step. Who can act? What can they see? What can they do? What does each action cost right away, who bears it, and what choice does it create next?</p>
+<p>For the calculation below I make one simplifying assumption. If I’d give up at most 15 seconds to save you a minute, I’d also give up at most 30 seconds to save you two. Write my limit as <var>θ</var> = 15/60 = ¼. Different people can have different limits. The same person keeps theirs throughout an interaction. The limits in the examples are assumed. To estimate one, we could vary the offers at otherwise identical decisions and use the accepted and rejected prices to bracket it.</p>
+<p>Suppose an action costs me <var>c</var> and saves everyone else a total of <var>b</var>. I take it if <var>c</var> ≤ <var>θb</var>. That seems simple until I realize that both numbers depend on what you’ll do next. Here’s how to get them.</p>
+<ol class="steps">
+<li><strong>Start with the last choice.</strong> Its consequences are already known. Find the point where the person making it would switch. On either side of that point, we know what they’d do.</li>
+<li><strong>Move back one choice.</strong> For each possible response, add its consequences to the immediate cost of each option. Keep track of who pays. We now have the two numbers the previous person needed. Mark where that person would switch. Repeat until we reach the beginning.</li>
+<li><strong>Run the interaction forward.</strong> Each region of the resulting map gives a complete set of responses, including what people would do if an earlier decision went differently. Follow the actions that actually occur. Measure the outcome and weight it by the fraction of the population in that region.</li>
+</ol>
+<p>Once the map is built, switching partners only changes how much of the population falls in each region. We can also work backward from a goal. Find the regions where it’s met. Which one could we reach with the smallest change in people’s choices?</p>
+<details id="formal"><summary>The problem, inputs and algorithm in mathematical form</summary><div class="detailbody">
+<p>There are <var>d</var> decision makers and <var>m</var> cost accounts, including people who never act. One coordinate of <var>θ</var> ∈ [0,1]<sup>d</sup> belongs to each decision maker. Its joint law <var>ν</var> describes the population. A fixed initial law and a transition kernel <var>K</var> generate the physical world. Each observable situation selects a decision node. A bounded trajectory readout <var>F</var> specifies the question. Use one indicator per outcome to recover a distribution.</p>
+<p>A finite acyclic decision graph specifies immediate cost vectors <var>g</var>, binary alternatives, chance probabilities and the successors people take into account. Under perfect foresight this is the world itself, with public types. With a limited forecast, it describes what the actor can anticipate. The world can continue beyond it. Both are fixed across populations. Types affect outcomes through behavior.</p>
+<p>Let <var>o</var><sub>i</sub>(<var>x</var>) sum all of <var>x</var> except account <var>i</var>. On a genuine trade-off, accepting a private cost <var>c</var> for an external saving <var>b</var> exactly when <var>c/b</var> ≤ <var>θ</var><sub>i</sub> gives the comparison below. A tie favors less burden on others, then the earlier action. If one option reduces both costs, it wins directly.</p>
+<pre>Initialize one region covering all types.
+For each node s, children first, in each current region
+  Q(edge) = immediate cost + successor vector
+  At chance nodes, take the probability-weighted mean.
+  At a choice by i, write x and y for the two vectors.
+  Split coordinate i only where this changes sign
+      xᵢ − yᵢ + θᵢ [oᵢ(x) − oᵢ(y)]
+  Save the chosen action and its vector on each side.
+For each final region B
+  Follow its actions in the world to obtain y(B) = E[F | B].
+Return the sum of ν(B) × y(B) over all regions.</pre>
+<p><b>Why a region is a box.</b> Fix all responses, even to situations that never arise. The two continuations at every node are now fixed. Each comparison restricts just one coordinate to one side of a threshold. Intersect those restrictions for each person and take their Cartesian product. Every type in this box reproduces the responses by induction. Distinct boxes disagree on at least one possible decision. Retaining every conditional response therefore requires at least this many distinct records.</p>
+<p>With <var>V</var> nodes, <var>E</var> edges and <var>R</var> records, construction takes O(<var>R</var>[<var>m</var>(<var>V</var> + <var>E</var>) + <var>d</var>]) arithmetic operations, plus forward evaluation and population queries. There are exactly <var>R</var> − 1 effective splits. The number of records can grow exponentially. Fewer may suffice for a single outcome.</p>
+<p><b>Minimum change.</b> Suppose we know the starting vector and can only raise coordinates, at a nondecreasing cost for each increase. In each successful box take the larger of each starting value and the box’s lower endpoint. Discard the point if it exceeds any permitted ceiling or lies outside the box. Every other feasible point in that box costs at least as much. Choose the cheapest survivor, or report that none exists.</p>
 </div></details>
-<details class="formal" id="optimal"><summary>Why two counts suffice and how to find both bounds in linear time</summary><div class="detailbody">
-<h3>Computing the full range</h3>
-<p>For each real <var>m = np</var> in [0,n], minimize and maximize <var>∑ q<sub>k</sub> h<sub>k</sub></var> subject to <var>q ≥ 0</var>, <var>∑ q<sub>k</sub> = 1</var> and <var>∑ k q<sub>k</sub> = m</var>. Write the answers as <var>L(m)</var> and <var>U(m)</var>. Every feasible pair of mean and outcome is a convex combination of <var>(k,h<sub>k</sub>)</var>. Conversely every such combination gives a valid assignment by choosing a count and then a uniform subset. The lower and upper boundaries of the convex hull are therefore sharp.</p>
-<p>On an edge from <var>i</var> to <var>j</var> with <var>i ≤ m ≤ j</var>, use count <var>j</var> with probability <var>(m−i)/(j−i)</var> and <var>i</var> otherwise. At a vertex use just that count. Randomizing between the two boundary schedules attains all intermediate values.</p>
-<pre class="code"><code>chain(h, sign):
-    stack = []
-    for k in 0 … n:
-        while length(stack) ≥ 2:
-            i, j = last two entries
-            turn = (j−i)(h[k]−h[j])
-                 − (k−j)(h[j]−h[i])
-            if sign × turn &gt; 0: break
-            pop the last entry
-        push k
-    return stack</code></pre>
-<p>Use sign +1 below and −1 above. For the lower chain a removed middle point lies on or above the chord joining its neighbors, so that chord is at least as good for minimization. The surviving slopes strictly increase. Reversing the inequalities gives the upper chain. This is the sorted-input form of Andrew’s hull scan. <a href="#ref11">[4]</a></p>
-<p>Each point is pushed once and popped at most once per pass. This gives <strong>Θ(n) time and O(n) space</strong> for both complete boundaries on an ordered row in the unit-cost arithmetic model. An unread entry could be moved outside either boundary, so worst-case linear time is optimal. A query takes O(log n) by binary search, or all integer means can be read off in a single linear sweep.</p>
-<h3>When the two simple schedules are optimal</h3>
-<p>If successive increments <var>h[k+1] − h[k]</var> are nondecreasing, the lower boundary joins adjacent points and the upper boundary connects the two ends. For a prescribed mean count, draw one of the two nearest counts with weights that preserve the mean, or draw all participants with probability <var>p</var> and none otherwise. These two schedules attain the lower and upper limits. For nonincreasing increments they exchange roles. For other rows the scan finds the appropriate pair at each rate.</p>
+<details><summary>How to tell whether individual or pair data can suffice</summary><div class="detailbody">
+<p>Let <var>r</var> be the smallest order such that any two populations with identical joint distributions on every set of at most <var>r</var> roles give the same prediction. Constant outcomes have order zero. Find <var>r</var> separately for each outcome indicator and take the maximum for a full distribution.</p>
+<p>Cut each axis at the endpoints of all boxes, retaining singleton endpoints when needed. Give each resulting interval equal positive mass on that axis. This auxiliary grid tests equality everywhere, including at ties. It places no independence assumption on the actual population.</p>
+<p>For boxes <var>B</var> and <var>C</var>, let <var>a</var><sub>Bi</sub> be the grid mass of B’s interval on axis <var>i</var>. Let <var>b</var><sub>BCi</sub> be the mass of their overlap on that axis minus <var>a</var><sub>Bi</sub><var>a</var><sub>Ci</sub>. Form the polynomial</p>
+<div class="equation">P(z) = ∑<sub>B,C</sub> y(B)y(C) ∏<sub>i</sub> (a<sub>Bi</sub>a<sub>Ci</sub> + z b<sub>BCi</sub>).</div>
+<p><b>Its highest nonzero power is the answer.</b> To see why, write each interval indicator as its mean plus a centered remainder. Expand the output function, grouping products by the axes on which a remainder appears. Different groups are orthogonal under the auxiliary product measure. The coefficient of <var>z</var><sup>k</sup> is the sum of squared norms of the groups involving exactly <var>k</var> axes. A zero coefficient eliminates every such group. The remaining terms can be averaged from the corresponding marginal distributions. Computing the polynomial takes O(<var>R</var><sup>2</sup><var>d</var><sup>2</sup>) arithmetic operations after sorting endpoints.</p>
+<p>Conversely, a highest-order nonzero group admits a nonzero alternating difference between two values on each of its axes. Otherwise averaging over the second values would make the group vanish identically. Give equal weight to corners with an even number of changes in one population and odd in the other. All lower-order distributions agree, while the predictions differ. The code constructs these two populations.</p>
+<p>The calculation uses the orthogonal decomposition in functional ANOVA. The specific question here is which population statistics suffice for an outcome induced by interacting decisions. <a href="#ref5">[5]</a></p>
 </div></details>
-<details class="formal" id="threshold"><summary>A closed form when at least r people must act</summary><div class="detailbody">
-<p>Set <var>h[k] = 1</var> for <var>k ≥ r</var> and zero otherwise, with <var>1 ≤ r ≤ n</var>. Write <var>s = Pr(K ≥ r)</var>. On success at least <var>r</var> act. On failure at most <var>r−1</var> act. Hence</p>
-<div class="math">rs ≤ np ≤ (r−1)(1−s) + ns.</div>
-<p>For the upper success limit, mix counts 0 and <var>r</var> until success is certain. For the lower limit, mix <var>r−1</var> and <var>n</var> once failure ceases to be certain. On the flat portions, mix neighboring counts. Thus</p>
-<div class="math">max(0, (np − r + 1)/(n − r + 1)) ≤ s ≤ min(1, np/r).</div>
-<p>Solving for the least rate that gives success probability <var>t</var>, with <var>0 &lt; t ≤ 1</var>, gives</p>
-<div class="math">p<sub>favorable</sub> = rt/n<br>p<sub>robust</sub> = [r−1 + (n−r+1)t]/n.</div>
-<p>Under independence, sum the binomial probabilities from <var>r</var> to <var>n</var>. For unanimity this gives <var>pⁿ</var>. For a single volunteer it gives <var>1 − (1−p)ⁿ</var>.</p>
-</div></details>
-<p class="to-cases">I’ll keep the initial rate at one half in all three applications. One row comes from a simulation. The next two we can write down by hand. In all three, the two extremes turn out to have familiar schedules. Spread the effort evenly across rounds, or have everyone act together.</p>
 </section>
 <section id="traffic">
-<div class="eyebrow chapter">01 &nbsp; / &nbsp; Traffic</div>
-<h2 id="journey-title">How much earlier would I get home?</h2>
-<p>I built a three-kilometer road with six lights. At each light the drivers who want to turn have a choice. They can join the line or try to squeeze in near the front. I’m following the drivers who go straight through all six lights.</p>
-<p>My six participants are the six groups of turning drivers, one group per light. Under the first rule, drivers try to cut in on 40% of the occasions when they can. When a group adopts the more considerate rule, that drops to 5%. I give each group a 50% chance of using that rule on a given morning. My goal is an average trip of <strong>six minutes or less</strong>.</p>
-<p>To fill in <var>h[3]</var>, I pick three lights to use the 5% rule and run the morning rush. There are twenty ways to pick those three lights. I average over all twenty, using the same 200 mornings for each. Repeating this for zero through six lights gives the seven numbers below.</p>
-<figure class="wide case-card" id="road-row" data-case="0" data-unit="seconds" aria-labelledby="call-0">
-<div class="card-head"><div><div class="eyebrow">Application 01 &nbsp; / &nbsp; Traffic</div><h3 id="call-0"><code>civility(h, 0.50, 360)</code></h3></div><a href="#calculator" data-try="1">Edit these inputs ↑</a></div>
-<div class="h-key"><b>k</b> Lights using the 5% rule &nbsp; · &nbsp; <b>h</b> Mean trip in seconds &nbsp; · &nbsp; <b>q</b> Chance of this count</div>
-<div class="count-table" style="--n:7" role="list" aria-label="Outcomes by number participating"><div class="hkeys" aria-hidden="true"><b>k</b><b>h</b><b>q</b></div><div class="count-block" role="listitem"><b>0</b><strong>425.7</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>1</b><strong>414.4</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>2</b><strong>402.4</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>3</b><strong>389.7</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>4</b><strong>376.2</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>5</b><strong>362.1</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>6</b><strong>347.5</strong><span class="stem"><i></i></span><span class="mass"></span></div></div>
-<div class="calc-footer" aria-live="polite"><div><span class="active-rule">Independent choices</span><span class="q-detail"></span></div><strong class="sum-out">6m 29.1s</strong></div>
-<details class="show-sum"><summary>Multiply each outcome by its probability and add</summary><div class="detailbody arithmetic"></div></details>
-<div class="compare-case" role="group" aria-label="Choose a pattern to see its probabilities"><div><span>Choose a pattern</span><span>Mean trip<br>at 50%</span><span>Rate needed<br>for 6 min</span></div><button type="button" data-method="0" aria-pressed="true"><span>Independent</span><strong>6m 29.1s</strong><strong>85.56%</strong></button><button type="button" data-method="1" aria-pressed="false"><span>Spread evenly</span><strong>6m 29.7s</strong><strong>85.77%</strong></button><button type="button" data-method="2" aria-pressed="false"><span>All together</span><strong>6m 26.6s</strong><strong>84%</strong></button></div>
-<figcaption>Select a row to see how the probabilities change. The last column gives the minimum participation rate for that pattern. Values are rounded.</figcaption></figure>
-<p>When each group chooses independently, my trip averages <strong>6 minutes 29.1 seconds</strong>. To bring that down to six minutes, the more considerate rule has to be in use about <strong>86% of the time</strong> at each light.</p>
-<p>Look at the first and last entries in the row. When every group uses the 5% rule, the average is 5 minutes 47.5 seconds. When every group uses the 40% rule, it’s 7 minutes 5.7 seconds. The same road takes <strong>22.5% longer</strong> to drive. Changing only <em>when</em> the groups switch, while keeping each at 50%, buys at most 3.1 seconds from one extreme to the other.</p>
-<p>What happened to the car stuck behind the driver in my opening story? In one replay, that driver spent eight seconds squeezing in while the turn arrow was red. They got four places ahead and turned eight seconds earlier. The car going straight missed the green by the time the lane cleared. It crossed at second 58 instead of second 10.</p>
-<p>That’s 48 seconds lost at one light. I was tempted to multiply by six. To see why that would be a mistake, take a driver whose delay over the whole road was right in the middle of the sample.</p>
-<figure class="wide experiment" id="journey" aria-labelledby="trip-progress-title">
- <div class="eyebrow">One driver · Two trips · Six lights</div>
- <h3 id="trip-progress-title">How far behind am I at each light?</h3>
- <div class="keys"><span><i class="ink"></i>Fewer drivers cut in</span><span><i class="hot"></i>More drivers cut in</span></div>
- <div id="route-chart" class="route"></div>
- <div id="route-note" class="explain" aria-live="polite"></div>
- <figcaption>Choose a light to compare the two crossing times, measured from departure. The bar at each light shows how much later this driver crossed in the second trip. Each time already includes everything that happened upstream.</figcaption>
+<h2>What happened to my forty minutes?</h2>
+<p>Back to my car. Put two lights on my route and time them so I’m about to catch the last two seconds of green at each. Each light stays green for 40 seconds and red for 50. If someone blocks those last two seconds, I cross 52 seconds later.</p>
+<p>Now for the detail that matters. If I miss the first green, I reach the next light just as it turns green again. The driver who could have blocked me there is long gone. <strong>Two blocked lights on the same trip can cost me exactly as much as one.</strong></p>
+<figure class="wide experiment solver" id="lights">
+<div class="fig-top"><div><div class="eyebrow">Case 1 · Two synchronized lights</div><h3>Which green do I miss?</h3></div></div>
+<div class="tickrow"><label><input id="stop1" type="checkbox" checked> Block the first light</label><label><input id="stop2" type="checkbox" checked> Block the second</label></div>
+<div id="signalSvg"></div><div id="sigResult" aria-live="polite" class="explain"></div>
+<figcaption>Times are seconds from the start of the first green. The lights are 90 seconds apart at driving speed. Each obstruction lasts from second 38 to 40 of that light’s first green.</figcaption>
 </figure>
-<p>At light three, this driver was 64 seconds behind. At light four, only 24. On the quicker trip they’d spent forty seconds waiting for red to end. On the slower trip they arrived on green.</p>
-<p>The driver finished 84 seconds later, the median delay across 140,767 trips matched between the two rules. The largest delay on this stretch was 4 minutes 4 seconds. Even that leaves almost 36 minutes of my extra forty unexplained. The next thing I’d check is whether a line keeps growing from one green light to the next.</p>
-<details id="turn"><summary>Replay the eight seconds at the last light</summary><div class="detailbody">
-<figure class="experiment" id="replay" aria-labelledby="replay-title">
- <div class="eyebrow">One simulated rush hour · The last intersection</div>
- <h3 id="replay-title">When do the two drivers get through?</h3>
- <div role="group" class="seg" id="scenarios" aria-label="What the driver of the orange car does">
- <button data-scene="queue" aria-pressed="false">Wait in line</button><button data-scene="gap" aria-pressed="false">Cut in immediately</button><button data-scene="blocked" aria-pressed="true">Block the lane for 8 s</button>
- </div>
- <div class="diagram" id="signal" aria-label="Times when two cars pass the light" role="img"></div>
- <div id="replay-answer" class="explain" aria-live="polite"></div>
- <figcaption>The clock starts when the orange car reaches the queue. Each green stretch shows when that lane can move. Choose a different action to see the same two drivers in the same traffic.</figcaption>
-</figure>
-<p>The orange car moves from sixth to second in line. Turning cars leave two seconds apart. The turn arrow stays red for the first fourteen seconds. That’s why the driver can spend eight seconds looking for a gap and still gain eight seconds.</p>
-<p>Of the 4,792 drivers in this replay, 4,771 finish at the same time. The orange car saves eight seconds. Four other turning drivers and fifteen going straight lose two seconds each. One driver loses 48. Adding those changes across all drivers gives a net increase of 78 vehicle-seconds.</p>
-<div id="queue-history" role="img" aria-label="One extra car waited for 76 seconds. A second car waited for two of those seconds."></div>
-</div></details>
-<details id="places"><summary>What if I know exactly which three lights change?</summary><div class="detailbody">
-<p>Applying the 5% rule at lights 1, 2 and 4 gives a mean trip of 6 minutes 40 seconds. Applying it at lights 3, 5 and 6 gives 6 minutes 18 seconds. These are the slowest and fastest of the twenty choices. I’m now choosing specific locations. The 3.1-second range assumed every triple was equally likely whenever three lights changed. Choosing locations deliberately can make a much bigger difference.</p>
-<figure class="experiment" id="street-map" aria-labelledby="map-title">
-<div class="eyebrow">Six groups · 12,800 simulated rush hours</div>
-<h3 id="map-title">Which lights get the more considerate drivers?</h3>
-<div id="street-select" role="group" aria-label="Change the turning rule at each light"></div>
-<div class="keys"><span><i class="ink"></i>5% try when they can</span><span><i class="hot"></i>40% try when they can</span></div>
-<div class="presets"><button data-mask="11">Lights 1, 2, 4</button><button data-mask="52">Lights 3, 5, 6</button><button data-mask="63">All six</button><button data-mask="0">None</button></div>
-<div id="street-output" aria-live="polite"></div>
-<div id="profile-bars" role="img"></div>
-<figcaption>Each bar gives the mean trip time for that number of more orderly junctions. The scale begins at 330 seconds. The orange marker gives the time for your particular choice. Times average the 200 mornings equally.</figcaption>
-</figure>
-</div></details>
-<details id="drive"><summary>Compare the same change at five traffic volumes</summary><div class="detailbody">
-<p>The six-light experiment above uses a demand of 1,680 cars going straight per hour. At this volume many turning drivers never have a chance to cut in. Across all peak turning decisions, the 5% and 40% rules lead to attempts 2.6% and 16.4% of the time. On a quieter road with 1,100 through arrivals an hour, switching all six groups costs about seven seconds per trip.</p>
-<figure class="experiment" id="trip" aria-labelledby="trip-title">
- <div class="eyebrow">Three kilometers · Six traffic lights</div>
- <h3 id="trip-title">How much difference does traffic make?</h3>
- <div class="road-control"><label for="volume">Straight traffic per hour</label><select id="volume"><option value="1100">1,100 cars · Quiet</option><option value="1450">1,450 cars</option><option value="1600">1,600 cars</option><option value="1680" selected>1,680 cars · Busy</option><option value="1740">1,740 cars · Near capacity</option></select></div>
- <div class="keys"><span><i class="ink"></i>Driving time with no delays</span><span><i class="hot"></i>Time lost to delays</span></div>
- <div id="travel" aria-live="polite"></div>
- <div id="outcomes" aria-live="polite"></div>
- <figcaption>The two trip times give each of 200 rush hours equal weight. The distribution below the bars counts each complete trip once. Change the traffic volume to see what happens at a different load.</figcaption>
-</figure>
-</div></details>
-<details id="hour"><summary>What would a forty-minute wait at one light take?</summary><div class="detailbody">
-<p>On this road 42 cars arrive in a typical 90-second cycle. There’s room for 44. Lose four places on every cycle for an hour and 80 cars pile up. That’s about three minutes of waiting for a new arrival. To get close to forty minutes, only about 25 of the 42 cars could get through per cycle, leaving 680 ahead of me.</p>
-<figure class="experiment" id="backlog" aria-labelledby="backlog-title">
- <div class="eyebrow">A check on the scale of the delay</div>
- <h3 id="backlog-title">What would a forty-minute queue take?</h3>
- <div class="lab-control"><label for="passed">Cars that get through each cycle</label><input id="passed" type="range" min="20" max="44" step="1" value="25"><output id="passed-count" for="passed">25</output></div>
- <div id="backlog-bars"></div>
- <div id="backlog-answer" class="explain" aria-live="polite"></div>
- <figcaption>Start with an empty queue. Each cycle lasts 90 seconds and brings 42 cars. Move the slider to 40 to see what happens if one lane loses four spaces on every green. This estimate assumes a steady rate, room for the queue to grow and no one leaving the line.</figcaption>
-</figure>
-</div></details>
-</section>
-<section id="pace">
-<div class="eyebrow chapter">02 &nbsp; / &nbsp; AI safety</div>
-<h2>Who gets the two weeks?</h2>
-<p>If the drivers at my light wait their turn, I can make it home earlier even if nobody else changes. Now imagine I’m running an AI lab. What do I gain by waiting if my competitors keep going?</p>
-<figure class="wide panorama"><img src="images/pace.webp" width="2022" height="778" loading="lazy" alt="Researchers in neighboring labs study printed results while a colleague in another lab continues working at a computer."></figure>
-<p>Dario Amodei argued for slowing the pace of frontier AI development. In December 2026, Anthropic reported a fourteen-day trial during which a new model could be used for safety work while its use for capabilities research was restricted. <a href="#ref13">[12]</a> <a href="#ref14">[13]</a></p>
-<p>Imagine <strong>four labs</strong> get new models on the same day. Each has a 50% chance of waiting fourteen days before using its model for capabilities research. Evaluators want a full two weeks before <em>any</em> lab starts, in at least nine out of ten rounds.</p>
-<p>A lab that waits can still evaluate its own model. But the shared window closes the moment one lab starts. Only the last column of <var>h</var> gets a 1.</p>
-<figure class="wide case-card" id="lab-race" data-case="1" data-unit="prob" aria-labelledby="call-1">
-<div class="card-head"><div><div class="eyebrow">Application 02 &nbsp; / &nbsp; AI safety</div><h3 id="call-1"><code>civility(h, 0.50, 0.9)</code></h3></div><a href="#calculator" data-try="2">Edit these inputs ↑</a></div>
-<div class="h-key"><b>k</b> Labs that wait &nbsp; · &nbsp; <b>h</b> Full window &nbsp; · &nbsp; <b>q</b> Chance of this count</div>
-<div class="count-table" style="--n:5" role="list" aria-label="Outcomes by number participating"><div class="hkeys" aria-hidden="true"><b>k</b><b>h</b><b>q</b></div><div class="count-block" role="listitem"><b>0</b><strong>0</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>1</b><strong>0</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>2</b><strong>0</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>3</b><strong>0</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>4</b><strong>1</strong><span class="stem"><i></i></span><span class="mass"></span></div></div>
-<div class="calc-footer" aria-live="polite"><div><span class="active-rule">Independent choices</span><span class="q-detail"></span></div><strong class="sum-out">6.25%</strong></div>
-<details class="show-sum"><summary>Multiply each outcome by its probability and add</summary><div class="detailbody arithmetic"></div></details>
-<div class="compare-case" role="group" aria-label="Choose a pattern to see its probabilities"><div><span>Choose a pattern</span><span>Full window<br>at 50%</span><span>Rate needed<br>for 90%</span></div><button type="button" data-method="0" aria-pressed="true"><span>Independent</span><strong>6.25%</strong><strong>97.4%</strong></button><button type="button" data-method="1" aria-pressed="false"><span>Spread evenly</span><strong>0%</strong><strong>97.5%</strong></button><button type="button" data-method="2" aria-pressed="false"><span>All together</span><strong>50%</strong><strong>90%</strong></button></div>
-<figcaption>Select a row to see how the probabilities change. The last column gives the minimum participation rate for that pattern. Values are rounded.</figcaption></figure>
-<p>With independent decisions, all four wait in just <strong>one round out of sixteen</strong>. The average time before anyone starts is 14/16 of a day, or 21 hours. To get nine rounds out of ten, each lab would have to wait about 97.4% of the time.</p>
-<p>Now give the labs a shared calendar. If two wait each round, evaluators never get a full window. If all four wait on the same half of the rounds, evaluators get one every other round. Both schedules cost exactly 28 lab-days per round on average. One yields no shared time. The other yields seven days on average.</p>
-<p>That makes verification valuable. If I know the other three will wait, my decision buys the entire window. If I know even one will start, my decision buys none of it. A proposed agreement needs to tell me how I can check what the other labs are doing. It also matters <a href="https://x.com/xuanmingzhangai/status/2098217169268117887">whose research has to wait</a>. The same two weeks can cost a graduate student and an established lab very different things.</p>
-<details id="credit"><summary>Why a learning agent might race even when the team benefits from waiting</summary><div class="detailbody">
-<p>Train four agents on the same row. Each earns one point for a full window and pays a quarter point to wait. At independent odds of one half, my waiting matters only when the other three wait, with probability ⅛. My expected gain from waiting is ⅛ − ¼ = <strong>−⅛</strong>. Across the team the expected gain is 4 × ⅛ − ¼ = <strong>+¼</strong>. The difference comes from how the reward is shared.</p>
-<p>Let <var>zᵢ</var> be one for waiting and zero for starting now. Let <var>W = ∏ᵢ zᵢ</var>. Define the individual payoff <var>uᵢ = B W − c zᵢ</var> and the team return <var>G = ∑ᵢ uᵢ</var>, with <var>B &gt; 0</var> and <var>0 &lt; c &lt; B</var>. These are illustrative preferences. The score for a window is an assumption about its value.</p>
-<p>For independent Bernoulli policies with parameters <var>pᵢ</var>, the expected gain from switching just agent <var>i</var> to waiting equals the partial derivative of its expected payoff with respect to <var>pᵢ</var>. At <var>pⱼ = p</var> for the other three,</p>
-<div class="math">∂ E[uᵢ] / ∂pᵢ = Bp³ − c<br>∂ E[G] / ∂pᵢ = 4Bp³ − c.</div>
-<p>With a sigmoid policy, both derivatives acquire the same factor <var>pᵢ(1−pᵢ)</var> for the logit. Throughout <var>c/(4B) &lt; p³ &lt; c/B</var> the signs differ. At <var>B = 1, c = ¼, p = ½</var> the probability gradients are −⅛ and +¼. With these payoffs both universal waiting and universal immediate use are strict equilibria. What the others are expected to do changes the best response.</p>
-<p>This is a one-step version of the credit assignment question in multi-agent reinforcement learning. COMA uses a centralized critic and compares an action with a policy-weighted baseline over that agent’s alternatives, holding its teammates’ actions fixed. For two actions the advantage of waiting is <var>(1 − pᵢ)[Q(1,z₋ᵢ) − Q(0,z₋ᵢ)]</var>, where <var>Q</var> is the predicted team return. This baseline changes how the gradient is estimated. Choosing a team return changes the objective itself. <a href="#ref15">[14]</a></p>
-
-</div></details>
-</section>
-<section id="seminar">
-<div class="eyebrow chapter">03 &nbsp; / &nbsp; Everyday psychology</div>
-<h2>“I’m glad you asked.”</h2>
-<p>Have you ever had three people thank you after a talk for asking the question you were most embarrassed to ask?</p>
-<figure class="wide panorama"><img src="images/seminar.webp" width="2022" height="778" loading="lazy" alt="One student raises a hand as the other three look up from their notebooks at a seminar."></figure>
-<p>I look around the table. Everyone else seems to be following. Maybe I missed something obvious. I decide I’ll ask the speaker afterwards. From across the table, of course, I now look exactly like someone who understood.</p>
-<p>Keep the same four people, the same 50% willingness to act and the same 90% goal. All four of us missed a step. Participation means being willing to ask if nobody else does. This time one question gets the step explained to everybody. <strong>Only the row changes.</strong></p>
-<figure class="wide case-card" id="class-row" data-case="2" data-unit="prob" aria-labelledby="call-2">
-<div class="card-head"><div><div class="eyebrow">Application 03 &nbsp; / &nbsp; Seminar</div><h3 id="call-2"><code>civility(h, 0.50, 0.9)</code></h3></div><a href="#calculator" data-try="3">Edit these inputs ↑</a></div>
-<div class="h-key"><b>k</b> Students willing to ask &nbsp; · &nbsp; <b>h</b> Question asked &nbsp; · &nbsp; <b>q</b> Chance of this count</div>
-<div class="count-table" style="--n:5" role="list" aria-label="Outcomes by number participating"><div class="hkeys" aria-hidden="true"><b>k</b><b>h</b><b>q</b></div><div class="count-block" role="listitem"><b>0</b><strong>0</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>1</b><strong>1</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>2</b><strong>1</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>3</b><strong>1</strong><span class="stem"><i></i></span><span class="mass"></span></div><div class="count-block" role="listitem"><b>4</b><strong>1</strong><span class="stem"><i></i></span><span class="mass"></span></div></div>
-<div class="calc-footer" aria-live="polite"><div><span class="active-rule">Independent choices</span><span class="q-detail"></span></div><strong class="sum-out">93.75%</strong></div>
-<details class="show-sum"><summary>Multiply each outcome by its probability and add</summary><div class="detailbody arithmetic"></div></details>
-<div class="compare-case" role="group" aria-label="Choose a pattern to see its probabilities"><div><span>Choose a pattern</span><span>A question<br>at 50%</span><span>Rate needed<br>for 90%</span></div><button type="button" data-method="0" aria-pressed="true"><span>Independent</span><strong>93.75%</strong><strong>43.77%</strong></button><button type="button" data-method="1" aria-pressed="false"><span>Spread evenly</span><strong>100%</strong><strong>22.5%</strong></button><button type="button" data-method="2" aria-pressed="false"><span>All together</span><strong>50%</strong><strong>90%</strong></button></div>
-<figcaption>Select a row to see how the probabilities change. The last column gives the minimum participation rate for that pattern. Values are rounded.</figcaption></figure>
-<p>With independent choices, the only way to miss out is for all four of us to stay quiet. That happens once in sixteen rounds. We get the explanation <strong>fifteen times out of sixteen</strong>. Even a willingness of about 43.8% per student would meet the 90% goal.</p>
-<p>So why does a room full of confused people stay silent? We may all be reading the same faces. A survey of 417 undergraduates in large science classes found that fear of being judged was a common reason to hold back. <a href="#ref16">[15]</a> If the same social cue makes us all speak up or all fall silent, the chance of getting an explanation drops from 93.75% to 50%, even though each of us is just as willing to ask as before.</p>
-<p>As a speaker, I’d try collecting questions privately before anybody speaks. If three notes point to the same line, I can go back to it. Nobody has to be the first to admit they’re lost.</p>
-</section>
-<section id="end">
-<h2>Whose turn should it be?</h2>
-<p>Go back to the six rounds we started with. Each person still contributes three times. In the seminar I’d rotate pairs across all six meetings. In the AI race I’d bring all four labs together for the same three rounds. You can see why in the two rows of numbers. In the seminar the jump from 0 to 1 comes with the first volunteer. For the labs it comes with the last.</p>
-<figure class="wide experiment" id="contrast" aria-labelledby="contrast-title">
-<div class="eyebrow">Same four people · Same individual rates</div>
-<h3 id="contrast-title">When does acting together help?</h3>
-<div class="control-line"><label for="joint-rate">Chance each person is willing</label><output for="joint-rate" id="joint-out">50%</output></div>
-<input id="joint-rate" type="range" min="0" max="100" step="1" value="50">
-<div id="mirror" aria-live="polite"></div>
-<figcaption>“Spread evenly” uses the two nearest possible group sizes and rotates the roles uniformly. “Together” switches between everyone and no one. Percentages are rounded to two decimal places when needed.</figcaption>
-</figure>
-<p>On the road, every group makes some difference. The first switch saves an average of 11.2 seconds. The sixth saves 14.6. I’d get far more of my evening back by making the considerate choice easier at every junction than by trying to synchronize the drivers.</p>
-<p id="closing">I started out wondering whether the people in one city were more considerate than the people in another. Now I’d like to try an experiment. Keep the people. Keep every choice they’re willing to make for someone else. Change the rules of the place. How much of the difference between the two cities would still be there?</p>
-<div class="endlinks"><a href="#calculator">Run your own example ↑</a><a href="research/civility-research.zip?v=a3d2ff471ce4" download>Download code &amp; data ↓</a></div>
-</section>
+<p>At each light a turning driver could skip four places, saving eight seconds and shifting two seconds onto each of four other people. In this two-light example there’s no gap, so cutting always blocks the last slot. Use two types for the pairing test. One always takes the shortcut. The other gives a second of someone else’s time as much weight as their own and stays in line.</p>
+<p>On half the mornings, put a cutter at both lights. On the other half, leave both lights clear. I lose 52 seconds every other morning, or <strong>26 seconds per trip on average</strong>. Now put one cutter on every trip, alternating between the lights. I lose <strong>52 seconds per trip</strong>. At each intersection a traffic camera would still report a 50% cutting rate.</p>
+<p>That explains how the pattern can matter. I still wanted to know if this kind of obstruction could turn a twenty-minute drive into an hour.</p>
+<h3 id="journey-title" class="subhead">The same cars on two versions of the road</h3>
+<p>I modeled a one-hour rush with twelve lights. Driving the route without stopping takes 18 minutes. I replayed each morning with exactly the same arrivals, lights and gaps in the turning lane. In one version every turning driver joined the line. In the other I varied how much time they were willing to give up. I compared each through driver’s arrival time with their own arrival on the first trip.</p>
+<figure class="wide experiment solver" id="journeys">
+<div class="eyebrow">300 simulated mornings per setting</div><h3>How much later did each driver arrive?</h3>
+<div class="choices">
+<label>Cars per hour at each light<select id="volume"><option>450</option><option>600</option><option selected>680</option><option>720</option><option>800</option></select></label>
+<label>Willing to give up per minute saved<select id="limit"><option value="0">0 seconds</option><option value="0.1">6 seconds</option><option value="0.2">12 seconds</option><option value="0.25">15 seconds</option><option value="0.3">18 seconds</option><option value="0.4">24 seconds</option><option value="1">60 seconds</option></select></label>
+<label>What turning drivers can see<select id="vision"><option value="now">Cars at the light</option><option value="approach">Also those approaching</option></select></label>
 </div>
-<div class="story backmatter">
-<section id="methods">
-<h2>Methods and data</h2>
-<p>The same function generates all three tables. The complete inputs and the Python implementation are available separately or together with the simulation and its checks.</p>
-<details><summary>Run all three cases or supply your own</summary><div class="detailbody">
-<p>Use Python 3.10 or newer. Download <a href="research/civility_profile.py?v=eb1aa1960fa4" download>civility_profile.py</a> and <a href="research/cases.json?v=56ef780af165" download>cases.json</a> into the same directory. The first command prints the answers and the mixtures that reach both limits. The second uses a file saved by the <a href="#calculator">interactive calculator</a>.</p>
-<pre><code>python3 civility_profile.py cases.json
-python3 civility_profile.py my_case.json</code></pre>
-<p>Or call the function directly. The rows in the tables are rounded for display. The file preserves the full precision of the simulation.</p>
-<pre><code>from civility_profile import civility
-import json
-
-with open("cases.json") as f:
-    for case in json.load(f):
-        result = civility(case["h"], case["p"], case["target"])
-        print(case["name"], result)
-
-# Supply a different number of people or a new rule
-n, required = 4, 2
-h = [int(k &gt;= required) for k in range(n + 1)]
-print(civility(h, 0.5, 0.9))</code></pre>
-<p>Pass just <code>civility(h, p)</code> for the forward problem, including a constant or nonmonotone row. Probabilities in the input file are fractions. If the target is unattainable, the corresponding rate is <code>None</code>. The labels favorable and robust mean that some admissible arrangement reaches the target or that every admissible arrangement does, respectively. Those are statements about the mean over rounds.</p>
-<p>The <a href="research/test_profile.py?v=36c1b4890a49" download>test suite</a> checks both chains against exhaustive enumeration, compares the inverse with analytic threshold rules, and tests decreasing rows, invalid inputs and extreme rates.</p>
+<div id="roadstats" aria-live="polite"></div><div id="hist"></div>
+<figcaption id="roadnote"></figcaption>
+</figure>
+<p>At 680 cars per hour, even the extreme comparison moved the average from 19 minutes 27.5 seconds to 21 minutes 46.4 seconds. That’s an increase of about 12%. The median driver lost 1 minute 52 seconds. The 95th percentile of the extra wait was 4 minutes 44 seconds.</p>
+<p>Of the 153,932 trips that originally took less than twenty minutes, <strong>none reached an hour</strong>. The largest increase was 8 minutes 54 seconds. This mechanism leaves most of my missing forty minutes unexplained.</p>
+<p>One result surprised me more. I let drivers see who could still reach the light before green ended. At a willingness of 24 seconds per minute, they cut in 55,515 times across the 300 mornings. Yet every through driver arrived at exactly the same time as when everyone queued.</p>
+<p>How? They took the shortcut when the last spaces would have gone unused. The people in the turn lane still gave up their places. I lost nothing.</p>
+<p>To check that explanation I kept the number of attempts and the amount of blocked green time fixed at each light. I shuffled which cycles got the attempts. Across 20 reshuffles per morning, through drivers lost an average of 18.4 seconds per trip, and 19.2% lost at least a minute. The clock on the signal hadn’t changed. What changed was whether anyone needed those seconds.</p>
+<details><summary>What the turning driver knows and how the road runs</summary><div class="detailbody">
+<p>Each light has 20 service slots of two seconds each, followed by 50 seconds of red. At 680 cars per hour, independent Poisson streams generate 600 through cars per hour in expectation and 80 local cars at each intersection. Local cars leave after that light. At other settings the through demand changes. Signals start four seconds later per block, on top of the 90-second drive. The queue is first in, first out and can grow without blocking the upstream intersection.</p>
+<p>Once per light per cycle for 40 cycles, a turner can pass 1–8 people with 1–6 slots left, each drawn uniformly. A gap is available half the time. Otherwise the attempt blocks those slots. Both attempts secure the earlier turning position. The driver sees <var>m</var> cars that could use those slots, either already present or including projected arrivals. Moving past <var>j</var> people saves 2<var>j</var> seconds. The forecast cost to others is 2<var>j</var> plus ½ × 50<var>m</var>, counting the red part of the delay. The exact choice solver covers all 56 local menus. Actual arrival times come from the full queue simulation. After the peak, normal service clears remaining traffic.</p>
+<p>The largest threshold with at least one car in view is 16/41, below 0.4. With advance visibility, every remaining slot anyone could use is preserved. By induction the next light sees the same arrivals as the all-queue run. The shuffle preserves the morning, light, slots remaining and gap outcome. It isolates placement. It does not model another change in preferences.</p>
+<p>The uncertainty from simulating a finite number of mornings is about ±5.8 seconds for the 138.9-second mean increase and ±0.6 seconds for the reshuffle estimate (1.96 standard errors, clustered by morning). These intervals describe simulation noise. Physical calibration would require street observations, especially spillback and the frequency of late turns.</p>
+</div></details></section>
+<section id="pace">
+<h2>Who slows down first?</h2>
+<p>The two drivers never had to make a deal. In an AI race the whole point of waiting may be to get someone else to wait with you.</p>
+<p>In September 2026, Dario Amodei argued for pacing frontier AI development. In December, Anthropic described a pilot that limited how fast AI could contribute to certain kinds of capabilities research. <a href="#ref6">[6]</a> <a href="#ref7">[7]</a> I wanted to know when a public commitment by one lab could change what another lab would do.</p>
+<p>Consider a hypothetical agreement. Both labs must slow down for it to work. Each can see what the previous lab signed. If either declines, the deal ends. In common units, slowing down costs Lab A 2 and Lab B 4. Signing a deal that falls through costs the signer an extra 3. Failure costs the public 10.</p>
+<p>Let A sign first. B can pay 4 to spare the public 10 and A another 3. Its threshold is 4/13. A can now look ahead. If B will follow, A can pay 2 to save the public 10, but B will have to spend 4. The net saving to others is 6. A’s threshold is 2/6, or ⅓.</p>
+<figure class="wide experiment solver" id="labs">
+<div class="fig-top"><div><div class="eyebrow">Case 2 · A binding commitment</div><h3>Will both labs sign?</h3></div><div class="seg" id="sequence"><button data-i="0" aria-pressed="true">A first</button><button data-i="1" aria-pressed="false">B first</button></div></div>
+<div class="dual"><div id="labMap"></div><div><div class="inputline"><label for="labA">Lab A’s limit</label><output id="outA">0.40</output></div><input id="labA" type="range" min="0" max="100" value="40"><div class="inputline"><label for="labB">Lab B’s limit</label><output id="outB">0.40</output></div><input id="labB" type="range" min="0" max="100" value="40"><div class="explain" aria-live="polite" id="labResult"></div></div></div>
+<figcaption>Each axis shows how much a lab would pay to spare others one unit. Green marks every pair of limits that produces an agreement. Move the dot with the sliders, or keep both limits at 0.40 and switch who signs first.</figcaption></figure>
+<p>Reverse the order and B has to pay 4 for a net saving of 8. Its threshold rises to ½. At 0.40, <strong>the same two labs sign when A goes first and walk away when B goes first.</strong></p>
+<p>Suppose both labs start at ¼ and it costs the same to raise either limit. With A first, we’d have to raise A to ⅓ and B to 4/13, a total increase of about 0.141. With B first, B alone would need an increase of 0.25. That’s how the same map can tell us where the smallest change would work.</p>
+<p>Run the pairing test again with half the labs at each extreme. Pair like with like and half the agreements succeed. Mix them and none do. Knowing how many labs support restraint tells us very little until we know which ones would have to slow down together.</p>
+<details><summary>Which order is best for many labs?</summary><div class="detailbody">
+<p>Lab <var>i</var> has cost <var>cᵢ</var> and an extra loss <var>fᵢ</var> ≥ 0 if it signs a failed deal. Let <var>D</var> be the public loss minus the sum of all signing costs, with <var>D</var> &gt; 0. Work backward. If a later signer will refuse, signing now only adds cost. Otherwise lab <var>i</var> needs a limit of at least</p>
+<div class="equation">cᵢ / (D + cᵢ + ∑<sub>earlier j</sub> (cⱼ + fⱼ)).</div>
+<p>With a single common limit, the largest threshold determines success. Put the cheaper of any two adjacent labs first. Its threshold cannot exceed the old first lab’s threshold. The costlier lab moves back and its denominator grows. All later thresholds stay fixed. Repeating this swap proves that sorting by increasing signing cost minimizes the required common limit.</p>
 </div></details>
-<details class="formal"><summary>Defining willingness when the stakes change</summary><div class="detailbody">
-<p>Call the privately attractive policy 0 and the policy that takes on a cost for others 1. In a situation <var>x</var>, let <var>cᵢ(x)</var> be the private advantage of option 0 over 1 for person <var>i</var>. Let <var>bᵢ(x)</var> be the benefit they expect option 1 to confer on others, measured in specified units. Both are positive on the tradeoffs of interest. Include sanctions and reputation in private payoffs. Fix whose welfare counts and how it is measured before fitting the rule.</p>
-<p>One decision model gives one unit of benefit to others a private value <var>λᵢ</var>. Person <var>i</var> takes option 1 when <var>λᵢ bᵢ(x) ≥ cᵢ(x)</var>. Holding beliefs and information fixed, a larger ratio <var>cᵢ/bᵢ</var> demands a greater willingness to help. This threshold is one possible behavioral model. The calculations below only require two specified policies, which may be probabilistic.</p>
-<p>To compare populations, let <var>rᵢ(x)</var> be the probability of choosing 1 on a matched opportunity. Use the same reference distribution <var>μ</var> of opportunities for everyone and compute <var>∫ rᵢ(x) dμ(x)</var>. Estimating this quantity from behavior requires common support. An action alone cannot separate someone’s values from their beliefs about its consequences. Those beliefs can differ from the actual effect on others.</p>
-</div></details>
-<details class="formal" id="problem"><summary>The formal problem and what the row preserves</summary><div class="detailbody">
-<h3>Rules, information and feedback</h3>
-<p>There are <var>n ≥ 1</var> units. A unit may be a person or a specified group sharing a policy. For each unit <var>i</var> define two policies <var>πᵢ⁰, πᵢ¹</var> on its available history. Draw an exogenous tape <var>U</var> of initial conditions and random inputs. Assign <var>zᵢ = 1{i ∈ S}</var> before play. At each time <var>t</var>, unit <var>i</var> observes <var>H<sub>i,t</sub></var>, takes action <var>A<sub>i,t</sub> = π<sub>i</sub><sup>zᵢ</sup>(H<sub>i,t</sub>, U<sub>i,t</sub>)</var> and the joint action updates state through a specified transition <var>X<sub>t+1</sub> = T<sub>t</sub>(X<sub>t</sub>, A<sub>t</sub>, U<sub>t</sub>)</var>. Here the superscript on π selects policy 0 or 1. The history includes opportunities to act. For asynchronous systems, inactive units do nothing.</p>
-<p>Assume these operations determine a unique trajectory <var>τ(S,U)</var> with a finite horizon or an almost surely finite stopping time and an integrable scalar readout <var>Y</var>. Define <var>F(S) = E<sub>U</sub>[Y(τ(S,U))]</var>. Reusing the same external draws across assignments pairs the worlds. Every decision downstream is recomputed. To compare a specific person, hold their identity fixed in <var>Y</var>. To predict a distribution, repeat the calculation for the indicators <var>1{Y ≤ y}</var>. A median of paired changes requires a paired readout on the same tape.</p>
-<h3>Exact reduction</h3>
-<div class="math">h[k] = ∑<sub>|S|=k</sub> F(S) / C(n,k).</div>
-<p>Here C(n,k) is the number of sets of size k. Square brackets and subscripts denote the same entries.</p>
-<p>For the count calculation assume <var>S</var> is independent of <var>U</var> and its law is exchangeable. Equivalently, after drawing <var>K = |S|</var> from <var>q</var>, choose uniformly among sets of that size. Roles and their effects may be very different. Symmetry applies to the assignment. Conditional expectation gives <var>E[Y] = ∑ q<sub>k</sub> h<sub>k</sub></var>. Independent assignment with common probability <var>p</var> gives <var>q<sub>k</sub> = C(n,k)p<sup>k</sup>(1 − p)<sup>n−k</sup></var>. At a fixed size the average is simply <var>h<sub>k</sub></var>.</p>
-<p>The row is a complete invariant for these queries. Two systems agree for every exchangeable assignment exactly when their rows agree. For necessity, put all probability on any one count. Thus any exact summary must distinguish different rows. In particular a linear summary needs at least <var>n + 1</var> scalar entries, since arbitrary rows occur by setting <var>F(S) = h<sub>|S|</sub></var>. If selection depends on identity, average the actual set values with their stated probabilities. If conditions influence selection, condition on them before averaging. <a href="#ref9">[2]</a> <a href="#ref10">[3]</a></p>
-<h3>What one more person contributes</h3>
-<p>Generate a uniformly shuffled order. Let <var>S<sub>k</sub></var> be its first <var>k</var> units and <var>i</var> the next. Both prefixes are uniform at their respective sizes. Thus <var>d<sub>k</sub> = h<sub>k+1</sub> − h<sub>k</sub></var> equals the expected effect of adding <var>i</var> to <var>S<sub>k</sub></var>. The change <var>d<sub>k+1</sub> − d<sub>k</sub></var> equals the mean of <var>F(S ∪ {i,j}) − F(S ∪ {i}) − F(S ∪ {j}) + F(S)</var> for the next two distinct units. This measures whether one person makes another’s action more valuable. The sign is interpreted in the units of the outcome.</p>
-<p>By summing these differences twice, with <var>(x)₊ = max(x,0)</var>, we obtain</p>
-<div class="math">E[Y] = h₀ + d₀ E[K] + ∑<sub>j=1</sub><sup>n−1</sup> (d<sub>j</sub> − d<sub>j−1</sub>) E[(K − j)₊].</div>
-<p>Consequently the mean count alone predicts every such average if and only if the row is affine. To see necessity, compare count <var>j</var> with equal odds of <var>j − 1</var> and <var>j + 1</var>. They have the same mean. Equal outcomes force the second difference at <var>j</var> to vanish.</p>
-<h3>What changes when identity matters</h3>
-<p>Keep the assignment independent of the external inputs, but allow any dependence among participants. Write <var>δ(S) = F(S) − h<sub>|S|</sub></var>. Add <var>E[δ(S)]</var> to the right of the preceding identity. The resulting formula is exact for any assignment. It separates the effect of the mean count, the effect of how counts vary, and the advantage or penalty from selecting particular people at each count.</p>
-<p>If only the mean count is known and every assignment is allowed, use the lower hull of <var>min<sub>|S|=k</sub> F(S)</var> and the upper hull of <var>max<sub>|S|=k</sub> F(S)</var>. Keep a minimizing and maximizing set at each count. The convex hull argument applies to those sets directly. If each person’s rate <var>pᵢ</var> is also prescribed, optimize <var>∑<sub>S</sub> w<sub>S</sub> F(S)</var> over nonnegative probabilities summing to one with <var>∑<sub>S ∋ i</sub> w<sub>S</sub> = pᵢ</var> for every <var>i</var>. This is a linear program over sets. Equal individual rates alone do not imply uniform selection at a given count.</p>
-</div></details>
-<details class="formal"><summary>What changes when people become more willing to help?</summary><div class="detailbody">
-<p>With independent choices, write <var>R(p₁,…,pₙ) = E[F(S)]</var>. Hold everyone else’s probabilities fixed. Conditioning on <var>i</var> gives the exact slope</p>
-<div class="math">∂R / ∂pᵢ = E[F(S₋ᵢ ∪ {i}) − F(S₋ᵢ)].</div>
-<p>Here <var>S₋ᵢ</var> is the set drawn from the other people. If the probabilities vary smoothly with an intervention <var>t</var> and the world’s response <var>F</var> stays fixed, sum these slopes weighted by <var>dpᵢ/dt</var>. This separates how much a change in incentives shifts each decision from what that decision does for the group.</p>
-<p>When all probabilities equal <var>p</var> and move together, the other <var>n−1</var> people supply a binomial count <var>J</var>. Averaging the slope over the person we add makes each size-<var>J</var> set and its extension uniform. Therefore</p>
-<div class="math">dR(p,…,p) / dp = n E[h<sub>J+1</sub> − h<sub>J</sub>], &nbsp; J ∼ Binomial(n−1,p).</div>
-<p>At a threshold of <var>r</var> participants, the derivative is <var>n Pr(J = r−1)</var>. To a first approximation, a one percentage point rise in willingness changes the group’s success rate by that many percentage points.</p>
-</div></details>
-<details><summary>Building the row from a simulator</summary><div class="detailbody">
-<h3>Where the computational cost lies</h3>
-<p>For an unrestricted black box giving exact <var>F(S)</var>, tabulating the row costs <var>2<sup>n</sup></var> calls, which is necessary because changing one unqueried subset changes its layer. The linear scan starts with the row in hand. When a simulator supplies bounded samples in [<var>a,b</var>], a random permutation and a common tape give one unbiased observation per layer in <var>n + 1</var> rollouts. Use independent repetitions. Hoeffding’s inequality and a union bound give simultaneous error at most <var>ε</var> with probability at least <var>1 − α</var> after at least <var>(b−a)² log(2(n+1)/α) / (2ε²)</var> repetitions. Every mixture and both envelopes then share the same additive error bound. A narrow outcome interval need not imply a narrow interval for a rate when the response is nearly flat. <a href="#ref12">[5]</a></p>
-<p>For the road, the six groups have different physical locations. Within any assigned group the random mark of an eligible driver is compared with either 0.05 or 0.40. Each run recomputes eligibility and the resulting queues. The rate <var>p</var> controls how often each group receives the 0.05 policy. The measured outcome is trip time in seconds, averaged first over through trips within the morning and then equally over mornings.</p>
-<p>For the labs and students the row follows from a rule. The success indicator is <var>1{k = 4}</var> or <var>1{k ≥ 1}</var>. Each row holds the number of participants fixed before measuring the outcome. A student is counted as willing to ask even if somebody else speaks first.</p>
-</div></details><details><summary>Reproduce all 64 traffic patterns</summary><div class="detailbody">
-<p>Use seeds 10001 through 10200 at a target straight demand of 1,680 cars per hour. The output table contains one row per morning and one column per assignment. In column <var>mask_m</var>, bit <var>j − 1</var> of integer <var>m</var> selects the more orderly rule at light <var>j</var>. For example, 11 selects lights 1, 2 and 4. Group the columns by their number of set bits to obtain the seven means.</p>
-<p>The first such switch saves 11.2 seconds on average. The sixth saves 14.6 seconds on average. The seven mean times form a concave row on this sample. Among exchangeable assignments with mean count three, the sharp lower and upper times are therefore 386.58 and 389.67 seconds. The independent assignment gives 389.14 seconds. A fixed choice of three named lights need not fall inside this interval, since it treats positions differently.</p>
-<p>For each morning, subtract the mean of the two endpoint times from the mean of the twenty three-light times. Averaging those paired differences gives 3.09 seconds. The approximate Monte Carlo margin is 0.53 seconds, calculated as 1.96 times the standard error across 200 mornings. The 21.59-second gap between the fastest and slowest named triples is a descriptive comparison selected from the same simulation runs.</p>
-<p><a href="research/street_profiles.csv" download>All 12,800 mean trip times</a> · <a href="research/profiles.json" download>Response rows and all 64 means</a></p>
-</div></details>
-<details><summary>Check the 140,767 commutes and the six crossing times</summary><div class="detailbody">
-<p>Each pair uses one demand level, one random seed and two rules for the fraction of eligible opportunities taken. Vehicle numbers match within the pair. The 200 seeds run from 10001 to 10200. The full-route sample starts in the peak hour at block one and goes straight past light six.</p>
-<p>With demand of 1,680 cars an hour the two rules produce 9,889 attempts among 377,823 peak turning decisions and 61,388 among 374,893. Eligibility and the time at which a car reaches a turn can change along with traffic.</p>
-<p>For each full trip, subtract the time under the 5% rule from the time under the 40% rule. Sort those differences to find the median. At each demand level the example trip has that median change. Among ties, choose the pair closest to the two median trip lengths in total absolute distance, then the earliest seed and lowest vehicle number. The featured trip is vehicle 752 in run 10002.</p>
-<p>The mean of the 200 rush-hour differences is 78.15 seconds on the busy road. Weighting each trip equally gives 78.44 seconds. The median of the 140,767 individual differences is 84 seconds. The largest difference is 244 seconds, an observation for this sample.</p>
-<p><a href="research/results/matched_examples.csv" download>Six crossing times per example</a> · <a href="research/results/matched_trips.csv" download>Sample sizes and outcomes</a> · <a href="research/results/matched_histogram.csv" download>Counts for each delay</a></p>
-</div></details>
-<details><summary>Check the estimate for a forty-minute queue</summary><div class="detailbody">
-<p>This is a separate calculation at one bottleneck. Starting empty, 40 cycles of 42 arrivals and a constant capacity of <var>c</var> vehicles per cycle leave <var>B</var> = 40 × max(0, 42 − <var>c</var>) vehicles waiting. At the end of the hour, the time to serve those vehicles at the same average rate is approximately 90 × <var>B</var> / <var>c</var> seconds. Solving for 2,400 seconds gives a capacity of 25.2 vehicles per cycle.</p>
-<p>It estimates the time to clear the people ahead of a new arrival. Real service comes in bursts, and if the line spreads into neighboring intersections, the arrival rate can change. A count of 25 cars per green would still leave the cause open. Check whether anyone was waiting to go, whether there was room beyond the light and whether a turning car actually blocked the lane.</p>
-</div></details>
-<details><summary>Reproduce the orange car’s turn</summary><div class="detailbody">
-<p>Open the <a href="research/results/turn_drivers.csv" download>driver records</a>. Vehicle 1233 is the orange car. Vehicle 3286 is the driver who missed the green. The three time columns give the seconds after the orange car reached the last queue. The two change columns subtract the normal trip from the two alternatives. Negative values mean earlier arrivals.</p>
-<p>In the archived data, look for demand 1,680 and random seed 11303. For the additional replay with an immediate gap I held the arrival history fixed and changed only the gap available to the orange car. The six-light simulator uses the same two-second steps for all three versions. The queue calculation checks directly that arrivals to the final straight lanes agree.</p>
-<p>In a separate set of 2,000 tests, each changing the decision of one randomly chosen eligible driver on the busy road, 50 drivers cut in at the last light and saved exactly eight seconds. In 22 of those 50, total waiting stayed the same. In eight it rose by more than half an hour when summed over all drivers. A driver’s own saving alone tells us very little about what happened behind them.</p>
-</div></details>
-<details><summary>How the street, drivers and traffic lights work</summary><div class="detailbody">
-<p>Each of the six 500 m blocks has two lanes going straight and a separate line of cars waiting to turn at its end. At 45 km/h, each block takes 40 seconds with no delay. A block holds 140 vehicles, including moving cars. When it fills, incoming traffic waits upstream. The model groups vehicles into queues with fixed routes. It does not resolve individual following distances or a short turn lane overflowing into the next lane.</p>
-<p>In each 90-second cycle, traffic going straight gets 44 seconds of effective green. A lane can pass one car every two seconds. Turning cars get 22 seconds starting at second 46. The lights start their cycles at offsets of 0, 34, 72, 14, 58 and 4 seconds. The two straight lanes together can pass up to 1,760 cars per hour. The signal design and lane choices draw on traffic engineering and lane-choice studies. <a href="#ref5">[9]</a> <a href="#ref6">[10]</a> <a href="#ref7">[11]</a></p>
-<p>For target straight demand <var>q</var> cars per hour, independent Poisson arrivals have rates <var>q</var> + 320 at the main entrance and 320 at each later entrance. At each junction a car turns off with probability 320 / (<var>q</var> + 320). The hour of peak demand has 15 minutes of lighter traffic on either side at 65% of that rate. The simulation continues until everyone leaves.</p>
-<p>A driver can try to cut in when the straight light is green, at least two cars are waiting to turn, and there is enough green left to reach the front at the normal discharge rate. The driver first joins the straight queue. When they reach the front, if a turn queue remains and its light is red, the model gives them a 50% chance of finding no gap. They can then occupy one straight lane for up to eight seconds or until the turn phase begins. Once they merge behind the first car they still have to wait for their turn light.</p>
-</div></details>
-<details><summary>What would it take to compare two cities?</summary><div class="detailbody">
-<p>I’d start by counting how often drivers have a real chance to cut in. In one test I kept their probability of trying at 40% whenever they had the chance. With all six lights changing together, 4.6% of turning drivers tried. When I staggered the lights by one block’s travel time, 17.6% tried. The trip actually got shorter, from 8.52 to 7.06 minutes. The lights had changed the opportunities.</p>
-<p>For a comparison, record the conditions <var>H</var> just before the decision, including queue lengths, lane speeds, space to merge, remaining green and access to the turn lane earlier. Exclude mandatory merges, lane closures and ordinary zipper merging. Estimate each population’s probability <var>π(H)</var> of trying given an eligible opportunity. Average over a common distribution <var>μ</var> of conditions that both populations encounter.</p>
-<div class="math"><var>S<sub>μ</sub></var> = 1 − ∫ <var>π(H)</var> d<var>μ(H)</var></div>
-<p>This is the probability of taking one’s turn under comparable conditions. To estimate the time cost separately, measure how much usable green is lost when vehicles are waiting and there is space downstream. Compare similar unblocked periods and check the predictions on other days.</p>
-</div></details>
-
-<details><summary>Reproduce the simulations from the archive</summary><div class="detailbody">
-<p>After unzipping, run these commands from inside the archive directory. The last command reruns all 12,800 mornings using four processes. Run <code>profile_results.py</code> again afterwards to refresh the full set of means.</p>
-<pre class="code"><code>python3 test_profile.py
-python3 profile_results.py
-python3 verify_trips.py
-python3 replay_turn.py
-python3 street_profiles.py 4</code></pre>
-<p>To inspect the implementation directly, download <a href="research/civility_profile.py?v=eb1aa1960fa4" download>civility_profile.py</a>. The separate queue routines in the archive offer another way to check total waiting in the single-light experiment. <a href="#ref1">[6]</a> <a href="#ref2">[7]</a> <a href="#ref3">[8]</a></p>
-</div></details>
-<details><summary>What does this page count?</summary><div class="detailbody"><p>The article records daily counts of views, visits from X, visits reaching the commute and conclusion, interactions with diagrams and downloads. Each event counts at most once per page load. The counter stores no visitor IDs, IP addresses, cookies or full URLs. It respects Do Not Track and Global Privacy Control. Service providers may process network requests to deliver the site.</p></div></details>
-<a href="research/civility-research.zip?v=a3d2ff471ce4" download class="action"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Download code &amp; data <span>ZIP</span></a>
-
+<details><summary>What would a learning algorithm miss?</summary><div class="detailbody">
+<p>Suppose two agents learn signing policies from their own games. A signs with probability <var>x</var>. B follows a signature with probability <var>p</var>. Both limits are 0.40. B’s perceived loss after A signs falls from 6 to 4.8 if it follows. Its expected loss therefore has derivative −1.2<var>x</var> with respect to <var>p</var>. At <var>x</var> = 0 there is no learning signal for B at this decision.</p>
+<p>A’s expected loss from signing is 9 − 5.4<var>p</var>, compared with 4 from declining. A strictly prefers to sign only once <var>p</var> exceeds 25/27. Training on reached decisions alone can leave a beneficial response untested. One experiment in multi-agent reinforcement learning is to resume some training episodes immediately after a signature, then measure both the conditional follow-through rate and the success rate from the original start.</p>
+</div></details></section>
+<section id="everyday">
+<h2>Why I might prepare less when I trust you more</h2>
+<p>We have a meeting tomorrow. I can spend eight minutes tonight putting the numbers together. If I forget, you can pull them together in twelve minutes in the morning. If you leave it to me, it’ll take me twenty-four minutes to reconstruct everything on the spot.</p>
+<p>Here’s the awkward part. If I know you won’t rescue me, I’ll do the work tonight. Eight minutes beats twenty-four. If I know you will, I have a different choice. Am I willing to spend eight minutes to save you twelve?</p>
+<figure class="wide experiment solver" id="help">
+<div class="eyebrow">Case 3 · Preparing for tomorrow</div><h3>Who ends up doing the work?</h3>
+<div class="inputline"><label for="team">Both people’s limit</label><output id="teamOut">0.55</output></div>
+<input id="team" type="range" min="0" max="100" value="55">
+<div class="inputline"><label for="prep">Minutes to prepare tonight</label><output id="prepOut">8</output></div>
+<input id="prep" type="range" min="3" max="11" value="8">
+<div id="helpGraph"></div><div class="explain" id="helpResult" aria-live="polite"></div>
+<figcaption>Keep the rescue at 12 minutes and the last-minute reconstruction at 24. Try lowering preparation time to six minutes. The expensive middle stretch disappears.</figcaption></figure>
+<p>You’ll step in at 12/24, or ½. Once I know you will, I’ll prepare only at 8/12, or ⅔. In between, we spend twelve minutes on a job that used to take eight. As we both become more willing to help, <strong>our total work goes from eight minutes to twelve and back to eight.</strong></p>
+<p>It’s easy to miss this in real life. At either end of the graph, all you’d see is me turning up with the numbers. At one end I think you’d leave me to struggle. At the other I know you’d help and I’d rather spare you the trouble.</p>
+<p>Try the pairing test one last time. Like with like, I always prepare. Mixed pairs, I leave the work to you half the time. The average rises from eight minutes to ten. If we could make tonight’s preparation take just six minutes, I’d be ready to spare you the trouble as soon as you were willing to rescue me.</p>
 </section>
-<section id="references">
-<h2>References</h2>
+<section id="closing"><h2>What a head count leaves out</h2>
+<p>Here’s what changed when I reshuffled exactly the same people. Each role still had a 50–50 split between the two types.</p>
+<div class="tablewrap"><table><thead><tr><th>What we measure</th><th>Like with like</th><th>Mixed pairs</th></tr></thead><tbody>
+<tr><td>My mean extra wait at two lights</td><td>26 seconds</td><td>52 seconds</td></tr>
+<tr><td>Agreements signed by both labs</td><td>50%</td><td>0%</td></tr>
+<tr><td>Mean total work for the meeting</td><td>8 minutes</td><td>10 minutes</td></tr>
+</tbody></table></div>
+<p>Now imagine three lights timed the same way. On one road the number of cutters is always even. On the other it’s always odd. Give each allowed pattern equal probability.</p>
+<figure class="wide experiment" id="three"><div class="eyebrow">A test for three-way dependence</div><h3>Any two cameras see exactly the same thing.</h3>
+<div class="duo" id="parity"></div>
+<figcaption>Orange means a cutter. Pick any two columns. Both roads show all four possible pairs once each. Only the road on the left has a trip with no cutters at all.</figcaption></figure>
+<p>Even with the records from any two lights, I couldn’t tell which road I was on. But I’d get through without a delay one morning in four on one road and never on the other. That’s why the algorithm asks how many people we have to study together. Sometimes “everyone individually, plus every pair” is still one person short.</p>
+<p>I started with a suspicion about the driver in front of me. I still think that driver can cost me a green light. I’m much less sure they can explain my missing forty minutes. If I went out to measure this tomorrow, I’d want to know which cars were close enough to use the space the driver blocked, and which of those very same cars missed the next green.</p></section>
+<div class="backmatter">
+<section id="methods"><h2>Methods and materials</h2>
+<p>The first and last traffic examples are exact calculations with synchronized lights. The twelve-light experiment uses synthetic arrivals. The labs and the meeting are decision models. The numbers in them are assumptions you can change.</p>
+<p>The research package includes the Python solver, the proof of the information criterion, exact counterexamples, parameter files, simulation records, and tests. The article builds on work on social preferences, sequential decisions, functional ANOVA and lane changing. <a href="#ref1">[1]</a> <a href="#ref2">[2]</a> <a href="#ref3">[3]</a> <a href="#ref4">[4]</a></p>
+<a class="action" download href="civility-research-2026.zip?v=89d82a30d65a">Download code and data <span>ZIP ↓</span></a>
 <ol class="refs">
-<li id="ref8">U. Fischbacher, S. Gächter &amp; E. Fehr (2001). <a href="https://doi.org/10.1016/S0165-1765(01)00394-9">Are people conditionally cooperative?</a> Economics Letters.</li>
-<li id="ref9">M. G. Hudgens &amp; M. E. Halloran (2008). <a href="https://pubmed.ncbi.nlm.nih.gov/19081744/">Toward causal inference with interference.</a> JASA.</li>
-<li id="ref10">J.-L. Marichal, P. Mathonet &amp; T. Waldhauser. <a href="https://arxiv.org/abs/1010.0162">On signature-based expressions of system reliability.</a> A related reduction by subset size.</li>
-<li id="ref11">A. M. Andrew (1979). <a href="https://doi.org/10.1016/0020-0190(79)90072-3">Another efficient algorithm for convex hulls in two dimensions.</a> Information Processing Letters.</li>
-<li id="ref12">W. Hoeffding (1963). <a href="https://doi.org/10.1080/01621459.1963.10500830">Probability inequalities for sums of bounded random variables.</a> JASA.</li>
-<li id="ref1">D. V. Lindley (1952). <a href="https://doi.org/10.1017/S0305004100027638">The theory of queues with a single server.</a> Mathematical Proceedings of the Cambridge Philosophical Society 48, 277–289.</li>
-<li id="ref2">R. Jacobovic, N. Levering &amp; O. Boxma (2023). <a href="https://doi.org/10.1007/s11134-023-09878-8">Externalities in the M/G/1 queue</a> (LCFS-PR versus FCFS). Queueing Systems 104, 239–267.</li>
-<li id="ref3">N. Sitchinava &amp; R. Svenning (2024). <a href="https://doi.org/10.1145/3626183.3659979">The All Nearest Smaller Values Problem Revisited in Practice, Parallel and External Memory.</a> SPAA ’24.</li>
-<li id="ref5">Federal Highway Administration (2008). <a href="https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter3.htm">Traffic Signal Timing Manual</a>, chapter 3, FHWA-HOP-08-024.</li>
-<li id="ref6">J. Zhao, J. Yao, S. He &amp; Y. Han (2017). <a href="https://doi.org/10.1155/2017/2130385">Operational Efficiency Evaluation of Intersections with Dynamic Lane Assignment Using Field Data.</a> Journal of Advanced Transportation.</li>
-<li id="ref7">N. Mehr, R. Li &amp; R. Horowitz (2021). <a href="https://doi.org/10.1016/j.trb.2020.11.004">A game theoretic macroscopic model of lane choices at traffic diverges with applications to mixed-autonomy networks.</a> Transportation Research Part B 144, 45–59.</li>
-<li id="ref13">D. Amodei (September 2026). <a href="https://darioamodei.com/post/we-must-pace-the-frontier">We Must Pace the Frontier.</a></li>
-<li id="ref14">Anthropic (December 21, 2026). <a href="https://www.anthropic.com/news/piloting-a-speed-limit">Piloting a speed limit on AI self-improvement.</a></li>
-<li id="ref15">J. Foerster, G. Farquhar, T. Afouras, N. Nardelli &amp; S. Whiteson (2018). <a href="https://arxiv.org/abs/1705.08926">Counterfactual Multi-Agent Policy Gradients.</a> AAAI.</li>
-<li id="ref16"><a href="https://doi.org/10.1371/journal.pone.0243731">Call on me!</a> A survey of asking and answering questions in large science classes. PLOS ONE (2021).</li>
-</ol>
-</section>
-<section id="citation">
-<h2>Citation</h2>
-<p class="cite-text">Zhang, Xuanming. “The Civility Algorithm.” <em>Worldeology</em>, December 29, 2026. Revised December 30, 2026.</p>
-<div class="bib"><div class="codehead"><span>BibTeX</span><button class="copy" data-copy="bibtex">Copy BibTeX</button></div>
-<pre id="bibtex">@misc{zhang2026civility,
+<li id="ref1">Andreoni &amp; Miller. <a href="https://doi.org/10.1111/1468-0262.00302">Giving According to GARP</a>. Experimental tests of preferences for altruism.</li>
+<li id="ref2">Chen, de Keijzer, Kempe &amp; Schäfer. <a href="https://arxiv.org/abs/1112.3680">The Robust Price of Anarchy of Altruistic Games</a>.</li>
+<li id="ref3">Paes Leme, Syrgkanis &amp; Tardos. <a href="https://www.renatoppl.com/papers/spoa-itcs.pdf">The Curse of Simultaneity</a>. Efficiency under sequential play.</li>
+<li id="ref4">Kesting, Treiber &amp; Helbing. <a href="https://mtreiber.de/publications/MOBIL_TRB.pdf">MOBIL</a>. A model for lane changes that accounts for other drivers.</li>
+<li id="ref5">Owen. <a href="https://artowen.su.domains/mc/A-anova.pdf">ANOVA</a>. Decomposition of functions into interactions.</li>
+<li id="ref6">Amodei. <a href="https://darioamodei.com/post/we-must-pace-the-frontier">We Must Pace the Frontier</a>. September 2026.</li>
+<li id="ref7">Anthropic. <a href="https://www.anthropic.com/news/piloting-a-speed-limit">Piloting a speed limit on AI self-improvement</a>. December 2026.</li>
+</ol></section>
+<section id="citation"><h2>Citation</h2>
+<p>Zhang, Xuanming. “The Civility Algorithm.” <i>Worldeology</i>, December 29, 2026. Revised December 31, 2026.</p>
+<details><summary>BibTeX</summary><pre id="bibtex">@misc{zhang2026civility,
   author = {Zhang, Xuanming},
   title = {The Civility Algorithm},
   year = {2026},
-  month = dec,
   howpublished = {Worldeology},
   url = {https://worldeology.com/blog/civility-algorithm/}
-}</pre></div>
-<div class="endtools"><a href="research/citation.bib" download>Download .bib</a><button class="copy" data-copy="link">Copy article link</button></div>
-</section>
-</div>
-</article>
-</main>
+}</pre><button type="button" id="copybib">Copy citation</button></details>
+</section></div></div></article></main>
 <footer class="row"><a class="identity" href="https://worldeology.com/"><img width="31" height="31" src="assets/mark.svg" alt="">Worldeology</a><span>© 2026 Xuanming Zhang</span><a href="/blog/">All essays</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></footer>
 </Fragment>
 <script is:inline defer src="readership.js?v=19c6d3926e62"></script>
